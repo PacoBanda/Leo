@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Para que se vea bien en el móvil, sin zoom raro. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leo — Play with me!</title>
+  <!-- Los estilos viven en su propio archivo: css/estilos.css -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Cabecera: el nombre de Leo y las estrellas que vas ganando. -->
+  <header class="cabecera">
+    <h1>Leo</h1>
+    <p class="estrellas" aria-label="Stars">
+      <span aria-hidden="true">★</span>
+      <span id="contador-estrellas">0</span>
+    </p>
+  </header>
+
+  <main class="habitacion">
+
+    <!-- El bocadillo: aquí se lee lo que Leo dice en inglés. -->
+    <p id="bocadillo" class="bocadillo">Hello! I am Leo. Let's play!</p>
+
+    <!-- La ayuda en español: se podrá ocultar cuando ya no haga falta. -->
+    <p id="ayuda" class="ayuda">Hola, soy Leo. ¡Vamos a jugar!</p>
+
+    <!-- Leo: su dibujo lo crea el archivo js/leo.js -->
+    <div id="leo" class="leo" aria-hidden="true"></div>
+
+    <!-- Los juguetes: los pinta el archivo js/juego.js -->
+    <section id="juguetes" class="juguetes" aria-label="Toys"></section>
+
+    <!-- Los botones para jugar con Leo. -->
+    <nav class="botones">
+      <button id="boton-jugar" type="button">Let's play!</button>
+      <button id="boton-escuchar" type="button">Listen again</button>
+      <button id="boton-preguntar" type="button">Ask Leo</button>
+    </nav>
+
+    <!-- Las respuestas cuando te toca preguntar a ti. -->
+    <section id="preguntas" class="preguntas" hidden></section>
+
+  </main>
+
+  <!-- El código vive en archivos pequeños, cada uno con su tarea:
+       juguetes.js guarda los datos, voz.js hace hablar a Leo,
+       leo.js dibuja a Leo, juego.js lleva las rondas
+       y main.js arranca todo. -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

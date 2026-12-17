@@ -1,0 +1,187 @@
+/* ============================================================
+   estilos.css — Cómo se ve la habitación de Leo.
+   Solo apariencia: colores, tamaños y posiciones.
+   Lo que pasa al tocar lo decide el código de js/.
+   ============================================================ */
+
+/* La base: letra grande y clara, pensada primero para el móvil. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #fdf3e3;
+  color: #33302a;
+}
+
+/* La cabecera: Leo a la izquierda, las estrellas a la derecha. */
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #ffd66e;
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.estrellas {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: #b97e10;
+}
+
+/* La habitación: todo en columna y centrado. */
+.habitacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 16px 32px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* El bocadillo de Leo: blanco, redondeado y con la frase en grande. */
+.bocadillo {
+  margin: 0;
+  background: #ffffff;
+  border: 3px solid #33302a;
+  border-radius: 24px;
+  padding: 16px 22px;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+}
+
+/* La ayuda en español: pequeña y discreta, debajo del bocadillo. */
+.ayuda {
+  margin: 0;
+  font-size: 17px;
+  color: #7a7264;
+  text-align: center;
+  min-height: 24px;
+}
+
+/* El hueco de Leo: su dibujo lo pone js/leo.js */
+.leo {
+  width: 170px;
+  height: 210px;
+}
+
+.leo svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* El suelo con los juguetes: en fila, y si no caben, bajan de línea. */
+.juguetes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+  min-height: 120px;
+  width: 100%;
+  padding: 18px 10px;
+  background: #f7e3bd;
+  border-radius: 20px;
+}
+
+/* Cada juguete es un botón grande, fácil de tocar con el dedo. */
+.juguete {
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease;
+}
+
+.juguete:active {
+  transform: scale(0.92);
+}
+
+/* La pelota es redonda; el cubo, cuadrado con las esquinas suaves. */
+.pelota {
+  border-radius: 50%;
+}
+
+.cubo {
+  border-radius: 14%;
+}
+
+/* Los dos tamaños que Leo sabe decir: small y big. */
+.pequeno {
+  width: 64px;
+  height: 64px;
+}
+
+.grande {
+  width: 104px;
+  height: 104px;
+}
+
+/* Los colores que Leo sabe decir, con su nombre en inglés. */
+.color-red    { background: #e74c3c; }
+.color-blue   { background: #3498db; }
+.color-yellow { background: #f1c40f; }
+.color-green  { background: #2ecc71; }
+.color-orange { background: #e67e22; }
+.color-purple { background: #9b59b6; }
+
+/* Cuando aciertas, el juguete se marca con un borde verde. */
+.juguete.acertado {
+  outline: 5px solid #2ecc71;
+  outline-offset: 3px;
+}
+
+/* Los botones de jugar: grandes y en fila. */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.botones button,
+.preguntas button {
+  font-size: 20px;
+  font-weight: bold;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 999px;
+  background: #4a90d9;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.botones button:active,
+.preguntas button:active {
+  transform: scale(0.95);
+}
+
+/* El botón principal, Let's play!, se distingue en verde. */
+#boton-jugar {
+  background: #2ecc71;
+}
+
+/* Las preguntas que tú le haces a Leo. */
+.preguntas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.preguntas button {
+  background: #9b59b6;
+}
+
