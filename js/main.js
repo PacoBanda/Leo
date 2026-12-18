@@ -10,6 +10,7 @@ import { iniciarBienvenida } from "./bienvenida.js";
 import { iniciarHabitacion } from "./habitacion.js";
 import { iniciarJuego } from "./juego.js";
 import { iniciarRecoger } from "./recoger.js";
+import { iniciarConfiguracion } from "./configuracion.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"));
@@ -28,3 +29,7 @@ iniciarJuego();
 // Y la recogida también: Leo se cansa de las figuras y
 // hay que guardar los juguetes en el baúl, como dice mamá.
 iniciarRecoger();
+
+// Y el engranaje de configuración, para ajustar la
+// velocidad de la voz de Leo a tu ritmo.
+iniciarConfiguracion();

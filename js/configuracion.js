@@ -1,0 +1,45 @@
+// ============================================================
+// configuracion.js — El panel de configuración.
+// Abajo en el lateral izquierdo hay un engranaje. Al tocarlo
+// se abre un panel pequeño con un deslizador para ajustar
+// la velocidad de la voz de Leo. Al soltarlo, Leo dice una
+// frase de prueba a la velocidad nueva, para oír el cambio.
+// ============================================================
+
+import { hablar, obtenerVelocidad, ponerVelocidad } from "./voz.js";
+
+// Qué hace: enseña la velocidad como se lee en el panel,
+//   por ejemplo 0,75×.
+// Recibe: la velocidad. Devuelve: el texto para enseñar.
+function textoVelocidad(velocidad) {
+  return `${velocidad.toFixed(2).replace(".", ",")}×`;
+}
+
+// Qué hace: pone la configuración en marcha: el engranaje
+//   abre y cierra el panel, y el deslizador cambia la
+//   velocidad de Leo y la guarda en el aparato.
+// Recibe: nada. Devuelve: nada.
+export function iniciarConfiguracion() {
+  const boton = document.getElementById("boton-configuracion");
+  const panel = document.getElementById("panel-configuracion");
+  const deslizador = document.getElementById("velocidad-voz");
+  const valor = document.getElementById("valor-velocidad");
+
+  deslizador.value = String(obtenerVelocidad());
+  valor.textContent = textoVelocidad(obtenerVelocidad());
+
+  boton.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+  });
+
+  // Mientras mueves el deslizador, solo cambia el número.
+  deslizador.addEventListener("input", () => {
+    valor.textContent = textoVelocidad(Number(deslizador.value));
+  });
+
+  // Al soltarlo, la velocidad queda guardada y Leo la prueba.
+  deslizador.addEventListener("change", () => {
+    ponerVelocidad(Number(deslizador.value));
+    hablar("Hello! I am Leo. Let's play!");
+  });
+}

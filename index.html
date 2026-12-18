@@ -56,6 +56,20 @@
       <!-- Las respuestas cuando te toca preguntar a ti. -->
       <section id="preguntas" class="preguntas" hidden></section>
 
+      <!-- La configuración: abajo en el lateral, un engranaje
+           que abre el ajuste de velocidad de la voz de Leo.
+           Lo lleva js/configuracion.js -->
+      <div class="configuracion">
+        <button id="boton-configuracion" type="button"
+                aria-label="Settings" title="Settings">⚙</button>
+        <section id="panel-configuracion" class="panel-configuracion" hidden>
+          <label for="velocidad-voz">Speed · Velocidad</label>
+          <input id="velocidad-voz" type="range"
+                 min="0.5" max="1.25" step="0.05" value="0.75">
+          <span id="valor-velocidad">0,75×</span>
+        </section>
+      </div>
+
     </section>
 
     <!-- A la derecha, la habitación: una escena ancha que se
@@ -78,6 +92,8 @@
        bienvenida.js lleva el saludo, habitacion.js dibuja la
        habitación y sus muebles, suelo.js pone los juguetes
        en el suelo, recoger.js lleva la recogida al baúl,
+       audios.js guarda el mapa de frases grabadas,
+       configuracion.js lleva el panel de velocidad,
        juego.js lleva las rondas de
        juguetes y main.js arranca todo. -->
   <script type="module" src="js/main.js"></script>

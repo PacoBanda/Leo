@@ -209,6 +209,53 @@ body {
   display: none;
 }
 
+/* La configuración: el engranaje abajo en el lateral
+   izquierdo y su panel de velocidad de la voz. */
+.configuracion {
+  margin-top: auto;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#boton-configuracion {
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #7a7264;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(51, 48, 42, 0.18);
+}
+
+#boton-configuracion:active {
+  transform: scale(0.94);
+}
+
+.panel-configuracion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 3px solid #33302a;
+  border-radius: 18px;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.panel-configuracion[hidden] {
+  display: none;
+}
+
+.panel-configuracion input[type="range"] {
+  width: 130px;
+  accent-color: #e67e22;
+}
+
 /* La zona de la escena: la habitación arriba y el suelo
    con los juguetes de la ronda abajo. */
 .escena-zona {
