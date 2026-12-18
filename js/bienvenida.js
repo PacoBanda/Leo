@@ -7,7 +7,7 @@
 // tardes o noche.
 // ============================================================
 
-import { hablar } from "./voz.js";
+import { decir, mostrar } from "./frases.js";
 
 // Dónde se guarda tu nombre en el aparato, para saludarte
 // por tu nombre cada vez que vuelvas.
@@ -51,7 +51,6 @@ const PAISES_EN_ESPANOL = {
 };
 
 // Los huecos de la página que la bienvenida necesita tocar.
-const bocadillo = document.getElementById("bocadillo");
 const ayuda = document.getElementById("ayuda");
 const panel = document.getElementById("bienvenida");
 const etiquetaNombre = document.getElementById("etiqueta-nombre");
@@ -74,17 +73,6 @@ function saludoSegunLaHora() {
   return { enIngles: "Good evening", enEspanol: "Buenas noches" };
 }
 
-// Qué hace: Leo dice una frase: se lee en el bocadillo, se oye
-//   con su voz y debajo se lee la ayuda en español.
-// Recibe: la frase en inglés, su ayuda en español y, si se
-//   quiere, qué hacer cuando Leo termine de decirla entera.
-// Devuelve: nada.
-function decir(fraseEnIngles, ayudaEnEspanol, alTerminar) {
-  bocadillo.textContent = fraseEnIngles;
-  ayuda.textContent = ayudaEnEspanol;
-  hablar(fraseEnIngles, alTerminar);
-}
-
 // Qué hace: quita acentos y mayúsculas para comparar el país
 //   escrito con la lista de países en español.
 // Recibe: el texto escrito. Devuelve: el texto simplificado.
@@ -104,8 +92,8 @@ function simplificar(texto) {
 //   que está. Al terminar, el panel se esconde y a jugar.
 // Recibe: nada. Devuelve: nada.
 function primeraConversacion() {
-  bocadillo.textContent = "Hello! My name is Leo.";
-  ayuda.textContent = "¡Hola! Me llamo Leo. Toca el botón para saludarle.";
+  mostrar("Hello! My name is Leo.",
+    "¡Hola! Me llamo Leo. Toca el botón para saludarle.");
 
   botonSaludar.addEventListener("click", () => {
     botonSaludar.hidden = true;
@@ -202,8 +190,8 @@ export function iniciarBienvenida() {
     return;
   }
 
-  bocadillo.textContent = `${saludo.enIngles}, ${nombre}!`;
-  ayuda.textContent = `¡${saludo.enEspanol}, ${nombre}!`;
+  mostrar(`${saludo.enIngles}, ${nombre}!`,
+    `¡${saludo.enEspanol}, ${nombre}! Toca el botón para saludarle.`);
   botonSaludar.addEventListener("click", () => {
     decir(
       `${saludo.enIngles}, ${nombre}! Let's play in my room!`,

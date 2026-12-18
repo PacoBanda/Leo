@@ -5,7 +5,7 @@
 // ============================================================
 
 import { crearRonda, nombreEnIngles, nombreEnEspanol, traducir } from "./juguetes.js";
-import { hablar } from "./voz.js";
+import { decir, repetirUltima } from "./frases.js";
 
 // Cuántos juguetes hay en el suelo en cada ronda.
 const JUGUETES_POR_RONDA = 4;
@@ -17,7 +17,6 @@ const ELOGIOS = ["Yes! Well done!", "Great job!", "Perfect!", "That's right!"];
 const estado = {
   juguetes: [],        // Los juguetes que hay en el suelo.
   pedido: null,        // El juguete que Leo ha pedido.
-  fraseActual: "",     // La última frase de Leo, para repetirla.
   // Los aciertos se cuentan por dentro para que Leo crezca,
   // pero no se enseñan: esto no es una evaluación.
   aciertos: Number(localStorage.getItem("ingles-leo-aciertos")) ||
@@ -36,22 +35,8 @@ function articulo(juguete, definido) {
 }
 
 // Los huecos de la página que el juego necesita tocar.
-const bocadillo = document.getElementById("bocadillo");
-const ayuda = document.getElementById("ayuda");
 const suelo = document.getElementById("juguetes");
 const preguntas = document.getElementById("preguntas");
-
-// Qué hace: Leo dice una frase: se lee en el bocadillo, se oye
-//   con su voz y debajo se lee la ayuda en español.
-// Recibe: la frase en inglés, su ayuda en español y, si se
-//   quiere, qué hacer cuando Leo termine de decirla entera.
-// Devuelve: nada.
-function decir(fraseEnIngles, ayudaEnEspanol, alTerminar) {
-  estado.fraseActual = fraseEnIngles;
-  bocadillo.textContent = fraseEnIngles;
-  ayuda.textContent = ayudaEnEspanol;
-  hablar(fraseEnIngles, alTerminar);
-}
 
 // Qué hace: suma un acierto y lo guarda en el aparato para que
 //   no se pierda al cerrar. No se enseña en pantalla: la cuenta
@@ -178,11 +163,7 @@ export function iniciarJuego() {
   document.getElementById("boton-jugar")
     .addEventListener("click", nuevaRonda);
   document.getElementById("boton-escuchar")
-    .addEventListener("click", () => {
-      if (estado.fraseActual) {
-        hablar(estado.fraseActual);
-      }
-    });
+    .addEventListener("click", repetirUltima);
   document.getElementById("boton-preguntar")
     .addEventListener("click", enseñarPreguntas);
 }

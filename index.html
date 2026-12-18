@@ -10,55 +10,73 @@
 </head>
 <body>
 
-  <!-- Cabecera: solo el nombre de Leo. La cuenta de aciertos
-       la lleva el sistema por dentro, sin enseñarla. -->
-  <header class="cabecera">
-    <h1>Leo</h1>
-  </header>
+  <!-- Si el móvil está en vertical, Leo pide girarlo: su
+       habitación es una escena ancha y se ve en horizontal. -->
+  <div id="aviso-girar" class="aviso-girar" aria-hidden="true">
+    <p class="aviso-girar-ingles">Turn your phone, please!</p>
+    <p class="aviso-girar-espanol">Gira tu móvil, por favor. La habitación de Leo se ve en horizontal.</p>
+  </div>
 
   <main class="habitacion">
 
-    <!-- El bocadillo: aquí se lee lo que Leo dice en inglés. -->
-    <p id="bocadillo" class="bocadillo">Hello! I am Leo. Let's play!</p>
+    <!-- A la izquierda, Leo y la conversación. -->
+    <section class="panel-conversacion">
 
-    <!-- La ayuda en español: se podrá ocultar cuando ya no haga falta. -->
-    <p id="ayuda" class="ayuda">Hola, soy Leo. ¡Vamos a jugar!</p>
+      <!-- El bocadillo: aquí se lee lo que Leo dice en inglés. -->
+      <p id="bocadillo" class="bocadillo">Hello! I am Leo. Let's play!</p>
 
-    <!-- La bienvenida: Leo se presenta la primera vez y saluda
-         según la hora cada vez que entras. La lleva js/bienvenida.js -->
-    <section id="bienvenida" class="bienvenida">
-      <label id="etiqueta-nombre" for="nombre-amigo" hidden>My name is</label>
-      <input id="nombre-amigo" type="text" autocomplete="name"
-             placeholder="My name is..." hidden>
-      <button id="boton-saludar" type="button">Hello, Leo!</button>
-      <label id="etiqueta-pais" for="pais-amigo" hidden>I'm from</label>
-      <input id="pais-amigo" type="text" autocomplete="country-name"
-             placeholder="I'm from..." hidden>
-      <button id="boton-pais" type="button" hidden>I'm from...</button>
+      <!-- La ayuda en español: se podrá ocultar cuando ya no haga falta. -->
+      <p id="ayuda" class="ayuda">Hola, soy Leo. ¡Vamos a jugar!</p>
+
+      <!-- La bienvenida: Leo se presenta la primera vez y saluda
+           según la hora cada vez que entras. La lleva js/bienvenida.js -->
+      <section id="bienvenida" class="bienvenida">
+        <label id="etiqueta-nombre" for="nombre-amigo" hidden>My name is</label>
+        <input id="nombre-amigo" type="text" autocomplete="name"
+               placeholder="My name is..." hidden>
+        <button id="boton-saludar" type="button">Hello, Leo!</button>
+        <label id="etiqueta-pais" for="pais-amigo" hidden>I'm from</label>
+        <input id="pais-amigo" type="text" autocomplete="country-name"
+               placeholder="I'm from..." hidden>
+        <button id="boton-pais" type="button" hidden>I'm from...</button>
+      </section>
+
+      <!-- Leo: su dibujo lo crea el archivo js/leo.js -->
+      <div id="leo" class="leo" aria-hidden="true"></div>
+
+      <!-- Los botones para jugar con Leo. -->
+      <nav class="botones">
+        <button id="boton-jugar" type="button">Let's play!</button>
+        <button id="boton-buscar" type="button">Find it!</button>
+        <button id="boton-escuchar" type="button">Listen again</button>
+        <button id="boton-preguntar" type="button">Ask Leo</button>
+      </nav>
+
+      <!-- Las respuestas cuando te toca preguntar a ti. -->
+      <section id="preguntas" class="preguntas" hidden></section>
+
     </section>
 
-    <!-- Leo: su dibujo lo crea el archivo js/leo.js -->
-    <div id="leo" class="leo" aria-hidden="true"></div>
+    <!-- A la derecha, la habitación: una escena ancha que se
+         recorre de lado a lado con el dedo. Los muebles los
+         dibuja js/habitacion.js y los juguetes, js/juego.js -->
+    <section class="escena-zona">
+      <div id="escena" class="escena" aria-label="Leo's room">
+        <div id="escena-interior" class="escena-interior"></div>
+      </div>
 
-    <!-- Los juguetes: los pinta el archivo js/juego.js -->
-    <section id="juguetes" class="juguetes" aria-label="Toys"></section>
-
-    <!-- Los botones para jugar con Leo. -->
-    <nav class="botones">
-      <button id="boton-jugar" type="button">Let's play!</button>
-      <button id="boton-escuchar" type="button">Listen again</button>
-      <button id="boton-preguntar" type="button">Ask Leo</button>
-    </nav>
-
-    <!-- Las respuestas cuando te toca preguntar a ti. -->
-    <section id="preguntas" class="preguntas" hidden></section>
+      <!-- El suelo con los juguetes de la ronda. -->
+      <section id="juguetes" class="juguetes" aria-label="Toys"></section>
+    </section>
 
   </main>
 
   <!-- El código vive en archivos pequeños, cada uno con su tarea:
        juguetes.js guarda los datos, voz.js hace hablar a Leo,
-       leo.js dibuja a Leo, bienvenida.js lleva el saludo,
-       juego.js lleva las rondas y main.js arranca todo. -->
+       frases.js lleva lo que Leo dice, leo.js dibuja a Leo,
+       bienvenida.js lleva el saludo, habitacion.js dibuja la
+       habitación y sus muebles, juego.js lleva las rondas de
+       juguetes y main.js arranca todo. -->
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
