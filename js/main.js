@@ -9,6 +9,7 @@ import { dibujarLeo } from "./leo.js";
 import { iniciarBienvenida } from "./bienvenida.js";
 import { iniciarHabitacion } from "./habitacion.js";
 import { iniciarJuego } from "./juego.js";
+import { iniciarRecoger } from "./recoger.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"));
@@ -23,3 +24,7 @@ iniciarHabitacion();
 
 // Y el juego queda listo: juguetes en el suelo y botones conectados.
 iniciarJuego();
+
+// Y la recogida también: Leo se cansa de las figuras y
+// hay que guardar los juguetes en el baúl, como dice mamá.
+iniciarRecoger();

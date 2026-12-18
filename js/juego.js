@@ -6,6 +6,7 @@
 
 import { crearRonda, nombreEnIngles, nombreEnEspanol, traducir } from "./juguetes.js";
 import { decir, repetirUltima } from "./frases.js";
+import { ponerJuguetes } from "./suelo.js";
 
 // Cuántos juguetes hay en el suelo en cada ronda.
 const JUGUETES_POR_RONDA = 4;
@@ -35,7 +36,6 @@ function articulo(juguete, definido) {
 }
 
 // Los huecos de la página que el juego necesita tocar.
-const suelo = document.getElementById("juguetes");
 const preguntas = document.getElementById("preguntas");
 
 // Qué hace: suma un acierto y lo guarda en el aparato para que
@@ -48,24 +48,10 @@ function contarAcierto() {
 }
 
 // Qué hace: pinta en el suelo los juguetes de la ronda.
-//   Cada juguete es un botón con su forma, su tamaño y su color.
 // Recibe: nada, usa los juguetes guardados en el estado.
 // Devuelve: nada.
 function pintarJuguetes() {
-  suelo.innerHTML = "";
-  for (const juguete of estado.juguetes) {
-    const boton = document.createElement("button");
-    boton.type = "button";
-    boton.className = [
-      "juguete",
-      juguete.tipo === "ball" ? "pelota" : "cubo",
-      juguete.tamano === "small" ? "pequeno" : "grande",
-      `color-${juguete.color}`,
-    ].join(" ");
-    boton.setAttribute("aria-label", nombreEnIngles(juguete));
-    boton.addEventListener("click", () => tocarJuguete(juguete, boton));
-    suelo.appendChild(boton);
-  }
+  ponerJuguetes(estado.juguetes, tocarJuguete);
 }
 
 // Qué hace: empieza una ronda nueva. Leo pone juguetes nuevos en

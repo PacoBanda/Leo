@@ -189,6 +189,10 @@ body {
   background: #e67e22;
 }
 
+#boton-recoger {
+  background: #9b59b6;
+}
+
 /* Las preguntas que tú le haces a Leo. */
 .preguntas {
   display: flex;
@@ -199,6 +203,10 @@ body {
 
 .preguntas button {
   background: #9b59b6;
+}
+
+.preguntas[hidden] {
+  display: none;
 }
 
 /* La zona de la escena: la habitación arriba y el suelo
@@ -338,6 +346,14 @@ body {
 .color-green  { background: #2ecc71; }
 .color-orange { background: #e67e22; }
 .color-purple { background: #9b59b6; }
+
+/* El juguete que vuela hasta el baúl al recoger. */
+.juguete-volando {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  transition: transform 0.75s ease-in-out, opacity 0.75s ease-in-out;
+}
 
 /* Cuando aciertas, el juguete se marca con un borde verde. */
 .juguete.acertado {
