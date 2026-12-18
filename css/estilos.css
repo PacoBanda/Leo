@@ -16,10 +16,10 @@ body {
   color: #33302a;
 }
 
-/* La cabecera: Leo a la izquierda, las estrellas a la derecha. */
+/* La cabecera: solo el nombre de Leo, sin contadores a la vista. */
 .cabecera {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   padding: 12px 20px;
   background: #ffd66e;
@@ -30,11 +30,47 @@ body {
   font-size: 28px;
 }
 
-.estrellas {
-  margin: 0;
-  font-size: 24px;
+/* La bienvenida: el saludo de Leo y, la primera vez, tu nombre. */
+.bienvenida {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.bienvenida[hidden] {
+  display: none;
+}
+
+.bienvenida label {
+  font-size: 20px;
   font-weight: bold;
-  color: #b97e10;
+}
+
+.bienvenida input {
+  font-size: 20px;
+  padding: 12px 16px;
+  border: 3px solid #33302a;
+  border-radius: 999px;
+  max-width: 220px;
+}
+
+#boton-saludar,
+#boton-pais {
+  font-size: 20px;
+  font-weight: bold;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 999px;
+  background: #e67e22;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+#boton-saludar:active,
+#boton-pais:active {
+  transform: scale(0.95);
 }
 
 /* La habitación: todo en columna y centrado. */
@@ -184,4 +220,3 @@ body {
 .preguntas button {
   background: #9b59b6;
 }
-

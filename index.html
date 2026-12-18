@@ -10,13 +10,10 @@
 </head>
 <body>
 
-  <!-- Cabecera: el nombre de Leo y las estrellas que vas ganando. -->
+  <!-- Cabecera: solo el nombre de Leo. La cuenta de aciertos
+       la lleva el sistema por dentro, sin enseñarla. -->
   <header class="cabecera">
     <h1>Leo</h1>
-    <p class="estrellas" aria-label="Stars">
-      <span aria-hidden="true">★</span>
-      <span id="contador-estrellas">0</span>
-    </p>
   </header>
 
   <main class="habitacion">
@@ -26,6 +23,19 @@
 
     <!-- La ayuda en español: se podrá ocultar cuando ya no haga falta. -->
     <p id="ayuda" class="ayuda">Hola, soy Leo. ¡Vamos a jugar!</p>
+
+    <!-- La bienvenida: Leo se presenta la primera vez y saluda
+         según la hora cada vez que entras. La lleva js/bienvenida.js -->
+    <section id="bienvenida" class="bienvenida">
+      <label id="etiqueta-nombre" for="nombre-amigo" hidden>My name is</label>
+      <input id="nombre-amigo" type="text" autocomplete="name"
+             placeholder="My name is..." hidden>
+      <button id="boton-saludar" type="button">Hello, Leo!</button>
+      <label id="etiqueta-pais" for="pais-amigo" hidden>I'm from</label>
+      <input id="pais-amigo" type="text" autocomplete="country-name"
+             placeholder="I'm from..." hidden>
+      <button id="boton-pais" type="button" hidden>I'm from...</button>
+    </section>
 
     <!-- Leo: su dibujo lo crea el archivo js/leo.js -->
     <div id="leo" class="leo" aria-hidden="true"></div>
@@ -47,8 +57,8 @@
 
   <!-- El código vive en archivos pequeños, cada uno con su tarea:
        juguetes.js guarda los datos, voz.js hace hablar a Leo,
-       leo.js dibuja a Leo, juego.js lleva las rondas
-       y main.js arranca todo. -->
+       leo.js dibuja a Leo, bienvenida.js lleva el saludo,
+       juego.js lleva las rondas y main.js arranca todo. -->
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

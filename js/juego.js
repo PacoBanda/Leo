@@ -18,7 +18,10 @@ const estado = {
   juguetes: [],        // Los juguetes que hay en el suelo.
   pedido: null,        // El juguete que Leo ha pedido.
   fraseActual: "",     // La última frase de Leo, para repetirla.
-  estrellas: Number(localStorage.getItem("ingles-leo-estrellas")) || 0,
+  // Los aciertos se cuentan por dentro para que Leo crezca,
+  // pero no se enseñan: esto no es una evaluación.
+  aciertos: Number(localStorage.getItem("ingles-leo-aciertos")) ||
+    Number(localStorage.getItem("ingles-leo-estrellas")) || 0,
 };
 
 // Qué hace: elige el artículo que toca en español, porque la
@@ -37,7 +40,6 @@ const bocadillo = document.getElementById("bocadillo");
 const ayuda = document.getElementById("ayuda");
 const suelo = document.getElementById("juguetes");
 const preguntas = document.getElementById("preguntas");
-const contadorEstrellas = document.getElementById("contador-estrellas");
 
 // Qué hace: Leo dice una frase: se lee en el bocadillo, se oye
 //   con su voz y debajo se lee la ayuda en español.
@@ -51,13 +53,13 @@ function decir(fraseEnIngles, ayudaEnEspanol, alTerminar) {
   hablar(fraseEnIngles, alTerminar);
 }
 
-// Qué hace: suma una estrella, la guarda en el aparato para que
-//   no se pierda al cerrar, y la enseña en la cabecera.
+// Qué hace: suma un acierto y lo guarda en el aparato para que
+//   no se pierda al cerrar. No se enseña en pantalla: la cuenta
+//   es solo para que el sistema sepa cuándo Leo puede crecer.
 // Recibe: nada. Devuelve: nada.
-function ganarEstrella() {
-  estado.estrellas += 1;
-  localStorage.setItem("ingles-leo-estrellas", String(estado.estrellas));
-  contadorEstrellas.textContent = String(estado.estrellas);
+function contarAcierto() {
+  estado.aciertos += 1;
+  localStorage.setItem("ingles-leo-aciertos", String(estado.aciertos));
 }
 
 // Qué hace: pinta en el suelo los juguetes de la ronda.
@@ -97,7 +99,7 @@ function nuevaRonda() {
 }
 
 // Qué hace: responde cuando tocas un juguete. Si es el que Leo
-//   pidió, te elogia, ganas una estrella y empieza otra ronda.
+//   pidió, te elogia, cuenta el acierto y empieza otra ronda.
 //   Si no, te lo dice y te repite lo que quiere.
 // Recibe: el juguete tocado y su botón en la pantalla.
 // Devuelve: nada.
@@ -107,7 +109,7 @@ function tocarJuguete(juguete, boton) {
   }
   if (juguete === estado.pedido) {
     boton.classList.add("acertado");
-    ganarEstrella();
+    contarAcierto();
     const elogio = ELOGIOS[Math.floor(Math.random() * ELOGIOS.length)];
     estado.pedido = null;
     // La ronda nueva espera a que Leo termine de hablar,
@@ -166,11 +168,10 @@ function enseñarPreguntas() {
   preguntas.hidden = false;
 }
 
-// Qué hace: pone el juego en marcha: enseña las estrellas que ya
-//   tenías, pinta unos juguetes de bienvenida y conecta los botones.
+// Qué hace: pone el juego en marcha: pinta unos juguetes de
+//   bienvenida y conecta los botones.
 // Recibe: nada. Devuelve: nada.
 export function iniciarJuego() {
-  contadorEstrellas.textContent = String(estado.estrellas);
   estado.juguetes = crearRonda(JUGUETES_POR_RONDA);
   pintarJuguetes();
 
