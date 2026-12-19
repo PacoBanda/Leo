@@ -27,7 +27,7 @@ export function ponerJuguetes(juguetes, alTocar) {
     boton.type = "button";
     boton.className = [
       "juguete",
-      juguete.tipo === "ball" ? "pelota" : "cubo",
+      juguete.tipo,
       juguete.tamano === "small" ? "pequeno" : "grande",
       `color-${juguete.color}`,
     ].join(" ");

@@ -174,7 +174,7 @@ body {
 /* El hueco de Leo: su dibujo lo pone js/leo.js */
 .leo {
   width: 112px;
-  height: 140px;
+  height: 165px;
   flex: none;
 }
 
@@ -461,13 +461,28 @@ body {
   transform: scale(0.92);
 }
 
-/* La pelota es redonda; el cubo, cuadrado con las esquinas suaves. */
-.pelota {
+/* Cada forma con su dibujo: la pelota redonda, el cubo con
+   las esquinas suaves, y las que entran al crecer recortadas
+   con su silueta. */
+.ball {
   border-radius: 50%;
 }
 
-.cubo {
+.cube {
   border-radius: 14%;
+}
+
+.triangle {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.star {
+  clip-path: polygon(50% 0, 62% 35%, 98% 35%, 68% 57%, 79% 91%,
+    50% 70%, 21% 91%, 32% 57%, 2% 35%, 38% 35%);
+}
+
+.diamond {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
 /* Los dos tamaños que Leo sabe decir: small y big. */

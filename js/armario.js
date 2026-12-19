@@ -119,15 +119,15 @@ function dibujoPrenda(prenda) {
 function dibujoPuesta(prenda) {
   const c = prenda.color;
   const dibujos = {
-    hat: `<path d="M45 44 a40 34 0 0 1 80 0 z" fill="${c}"/><rect x="38" y="42" width="94" height="13" rx="6" fill="${c}"/><circle cx="85" cy="10" r="10" fill="#ffffff"/>`,
-    gloves: `<circle cx="30" cy="148" r="14" fill="${c}"/><circle cx="140" cy="148" r="14" fill="${c}"/>`,
-    "t-shirt": `<rect x="52" y="98" width="66" height="62" rx="18" fill="${c}"/>`,
-    jumper: `<rect x="50" y="96" width="70" height="66" rx="18" fill="${c}"/><rect x="50" y="150" width="70" height="12" fill="#ca6f1e"/>`,
-    coat: `<rect x="48" y="94" width="74" height="70" rx="18" fill="${c}"/><rect x="82" y="100" width="6" height="64" fill="#922b21"/><circle cx="85" cy="116" r="4" fill="#f1c40f"/><circle cx="85" cy="134" r="4" fill="#f1c40f"/>`,
-    boots: `<path d="M48 168 h30 v18 l14 8 v10 H48 z" fill="${c}"/><path d="M88 168 h30 v18 l14 8 v10 H88 z" fill="${c}"/>`,
-    socks: `<ellipse cx="66" cy="194" rx="16" ry="9" fill="${c}"/><ellipse cx="104" cy="194" rx="16" ry="9" fill="${c}"/>`,
-    trousers: `<rect x="58" y="146" width="22" height="44" rx="8" fill="${c}"/><rect x="90" y="146" width="22" height="44" rx="8" fill="${c}"/>`,
-    skirt: `<path d="M58 140 h54 l16 42 q1 8 -8 8 H50 q-9 0 -8 -8 z" fill="${c}"/>`,
+    hat: `<path d="M47 32 a38 32 0 0 1 76 0 z" fill="${c}"/><rect x="40" y="30" width="90" height="13" rx="6" fill="${c}"/><circle cx="85" cy="2" r="9" fill="#ffffff"/>`,
+    gloves: `<circle cx="34" cy="146" r="14" fill="${c}"/><circle cx="136" cy="146" r="14" fill="${c}"/>`,
+    "t-shirt": `<rect x="53" y="78" width="64" height="64" rx="16" fill="${c}"/>`,
+    jumper: `<rect x="51" y="76" width="68" height="68" rx="16" fill="${c}"/><rect x="51" y="132" width="68" height="12" fill="#ca6f1e"/>`,
+    coat: `<rect x="49" y="74" width="72" height="76" rx="16" fill="${c}"/><rect x="82" y="80" width="6" height="70" fill="#922b21"/><circle cx="85" cy="98" r="4" fill="#f1c40f"/><circle cx="85" cy="118" r="4" fill="#f1c40f"/>`,
+    boots: `<path d="M50 196 h30 v18 l14 8 v10 H50 z" fill="${c}"/><path d="M88 196 h30 v18 l14 8 v10 H88 z" fill="${c}"/>`,
+    socks: `<ellipse cx="66" cy="222" rx="17" ry="10" fill="${c}"/><ellipse cx="104" cy="222" rx="17" ry="10" fill="${c}"/>`,
+    trousers: `<rect x="53" y="134" width="64" height="40" rx="8" fill="${c}"/><rect x="60" y="166" width="23" height="52" rx="8" fill="${c}"/><rect x="87" y="166" width="23" height="52" rx="8" fill="${c}"/>`,
+    skirt: `<path d="M54 134 h62 l14 42 q1 8 -8 8 H48 q-9 0 -8 -8 z" fill="${c}"/>`,
   };
   return dibujos[prenda.id];
 }

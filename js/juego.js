@@ -4,7 +4,7 @@
 // preguntarle tú a él, como si le enseñaras.
 // ============================================================
 
-import { crearRonda, nombreEnIngles, nombreEnEspanol, traducir } from "./juguetes.js";
+import { crearRonda, nombreEnIngles, nombreEnEspanol, traducir, TIPOS, tiposDisponibles } from "./juguetes.js";
 import { decir } from "./frases.js";
 import { ponerJuguetes, moverSuelo } from "./suelo.js";
 import { desbloquear, desbloqueado } from "./progreso.js";
@@ -24,6 +24,10 @@ const estado = {
   // pero no se enseñan: esto no es una evaluación.
   aciertos: Number(localStorage.getItem("ingles-leo-aciertos")) ||
     Number(localStorage.getItem("ingles-leo-estrellas")) || 0,
+  // Formas retiradas un tiempo por fallar, y rachas seguidas.
+  retiradas: Number(localStorage.getItem("ingles-leo-retiradas")) || 0,
+  fallosSeguidos: 0,
+  aciertosSeguidos: 0,
 };
 
 // Qué hace: elige el artículo que toca en español, porque la
@@ -31,7 +35,7 @@ const estado = {
 // Recibe: el juguete y si el artículo es definido (la/el)
 //   o indefinido (una/un). Devuelve: el artículo.
 function articulo(juguete, definido) {
-  if (juguete.tipo === "ball") {
+  if (juguete.tipo === "ball" || juguete.tipo === "star") {
     return definido ? "la" : "una";
   }
   return definido ? "el" : "un";
@@ -61,7 +65,7 @@ function pintarJuguetes() {
 // Recibe: nada. Devuelve: nada.
 function nuevaRonda() {
   preguntas.hidden = true;
-  estado.juguetes = crearRonda(JUGUETES_POR_RONDA);
+  estado.juguetes = crearRonda(JUGUETES_POR_RONDA, estado.aciertos, estado.retiradas);
   const posicion = Math.floor(Math.random() * estado.juguetes.length);
   estado.pedido = estado.juguetes[posicion];
   pintarJuguetes();
@@ -82,7 +86,20 @@ function tocarJuguete(juguete, boton) {
   }
   if (juguete === estado.pedido) {
     boton.classList.add("acertado");
+    const formasAntes = tiposDisponibles(estado.aciertos, estado.retiradas).length;
     contarAcierto();
+    estado.fallosSeguidos = 0;
+    estado.aciertosSeguidos += 1;
+    // Si una forma estaba retirada y vuelven los aciertos,
+    // regresa al juego.
+    if (estado.retiradas > 0 && estado.aciertosSeguidos >= 3) {
+      estado.retiradas -= 1;
+      estado.aciertosSeguidos = 0;
+      localStorage.setItem("ingles-leo-retiradas", String(estado.retiradas));
+    }
+    const formasAhora = tiposDisponibles(estado.aciertos, estado.retiradas);
+    const formaNueva = formasAhora.length > formasAntes
+      ? formasAhora[formasAhora.length - 1] : null;
     estado.aciertosSesion = (estado.aciertosSesion || 0) + 1;
     // Tras jugar un rato a las formas, Leo se cansa y nace
     // la historia de recoger: aparece su botón.
@@ -96,9 +113,28 @@ function tocarJuguete(juguete, boton) {
     decir(
       `${elogio} It is a ${nombreEnIngles(juguete)}.`,
       `¡Muy bien! Es ${articulo(juguete, false)} ${nombreEnEspanol(juguete)}.`,
-      () => setTimeout(nuevaRonda, 500)
+      () => {
+        // Una forma nueva entra enseñándola, con su nombre.
+        if (formaNueva) {
+          decir(`Look! A ${formaNueva.en}!`,
+            `¡Mira! ¡${formaNueva.genero === "femenino" ? "Una" : "Un"} ${formaNueva.es}!`,
+            () => setTimeout(nuevaRonda, 500));
+        } else {
+          setTimeout(nuevaRonda, 500);
+        }
+      }
     );
   } else {
+    estado.aciertosSeguidos = 0;
+    estado.fallosSeguidos += 1;
+    // Si los aciertos disminuyen, se vuelve atrás: la última
+    // forma que entró se retira un tiempo, sin castigo.
+    const ganadas = TIPOS.filter((tipo) => estado.aciertos >= tipo.desde).length;
+    if (estado.fallosSeguidos >= 3 && ganadas - estado.retiradas > 2) {
+      estado.retiradas += 1;
+      estado.fallosSeguidos = 0;
+      localStorage.setItem("ingles-leo-retiradas", String(estado.retiradas));
+    }
     decir(
       `No, that is a ${nombreEnIngles(juguete)}. Give me the ${nombreEnIngles(estado.pedido)}, please!`,
       `No, eso es ${articulo(juguete, false)} ${nombreEnEspanol(juguete)}. Dame ${articulo(estado.pedido, true)} ${nombreEnEspanol(estado.pedido)}, por favor.`
@@ -151,7 +187,7 @@ function enseñarPreguntas() {
 //   bienvenida y conecta los botones.
 // Recibe: nada. Devuelve: nada.
 export function iniciarJuego() {
-  estado.juguetes = crearRonda(JUGUETES_POR_RONDA);
+  estado.juguetes = crearRonda(JUGUETES_POR_RONDA, estado.aciertos, estado.retiradas);
   pintarJuguetes();
 
   const cajon = document.getElementById("cajon");

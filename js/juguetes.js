@@ -14,12 +14,26 @@ export const COLORES = [
   { en: "purple", es: "morado",   esFemenino: "morada" },
 ];
 
-// Los tipos de juguete: de momento pelotas y cubos.
-// El género sirve para que la ayuda diga "pelota roja" y "cubo rojo".
+// Los tipos de juguete. Empieza con pelotas y cubos, y con
+// los aciertos entran formas nuevas de una en una: triángulo,
+// estrella y rombo. El género sirve para que la ayuda diga
+// "pelota roja" y "cubo rojo".
 export const TIPOS = [
-  { en: "ball", es: "pelota", genero: "femenino" },
-  { en: "cube", es: "cubo",   genero: "masculino" },
+  { en: "ball",     es: "pelota",   genero: "femenino",  desde: 0 },
+  { en: "cube",     es: "cubo",     genero: "masculino", desde: 0 },
+  { en: "triangle", es: "triángulo", genero: "masculino", desde: 6 },
+  { en: "star",     es: "estrella", genero: "femenino",  desde: 14 },
+  { en: "diamond",  es: "rombo",    genero: "masculino", desde: 24 },
 ];
+
+// Qué hace: dice qué formas están en juego según los aciertos
+//   que llevas y las que se han retirado un tiempo por fallar.
+// Recibe: los aciertos y cuántas formas retiradas hay.
+// Devuelve: los tipos disponibles ahora.
+export function tiposDisponibles(aciertos, retiradas = 0) {
+  const ganadas = TIPOS.filter((tipo) => aciertos >= tipo.desde);
+  return ganadas.slice(0, Math.max(2, ganadas.length - retiradas));
+}
 
 // Los tamaños: pequeño y grande.
 export const TAMANOS = [
@@ -37,9 +51,9 @@ function elegirAlAzar(lista) {
 // Qué hace: crea un juguete al azar, combinando tipo, tamaño y color.
 // Recibe: nada. Devuelve: un juguete, por ejemplo
 //   { tipo: "ball", tamano: "small", color: "red" }
-function crearJuguete() {
+function crearJuguete(tipos) {
   return {
-    tipo: elegirAlAzar(TIPOS).en,
+    tipo: elegirAlAzar(tipos).en,
     tamano: elegirAlAzar(TAMANOS).en,
     color: elegirAlAzar(COLORES).en,
   };
@@ -49,10 +63,11 @@ function crearJuguete() {
 //   para que cuando Leo pida uno solo haya una respuesta buena.
 // Recibe: cuántos juguetes queremos en el suelo.
 // Devuelve: la lista de juguetes de la ronda.
-export function crearRonda(cantidad) {
+export function crearRonda(cantidad, aciertos = 0, retiradas = 0) {
+  const tipos = tiposDisponibles(aciertos, retiradas);
   const ronda = [];
   while (ronda.length < cantidad) {
-    const juguete = crearJuguete();
+    const juguete = crearJuguete(tipos);
     const yaEsta = ronda.some((otro) =>
       otro.tipo === juguete.tipo &&
       otro.tamano === juguete.tamano &&
