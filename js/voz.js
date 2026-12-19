@@ -50,6 +50,7 @@ function trozosGrabados(frase) {
     /^(Yes! Well done!|Great job!|Perfect!|That's right!) (This is the .+\.)$/,
     /^(Today is .+\.) (No school today!|I have school today!)$/,
     /^(I'm so happy you came!) (Today is .+\.) (No school today!|I have school today!) (Let's play!)$/,
+    /^(Tomorrow is .+\.) (Let's play again tomorrow!)$/,
   ];
   for (const patron of patrones) {
     const trozos = frase.match(patron);

@@ -11,6 +11,7 @@ import { iniciarHabitacion } from "./habitacion.js";
 import { iniciarJuego } from "./juego.js";
 import { iniciarRecoger } from "./recoger.js";
 import { iniciarConfiguracion } from "./configuracion.js";
+import { iniciarDespedida } from "./despedida.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"));
@@ -33,3 +34,7 @@ iniciarRecoger();
 // Y el engranaje de configuración, para ajustar la
 // velocidad de la voz de Leo a tu ritmo.
 iniciarConfiguracion();
+
+// Y la despedida, para irte de casa de Leo como en una
+// conversación de verdad, con un adiós distinto cada vez.
+iniciarDespedida();

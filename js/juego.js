@@ -5,7 +5,7 @@
 // ============================================================
 
 import { crearRonda, nombreEnIngles, nombreEnEspanol, traducir } from "./juguetes.js";
-import { decir, repetirUltima } from "./frases.js";
+import { decir } from "./frases.js";
 import { ponerJuguetes } from "./suelo.js";
 
 // Cuántos juguetes hay en el suelo en cada ronda.
@@ -148,8 +148,6 @@ export function iniciarJuego() {
 
   document.getElementById("boton-jugar")
     .addEventListener("click", nuevaRonda);
-  document.getElementById("boton-escuchar")
-    .addEventListener("click", repetirUltima);
   document.getElementById("boton-preguntar")
     .addEventListener("click", enseñarPreguntas);
 }

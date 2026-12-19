@@ -22,8 +22,9 @@
     <!-- A la izquierda, Leo y la conversación. -->
     <section class="panel-conversacion">
 
-      <!-- El bocadillo: aquí se lee lo que Leo dice en inglés. -->
-      <p id="bocadillo" class="bocadillo">Hello! I am Leo. Let's play!</p>
+      <!-- El bocadillo: aquí se lee lo que Leo dice en inglés.
+           Si lo tocas, Leo repite su última frase. -->
+      <p id="bocadillo" class="bocadillo" title="Listen again · Toca para escucharlo otra vez">Hello! I am Leo. Let's play!</p>
 
       <!-- La ayuda en español: se podrá ocultar cuando ya no haga falta. -->
       <p id="ayuda" class="ayuda">Hola, soy Leo. ¡Vamos a jugar!</p>
@@ -34,33 +35,50 @@
         <label id="etiqueta-nombre" for="nombre-amigo" hidden>My name is</label>
         <input id="nombre-amigo" type="text" autocomplete="name"
                placeholder="My name is..." hidden>
-        <button id="boton-saludar" type="button">Hello, Leo!</button>
         <label id="etiqueta-pais" for="pais-amigo" hidden>I'm from</label>
         <input id="pais-amigo" type="text" autocomplete="country-name"
                placeholder="I'm from..." hidden>
         <button id="boton-pais" type="button" hidden>I'm from...</button>
-        <!-- Cómo estás hoy: eliges tu frase y la dices en voz alta. -->
-        <div id="animos" class="animos" hidden>
-          <button type="button" data-animo="happy">I'm happy!</button>
-          <button type="button" data-animo="fine">I'm fine.</button>
-          <button type="button" data-animo="tired">I'm tired.</button>
-        </div>
+      </section>
+
+      <!-- La despedida: al irte, Leo te dice adiós y puedes
+           volver a entrar sin recargar a mano.
+           Lo lleva js/despedida.js -->
+      <section id="despedida" class="bienvenida" hidden>
+        <button id="boton-volver" type="button">Hello again!</button>
       </section>
 
       <!-- Leo: su dibujo lo crea el archivo js/leo.js -->
       <div id="leo" class="leo" aria-hidden="true"></div>
 
-      <!-- Los botones para jugar con Leo. -->
-      <nav class="botones">
-        <button id="boton-jugar" type="button">Let's play!</button>
-        <button id="boton-buscar" type="button">Find it!</button>
-        <button id="boton-recoger" type="button">Tidy up!</button>
-        <button id="boton-escuchar" type="button">Listen again</button>
-        <button id="boton-preguntar" type="button">Ask Leo</button>
-      </nav>
+      <!-- Los botones, separados por lo que haces tú en cada uno:
+           jugar con Leo (Leo pide y tú tocas) y yo digo (hablas tú).
+           Para oír otra vez a Leo, se toca su bocadillo. -->
+      <div class="grupo-botones">
+        <p class="titulo-grupo">Play with Leo · Jugar con Leo</p>
+        <nav class="botones">
+          <button id="boton-jugar" type="button">Let's play!</button>
+          <button id="boton-buscar" type="button">Find it!</button>
+          <button id="boton-recoger" type="button">Tidy up!</button>
+        </nav>
+      </div>
 
-      <!-- Las respuestas cuando te toca preguntar a ti. -->
-      <section id="preguntas" class="preguntas" hidden></section>
+      <div class="grupo-botones">
+        <p class="titulo-grupo">I say · Yo digo</p>
+        <nav class="botones">
+          <button id="boton-saludar" type="button">Hello, Leo!</button>
+          <button id="boton-preguntar" type="button">Ask Leo</button>
+          <button id="boton-despedirse" type="button">Say goodbye!</button>
+        </nav>
+        <!-- Tus frases cuando te toca decir: aparecen aquí,
+             en tu grupo, porque las dices tú. -->
+        <div id="animos" class="animos" hidden>
+          <button type="button" data-animo="happy">I'm happy!</button>
+          <button type="button" data-animo="fine">I'm fine.</button>
+          <button type="button" data-animo="tired">I'm tired.</button>
+        </div>
+        <section id="preguntas" class="preguntas" hidden></section>
+      </div>
 
       <!-- La configuración: abajo en el lateral, un engranaje
            que abre el ajuste de velocidad de la voz de Leo.

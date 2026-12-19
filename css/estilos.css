@@ -75,6 +75,7 @@ body {
 
 /* El bocadillo de Leo: blanco, redondeado y con la frase en grande. */
 .bocadillo {
+  cursor: pointer;
   margin: 0;
   width: 100%;
   background: #ffffff;
@@ -111,6 +112,7 @@ body {
 .animos {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 
@@ -151,7 +153,8 @@ body {
 }
 
 #boton-saludar,
-#boton-pais {
+#boton-pais,
+#boton-volver {
   font-size: 19px;
   font-weight: bold;
   padding: 12px 20px;
@@ -163,7 +166,8 @@ body {
 }
 
 #boton-saludar:active,
-#boton-pais:active {
+#boton-pais:active,
+#boton-volver:active {
   transform: scale(0.95);
 }
 
@@ -199,6 +203,20 @@ body {
   cursor: pointer;
 }
 
+.grupo-botones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titulo-grupo {
+  margin: 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: #7a7264;
+  text-align: center;
+}
+
 .botones button:active,
 .preguntas button:active {
   transform: scale(0.95);
@@ -216,6 +234,11 @@ body {
 
 #boton-recoger {
   background: #9b59b6;
+}
+
+/* Say goodbye!, en azul tranquilo, como irse a casa. */
+#boton-despedirse {
+  background: #3498db;
 }
 
 /* Las preguntas que tú le haces a Leo. */

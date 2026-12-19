@@ -2,8 +2,8 @@
 // frases.js — Lo que Leo dice.
 // Todo lo que Leo dice pasa por aquí: se lee en el bocadillo,
 // se oye con su voz y debajo se lee la ayuda en español.
-// Así, el botón Listen again repite siempre la última frase,
-// sea de la bienvenida, de la habitación o del juego.
+// Si tocas el bocadillo, Leo repite su última frase, sea de
+// la bienvenida, de la habitación o del juego.
 // ============================================================
 
 import { hablar } from "./voz.js";
@@ -43,3 +43,7 @@ export function repetirUltima() {
     hablar(ultimaFrase);
   }
 }
+
+// Tocar el bocadillo es pedirle a Leo que lo repita, sin
+// necesidad de un botón de ayuda ocupando sitio.
+bocadillo.addEventListener("click", repetirUltima);
