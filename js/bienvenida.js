@@ -3,8 +3,11 @@
 // La primera vez es un diálogo por turnos: Leo se presenta,
 // pregunta tu nombre y de dónde vienes, y se sorprende de lo
 // lejos que está España. Eres su amigo que viene de España.
-// Las siguientes veces te saluda según la hora: buenos días,
-// tardes o noche.
+// Las siguientes veces la bienvenida está viva: te saluda
+// según la hora, dice lo contento que está de que vengas y
+// el día de hoy de verdad, te pregunta cómo estás y reacciona
+// según le respondas. Los días entran viviendo el calendario,
+// uno en cada visita, sin lección de los siete de golpe.
 // ============================================================
 
 import { decir, mostrar } from "./frases.js";
@@ -59,6 +62,35 @@ const botonSaludar = document.getElementById("boton-saludar");
 const etiquetaPais = document.getElementById("etiqueta-pais");
 const campoPais = document.getElementById("pais-amigo");
 const botonPais = document.getElementById("boton-pais");
+const animos = document.getElementById("animos");
+
+// Los días de la semana, en inglés y en español, empezando
+// en domingo porque así los cuenta el aparato.
+const DIAS = [
+  { enIngles: "Sunday", enEspanol: "domingo" },
+  { enIngles: "Monday", enEspanol: "lunes" },
+  { enIngles: "Tuesday", enEspanol: "martes" },
+  { enIngles: "Wednesday", enEspanol: "miércoles" },
+  { enIngles: "Thursday", enEspanol: "jueves" },
+  { enIngles: "Friday", enEspanol: "viernes" },
+  { enIngles: "Saturday", enEspanol: "sábado" },
+];
+
+// Qué hace: dice el día de hoy de verdad y si Leo tiene
+//   colegio o no, según sea diario o fin de semana.
+// Recibe: nada.
+// Devuelve: la frase en inglés y en español.
+function fraseDelDia() {
+  const hoy = new Date().getDay();
+  const dia = DIAS[hoy];
+  const finDeSemana = hoy === 0 || hoy === 6;
+  return {
+    enIngles: `Today is ${dia.enIngles}. ` +
+      (finDeSemana ? "No school today!" : "I have school today!"),
+    enEspanol: `Hoy es ${dia.enEspanol}. ` +
+      (finDeSemana ? "¡Hoy no hay colegio!" : "¡Hoy tengo colegio!"),
+  };
+}
 
 // Qué hace: elige el saludo que toca según la hora del aparato.
 // Recibe: nada. Devuelve: el saludo en inglés y en español.
@@ -166,17 +198,25 @@ function preguntarDeDondeVienes() {
         campoPais.hidden = true;
         botonPais.hidden = true;
         decir(
-          `Wow! ${paisBonito}! That's very far away! I live here. This is my room. Let's play!`,
-          `¡Guau! ¡${paisBonito}! ¡Eso está muy lejos! Yo vivo aquí. Esta es mi habitación. ¡Vamos a jugar!`,
-          () => { panel.hidden = true; }
+          `Wow! ${paisBonito}! That's very far away! I live here. This is my room.`,
+          `¡Guau! ¡${paisBonito}! ¡Eso está muy lejos! Yo vivo aquí. Esta es mi habitación.`,
+          () => {
+            const dia = fraseDelDia();
+            decir(
+              `I'm so happy you came! ${dia.enIngles} Let's play!`,
+              `¡Qué contento estoy de que vengas! ${dia.enEspanol} ¡Vamos a jugar!`,
+              () => { panel.hidden = true; }
+            );
+          }
         );
       };
     }
   );
 }
 
-// Qué hace: prepara la bienvenida. Si Leo ya sabe tu nombre, te
-//   saluda por tu nombre según la hora. Si es la primera vez,
+// Qué hace: prepara la bienvenida. Si Leo ya sabe tu nombre,
+//   la bienvenida está viva: saludo según la hora, ánimos, el
+//   día de hoy y cómo estás. Si es la primera vez,
 //   empieza la conversación de presentación. El saludo se oye
 //   al tocar el botón, porque el navegador no deja hablar a Leo
 //   hasta que tocas la pantalla.
@@ -193,10 +233,45 @@ export function iniciarBienvenida() {
   mostrar(`${saludo.enIngles}, ${nombre}!`,
     `¡${saludo.enEspanol}, ${nombre}! Toca el botón para saludarle.`);
   botonSaludar.addEventListener("click", () => {
+    botonSaludar.hidden = true;
     decir(
-      `${saludo.enIngles}, ${nombre}! Let's play in my room!`,
-      `¡${saludo.enEspanol}, ${nombre}! ¡Vamos a jugar en mi habitación!`,
-      () => { panel.hidden = true; }
+      `${saludo.enIngles}, ${nombre}! I'm so happy you came!`,
+      `¡${saludo.enEspanol}, ${nombre}! ¡Qué contento estoy de que vengas!`,
+      () => {
+        const dia = fraseDelDia();
+        decir(dia.enIngles, dia.enEspanol, () => {
+          decir("How are you today?", "¿Cómo estás hoy?", () => {
+            animos.hidden = false;
+            ayuda.textContent =
+              "Elige cómo estás, dilo en voz alta y toca tu frase.";
+          });
+        });
+      }
     );
+  }, { once: true });
+
+  // Leo reacciona según cómo estés, sin castigo: si estás
+  // cansado, hoy se juega despacio.
+  const reacciones = {
+    happy: {
+      enIngles: "Great! I'm happy too! I love playing with you! Let's play!",
+      enEspanol: "¡Genial! ¡Yo también estoy contento! ¡Me encanta jugar contigo! ¡Vamos a jugar!",
+    },
+    fine: {
+      enIngles: "Good! I love playing with you! Let's play!",
+      enEspanol: "¡Bien! ¡Me encanta jugar contigo! ¡Vamos a jugar!",
+    },
+    tired: {
+      enIngles: "Oh no. Let's play slowly today. I love playing with you!",
+      enEspanol: "Oh, no. Hoy jugamos despacio. ¡Me encanta jugar contigo!",
+    },
+  };
+  animos.querySelectorAll("button").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      animos.hidden = true;
+      const reaccion = reacciones[boton.dataset.animo];
+      decir(reaccion.enIngles, reaccion.enEspanol,
+        () => { panel.hidden = true; });
+    });
   });
 }
