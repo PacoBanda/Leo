@@ -291,4 +291,9 @@ export const AUDIOS = {
   "This is my toy box!": "audio/cajon/this-is-my-toy-box.mp3",
   "This is my toy box! Let's play shapes and colours!": "audio/cajon/this-is-my-toy-box-lets-play-shapes-and-colours.mp3",
   "This is my toy box! Let's play!": "audio/cajon/this-is-my-toy-box-lets-play.mp3",
+  "This is my pink skirt. I love it!": "audio/armario/this-is-my-pink-skirt-i-love-it.mp3",
+  "Touch my pink skirt!": "audio/armario/touch-my-pink-skirt.mp3",
+  "No, this is my pink skirt.": "audio/armario/no-this-is-my-pink-skirt.mp3",
+  "Put the pink skirt on my legs, please!": "audio/armario/put-the-pink-skirt-on-my-legs-please.mp3",
+  "Thank you! I love my skirt!": "audio/armario/thank-you-i-love-my-skirt.mp3",
 };

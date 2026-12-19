@@ -8,6 +8,7 @@
 
 import { hablar, obtenerVelocidad, ponerVelocidad } from "./voz.js";
 import { desbloqueado, fijarDesbloqueo } from "./progreso.js";
+import { genero, nombre, ponerGenero, ponerNombre } from "./personaje.js";
 
 // Qué hace: enseña la velocidad como se lee en el panel,
 //   por ejemplo 0,75×.
@@ -42,6 +43,23 @@ export function iniciarConfiguracion() {
     casilla.addEventListener("change", () => {
       fijarDesbloqueo(casilla.dataset.aprendido, casilla.checked);
     });
+  });
+
+  // El personaje: niño o niña y su nombre. Al cambiarlo, la
+  // página se recarga para que todo nazca ya con él.
+  const radios = panel.querySelectorAll('input[name="personaje"]');
+  const campoNombre = document.getElementById("nombre-personaje");
+  radios.forEach((radio) => {
+    radio.checked = radio.value === genero();
+    radio.addEventListener("change", () => {
+      ponerGenero(radio.value);
+      location.reload();
+    });
+  });
+  campoNombre.value = nombre();
+  campoNombre.addEventListener("change", () => {
+    ponerNombre(campoNombre.value);
+    location.reload();
   });
 
   boton.addEventListener("click", () => {

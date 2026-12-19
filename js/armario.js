@@ -8,6 +8,8 @@
 // ============================================================
 
 import { decir } from "./frases.js";
+import { ensenarMueble } from "./habitacion.js";
+import { genero } from "./personaje.js";
 
 // Las prendas del armario, cada una con su color ya conocido,
 // su parte del cuerpo y su para qué.
@@ -60,7 +62,18 @@ const PRENDAS = [
     presentacionEs: "Estos son mis pantalones naranjas. ¡Me cubren las piernas!",
     orden: "Put the trousers on your legs!", ordenEs: "¡Ponte los pantalones en las piernas!",
     gracias: "Thank you! My legs are warm!", graciasEs: "¡Gracias! ¡Tengo las piernas calientes!" },
+  { id: "skirt", nombre: "pink skirt", nombreEs: "falda rosa", color: "#e84393",
+    parte: "legs", parteEs: "piernas", plural: false, soloNina: true,
+    presentacion: "This is my pink skirt. I love it!",
+    presentacionEs: "Esta es mi falda rosa. ¡Me encanta!",
+    orden: "Put the skirt on my legs!", ordenEs: "¡Ponme la falda en las piernas!",
+    gracias: "Thank you! I love my skirt!", graciasEs: "¡Gracias! ¡Me encanta mi falda!" },
 ];
+
+// Las prendas de este armario: la falda solo está en el de
+// la niña; los pantalones están en los dos.
+const PRENDAS_VISIBLES = PRENDAS.filter(
+  (prenda) => !prenda.soloNina || genero() === "nina");
 
 // Las partes del cuerpo que entran con el armario, tocables
 // en el propio Leo.
@@ -94,6 +107,7 @@ function dibujoPrenda(prenda) {
     boots: `<path d="M24 14 h24 v44 l20 12 v14 H24 z" fill="${c}"/><path d="M56 14 h24 v44 l20 12 v14 H56 z" fill="${c}" opacity="0.82"/><rect x="24" y="80" width="44" height="8" fill="#b7950b"/><rect x="56" y="80" width="44" height="8" fill="#b7950b"/>`,
     socks: `<path d="M30 12 h22 v34 l18 14 q8 7 2 16 q-6 8-18 4 l-24-12 z" fill="${c}"/><rect x="30" y="12" width="22" height="10" fill="#ffffff"/>`,
     trousers: `<path d="M28 14 h44 l6 74 h-24 l-4-48 -4 48 H22 z" fill="${c}"/><rect x="28" y="14" width="44" height="10" fill="#ca6f1e"/>`,
+    skirt: `<path d="M34 16 h32 l16 58 q1 8 -8 8 H26 q-9 0 -8 -8 z" fill="${c}"/><rect x="34" y="16" width="32" height="10" fill="#fd79a8"/>`,
   };
   return `<svg viewBox="0 0 100 100" role="img" aria-label="${prenda.nombre}">${dibujos[prenda.id]}</svg>`;
 }
@@ -113,6 +127,7 @@ function dibujoPuesta(prenda) {
     boots: `<path d="M48 168 h30 v18 l14 8 v10 H48 z" fill="${c}"/><path d="M88 168 h30 v18 l14 8 v10 H88 z" fill="${c}"/>`,
     socks: `<ellipse cx="66" cy="194" rx="16" ry="9" fill="${c}"/><ellipse cx="104" cy="194" rx="16" ry="9" fill="${c}"/>`,
     trousers: `<rect x="58" y="146" width="22" height="44" rx="8" fill="${c}"/><rect x="90" y="146" width="22" height="44" rx="8" fill="${c}"/>`,
+    skirt: `<path d="M58 140 h54 l16 42 q1 8 -8 8 H50 q-9 0 -8 -8 z" fill="${c}"/>`,
   };
   return dibujos[prenda.id];
 }
@@ -122,9 +137,9 @@ function dibujoPuesta(prenda) {
 //   repetir dos veces seguidas la misma.
 // Recibe: nada. Devuelve: nada.
 function pedirTocar() {
-  let prenda = PRENDAS[Math.floor(Math.random() * PRENDAS.length)];
+  let prenda = PRENDAS_VISIBLES[Math.floor(Math.random() * PRENDAS_VISIBLES.length)];
   while (pedido && prenda.id === pedido.id) {
-    prenda = PRENDAS[Math.floor(Math.random() * PRENDAS.length)];
+    prenda = PRENDAS_VISIBLES[Math.floor(Math.random() * PRENDAS_VISIBLES.length)];
   }
   pedido = prenda;
   paso = "prenda";
@@ -191,7 +206,7 @@ export function iniciarArmario() {
   const preguntas = document.getElementById("preguntas");
 
   // Las prendas dentro del armario abierto, tocables.
-  for (const prenda of PRENDAS) {
+  for (const prenda of PRENDAS_VISIBLES) {
     const boton = document.createElement("button");
     boton.type = "button";
     boton.className = "prenda";
@@ -217,7 +232,12 @@ export function iniciarArmario() {
   });
 
   document.getElementById("boton-armario").addEventListener("click", () => {
+    // El armario se abre donde está el armario de verdad: el
+    // panel vive dentro de la escena, junto a su mueble, y la
+    // habitación se desplaza hasta él.
+    document.getElementById("escena-interior").appendChild(panel);
     panel.hidden = false;
+    ensenarMueble("wardrobe");
     decir("I want to show you my clothes!",
       "¡Quiero enseñarte mi ropa!", pedirTocar);
 

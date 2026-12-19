@@ -7,6 +7,7 @@
 // ============================================================
 
 import { hablar } from "./voz.js";
+import { nombre } from "./personaje.js";
 
 // Los huecos de la página donde se lee lo que Leo dice.
 const bocadillo = document.getElementById("bocadillo");
@@ -22,8 +23,11 @@ let ultimaFrase = "";
 // Devuelve: nada.
 export function mostrar(fraseEnIngles, ayudaEnEspanol) {
   ultimaFrase = fraseEnIngles;
-  bocadillo.textContent = fraseEnIngles;
-  ayuda.textContent = ayudaEnEspanol;
+  // Lo que se lee lleva su nombre, se llame Leo, Lea o como
+  // le hayas puesto. La voz grabada se queda como está hasta
+  // grabar variantes con cada nombre.
+  bocadillo.textContent = fraseEnIngles.replaceAll("Leo", nombre());
+  ayuda.textContent = ayudaEnEspanol.replaceAll("Leo", nombre());
 }
 
 // Qué hace: Leo dice una frase: se lee en el bocadillo, se oye

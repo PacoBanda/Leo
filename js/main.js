@@ -14,9 +14,11 @@ import { iniciarConfiguracion } from "./configuracion.js";
 import { iniciarDespedida } from "./despedida.js";
 import { iniciarArmario } from "./armario.js";
 import { aplicarDesbloqueos } from "./progreso.js";
+import { genero, aplicarNombre } from "./personaje.js";
 
 // Leo aparece en su hueco, junto a la conversación.
-dibujarLeo(document.getElementById("leo"));
+dibujarLeo(document.getElementById("leo"), genero());
+aplicarNombre();
 
 // Solo se ven los botones de lo que Leo ya te ha enseñado.
 aplicarDesbloqueos();

@@ -36,7 +36,7 @@
            jugar con Leo (Leo pide y tú tocas) y yo digo (hablas tú).
            Para oír otra vez a Leo, se toca su bocadillo. -->
       <div class="grupo-botones">
-        <p class="titulo-grupo">Play with Leo · Jugar con Leo</p>
+        <p class="titulo-grupo">Play with <span data-nombre>Leo</span> · Jugar con <span data-nombre>Leo</span></p>
         <nav class="botones">
           <!-- Cada botón aparece solo cuando Leo te enseña
                esa cosa. Lo lleva js/progreso.js -->
@@ -50,8 +50,8 @@
       <div class="grupo-botones">
         <p class="titulo-grupo">I say · Yo digo</p>
         <nav class="botones">
-          <button id="boton-saludar" type="button">Hello, Leo!</button>
-          <button id="boton-preguntar" type="button" hidden>Ask Leo</button>
+          <button id="boton-saludar" type="button">Hello, <span data-nombre>Leo</span>!</button>
+          <button id="boton-preguntar" type="button" hidden>Ask <span data-nombre>Leo</span></button>
           <button id="boton-despedirse" type="button">Say goodbye!</button>
         </nav>
         <!-- Tus frases cuando te toca decir: aparecen aquí,
@@ -95,6 +95,10 @@
           <!-- Aprendido: lo que Leo ya te ha enseñado, por
                categorías. Marcar o desmarcar a mano sirve para
                probar cualquier punto sin empezar de cero. -->
+          <h3>Personaje</h3>
+          <label><input type="radio" name="personaje" value="nino"> Niño</label>
+          <label><input type="radio" name="personaje" value="nina"> Niña</label>
+          <label>Nombre <input id="nombre-personaje" type="text" maxlength="20"></label>
           <h3>Aprendido</h3>
           <p class="categoria-aprendido">La habitación</p>
           <label><input type="checkbox" data-aprendido="habitacion"> Find it!</label>

@@ -11,7 +11,7 @@
 // Qué hace: dibuja a Leo con los brazos bajados, natural.
 // Recibe: el hueco de la página donde va Leo (el div #leo).
 // Devuelve: nada, Leo queda dibujado en su hueco.
-export function dibujarLeo(hueco) {
+export function dibujarLeo(hueco, genero = "nino") {
   hueco.innerHTML = `
     <svg viewBox="0 0 170 210" role="img" aria-label="Leo">
       <!-- Las piernas y los zapatos -->
@@ -20,8 +20,12 @@ export function dibujarLeo(hueco) {
       <ellipse cx="66" cy="194" rx="15" ry="8" fill="#e74c3c"/>
       <ellipse cx="104" cy="194" rx="15" ry="8" fill="#e74c3c"/>
 
-      <!-- El cuerpo: una camiseta verde -->
-      <rect x="52" y="98" width="66" height="62" rx="18" fill="#2ecc71"/>
+      <!-- El cuerpo: una camiseta verde si es niño, un
+           vestido si es niña -->
+      ${genero === "nina"
+        ? `<path d="M58 96 h54 l10 44 q1 8 -8 8 h-58 q-9 0 -8 -8 z" fill="#e84393"/>
+           <rect x="58" y="96" width="54" height="16" rx="8" fill="#fd79a8"/>`
+        : `<rect x="52" y="98" width="66" height="62" rx="18" fill="#2ecc71"/>`}
 
       <!-- El brazo izquierdo, bajado -->
       <rect x="34" y="104" width="15" height="46" rx="7" fill="#f6c89f"
@@ -33,12 +37,21 @@ export function dibujarLeo(hueco) {
             transform="rotate(-14 129 104)"/>
       <circle cx="140" cy="148" r="11" fill="#f6c89f"/>
 
+      <!-- El pelo largo por detrás, si es niña -->
+      ${genero === "nina"
+        ? `<path d="M42 118 q-8 -84 43 -86 q51 2 43 86 q-14 8 -22 0 q6 -58 -21 -60 q-27 2 -21 60 q-8 8 -22 0 z" fill="#7a4a21"/>`
+        : ""}
+
       <!-- La cabeza -->
       <circle cx="85" cy="58" r="42" fill="#f6c89f"/>
 
-      <!-- El pelo -->
-      <path d="M43 56 a42 42 0 0 1 84 0 l0 -6 a42 34 0 0 0 -84 0 z"
-            fill="#7a4a21"/>
+      <!-- El pelo: corto si es niño, largo con lazo si es niña -->
+      ${genero === "nina"
+        ? `<path d="M43 58 a42 42 0 0 1 84 0 q-10 -22 -42 -22 q-32 0 -42 22 z" fill="#7a4a21"/>
+           <path d="M85 20 l-20 -12 q-4 12 4 20 z M85 20 l20 -12 q4 12 -4 20 z" fill="#e84393"/>
+           <circle cx="85" cy="20" r="7" fill="#fd79a8"/>`
+        : `<path d="M43 56 a42 42 0 0 1 84 0 l0 -6 a42 34 0 0 0 -84 0 z"
+            fill="#7a4a21"/>`}
 
       <!-- Los ojos -->
       <circle cx="69" cy="60" r="5" fill="#33302a"/>

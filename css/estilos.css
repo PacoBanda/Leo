@@ -573,9 +573,10 @@ body {
 .armario {
   position: absolute;
   top: 12px;
-  right: 12px;
+  /* Junto al armario de la escena: se abre donde está. */
+  left: 600px;
   bottom: 12px;
-  width: min(430px, 72%);
+  width: 430px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -715,4 +716,13 @@ body {
   align-items: center;
   min-height: 0;
   flex: 1;
+}
+
+/* El nombre del personaje en configuración. */
+#nombre-personaje {
+  font-size: 16px;
+  padding: 6px 10px;
+  border: 2px solid #33302a;
+  border-radius: 999px;
+  max-width: 130px;
 }
