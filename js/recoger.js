@@ -10,8 +10,9 @@
 // ============================================================
 
 import { crearRonda, nombreEnIngles, nombreEnEspanol } from "./juguetes.js";
-import { ponerJuguetes, quitarJuguete, botonDe, juguetesEnElSuelo } from "./suelo.js";
+import { ponerJuguetes, quitarJuguete, botonDe, juguetesEnElSuelo, moverSuelo } from "./suelo.js";
 import { decir } from "./frases.js";
+import { desbloquear } from "./progreso.js";
 
 // Cuántos juguetes hay que recoger en el suelo.
 const JUGUETES_A_RECOGER = 4;
@@ -189,6 +190,10 @@ function decirleALeo(juguete) {
 function terminarDeRecoger() {
   estado.pedido = null;
   estado.teTocaDecir = false;
+  // La habitación limpia abre la siguiente aventura: Leo ya
+  // puede enseñarte su ropa y aparece el botón del armario.
+  desbloquear("armario");
+  document.getElementById("juguetes").hidden = true;
   decir(
     "The room is clean! Thank you! Now I can show you my clothes!",
     "¡La habitación está limpia! ¡Gracias! ¡Ahora sí puedo enseñarte mi ropa!"
@@ -201,6 +206,9 @@ function terminarDeRecoger() {
 // Recibe: nada. Devuelve: nada.
 function empezarARecoger() {
   tusFrases.hidden = true;
+  // Al recoger, los juguetes están en el suelo de la
+  // habitación, abajo, para guardarlos en el baúl.
+  moverSuelo(document.querySelector(".escena-zona"));
   decir(
     "I'm tired of playing with shapes. Shall we play something else?",
     "Estoy cansado de jugar con las figuras. ¿Jugamos a otra cosa?",

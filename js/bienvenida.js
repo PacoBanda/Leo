@@ -11,6 +11,8 @@
 // ============================================================
 
 import { decir, mostrar } from "./frases.js";
+import { desbloquear } from "./progreso.js";
+import { ensenarMueble } from "./habitacion.js";
 
 // Dónde se guarda tu nombre en el aparato, para saludarte
 // por tu nombre cada vez que vuelvas.
@@ -201,11 +203,29 @@ function preguntarDeDondeVienes() {
           `Wow! ${paisBonito}! That's very far away! I live here. This is my room.`,
           `¡Guau! ¡${paisBonito}! ¡Eso está muy lejos! Yo vivo aquí. Esta es mi habitación.`,
           () => {
+            // Leo te enseña su habitación recorriéndola y se
+            // para en su cajón de juguetes, señalándolo, antes
+            // de que aparezca su botón.
+            ensenarMueble("window");
             const dia = fraseDelDia();
             decir(
-              `I'm so happy you came! ${dia.enIngles} Let's play!`,
-              `¡Qué contento estoy de que vengas! ${dia.enEspanol} ¡Vamos a jugar!`,
-              () => { panel.hidden = true; }
+              `I'm so happy you came! ${dia.enIngles}`,
+              `¡Qué contento estoy de que vengas! ${dia.enEspanol}`,
+              () => {
+                ensenarMueble("toy-box");
+                decir(
+                  "This is my toy box! Let's play!",
+                  "¡Este es mi cajón de juguetes! ¡Vamos a jugar!",
+                  () => {
+                    panel.hidden = true;
+                    // Ya te ha enseñado su habitación y su cajón:
+                    // desde ahora aparecen sus botones.
+                    desbloquear("habitacion");
+                    desbloquear("cajon");
+                    desbloquear("formas");
+                  }
+                );
+              }
             );
           }
         );
@@ -229,6 +249,11 @@ export function iniciarBienvenida() {
     primeraConversacion();
     return;
   }
+
+  // Si ya te conoce, ya te enseñó su habitación y su cajón.
+  desbloquear("habitacion");
+  desbloquear("cajon");
+  desbloquear("formas");
 
   mostrar(`${saludo.enIngles}, ${nombre}!`,
     `¡${saludo.enEspanol}, ${nombre}! Toca el botón para saludarle.`);

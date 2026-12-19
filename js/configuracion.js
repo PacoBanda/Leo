@@ -7,6 +7,7 @@
 // ============================================================
 
 import { hablar, obtenerVelocidad, ponerVelocidad } from "./voz.js";
+import { desbloqueado, fijarDesbloqueo } from "./progreso.js";
 
 // Qué hace: enseña la velocidad como se lee en el panel,
 //   por ejemplo 0,75×.
@@ -28,8 +29,24 @@ export function iniciarConfiguracion() {
   deslizador.value = String(obtenerVelocidad());
   valor.textContent = textoVelocidad(obtenerVelocidad());
 
+  // El panel Aprendido: cada casilla dice si Leo ya te ha
+  // enseñado esa cosa, y marcarla o desmarcarla a mano lo
+  // cambia al momento, para probar sin empezar de cero.
+  const casillas = panel.querySelectorAll("[data-aprendido]");
+  function refrescarAprendido() {
+    casillas.forEach((casilla) => {
+      casilla.checked = desbloqueado(casilla.dataset.aprendido);
+    });
+  }
+  casillas.forEach((casilla) => {
+    casilla.addEventListener("change", () => {
+      fijarDesbloqueo(casilla.dataset.aprendido, casilla.checked);
+    });
+  });
+
   boton.addEventListener("click", () => {
     panel.hidden = !panel.hidden;
+    if (!panel.hidden) refrescarAprendido();
   });
 
   // Mientras mueves el deslizador, solo cambia el número.

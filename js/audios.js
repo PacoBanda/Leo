@@ -288,4 +288,7 @@ export const AUDIOS = {
   "Put the yellow wellington boots on my feet, please!": "audio/armario/put-the-yellow-wellington-boots-on-my-feet-please.mp3",
   "Put the purple socks on my feet, please!": "audio/armario/put-the-purple-socks-on-my-feet-please.mp3",
   "Put the orange trousers on my legs, please!": "audio/armario/put-the-orange-trousers-on-my-legs-please.mp3",
+  "This is my toy box!": "audio/cajon/this-is-my-toy-box.mp3",
+  "This is my toy box! Let's play shapes and colours!": "audio/cajon/this-is-my-toy-box-lets-play-shapes-and-colours.mp3",
+  "This is my toy box! Let's play!": "audio/cajon/this-is-my-toy-box-lets-play.mp3",
 };

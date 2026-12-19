@@ -265,6 +265,23 @@ function pedirUnMueble() {
   );
 }
 
+// Qué hace: Leo te enseña un mueble de su habitación: la
+//   escena se desplaza hasta él y el mueble se ilumina
+//   señalándolo, para que sepas qué es antes de que aparezca
+//   su botón.
+// Recibe: el identificador del mueble. Devuelve: nada.
+export function ensenarMueble(id) {
+  const escena = document.getElementById("escena");
+  const mueble = document.querySelector(`.mueble-${id}`);
+  if (!mueble) return;
+  escena.scrollTo({
+    left: mueble.offsetLeft - escena.clientWidth / 2 + mueble.clientWidth / 2,
+    behavior: "smooth",
+  });
+  mueble.classList.add("senalado");
+  setTimeout(() => mueble.classList.remove("senalado"), 3500);
+}
+
 // Qué hace: pone la habitación en marcha: dibuja los muebles
 //   en la escena y conecta el botón Find it!
 // Recibe: nada. Devuelve: nada.

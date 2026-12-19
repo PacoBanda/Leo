@@ -13,9 +13,13 @@ import { iniciarRecoger } from "./recoger.js";
 import { iniciarConfiguracion } from "./configuracion.js";
 import { iniciarDespedida } from "./despedida.js";
 import { iniciarArmario } from "./armario.js";
+import { aplicarDesbloqueos } from "./progreso.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"));
+
+// Solo se ven los botones de lo que Leo ya te ha enseñado.
+aplicarDesbloqueos();
 
 // Leo da la bienvenida: se presenta la primera vez y saluda
 // según la hora las siguientes.

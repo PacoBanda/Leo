@@ -8,7 +8,7 @@
 // hueco para la ropa que se pone cuando se lo pides.
 // ============================================================
 
-// Qué hace: dibuja a Leo saludando con una mano.
+// Qué hace: dibuja a Leo con los brazos bajados, natural.
 // Recibe: el hueco de la página donde va Leo (el div #leo).
 // Devuelve: nada, Leo queda dibujado en su hueco.
 export function dibujarLeo(hueco) {
@@ -26,11 +26,12 @@ export function dibujarLeo(hueco) {
       <!-- El brazo izquierdo, bajado -->
       <rect x="34" y="104" width="15" height="46" rx="7" fill="#f6c89f"
             transform="rotate(14 41 104)"/>
+      <circle cx="30" cy="148" r="11" fill="#f6c89f"/>
 
-      <!-- El brazo derecho, levantado saludando -->
-      <rect x="122" y="58" width="15" height="50" rx="7" fill="#f6c89f"
-            transform="rotate(-24 129 108)"/>
-      <circle cx="145" cy="52" r="11" fill="#f6c89f"/>
+      <!-- El brazo derecho, bajado como el izquierdo -->
+      <rect x="121" y="104" width="15" height="46" rx="7" fill="#f6c89f"
+            transform="rotate(-14 129 104)"/>
+      <circle cx="140" cy="148" r="11" fill="#f6c89f"/>
 
       <!-- La cabeza -->
       <circle cx="85" cy="58" r="42" fill="#f6c89f"/>
@@ -62,7 +63,7 @@ export function dibujarLeo(hueco) {
       <rect class="zona-cuerpo" data-parte="feet" x="42" y="184" width="92" height="22" rx="10"/>
       <rect class="zona-cuerpo" data-parte="tummy" x="50" y="96" width="70" height="64" rx="18"/>
       <circle class="zona-cuerpo" data-parte="hands" cx="30" cy="148" r="17"/>
-      <circle class="zona-cuerpo" data-parte="hands" cx="145" cy="52" r="17"/>
+      <circle class="zona-cuerpo" data-parte="hands" cx="140" cy="148" r="17"/>
       <circle class="zona-cuerpo" data-parte="head" cx="85" cy="58" r="43"/>
     </svg>
   `;

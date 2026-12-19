@@ -1,0 +1,63 @@
+// ============================================================
+// progreso.js — Lo que Leo ya te ha enseñado.
+// La pantalla no enseña el futuro: cada botón aparece solo
+// cuando Leo te lleva a esa cosa viviendo la historia. El
+// cajón de juguetes es lo primero que te enseña, y de ahí
+// saldrán los juegos. Lo desbloqueado se guarda en el
+// aparato para no perderse al salir.
+// ============================================================
+
+const CLAVE = "ingles-leo-desbloqueado";
+
+// Qué hace: lee lo que Leo ya te ha enseñado.
+// Recibe: nada. Devuelve: la lista de cosas desbloqueadas.
+function leer() {
+  try {
+    return JSON.parse(localStorage.getItem(CLAVE)) || [];
+  } catch {
+    return [];
+  }
+}
+
+// Qué hace: dice si Leo ya te ha enseñado una cosa.
+// Recibe: su nombre, como "cajon" o "armario".
+// Devuelve: verdadero si ya está desbloqueada.
+export function desbloqueado(nombre) {
+  return leer().includes(nombre);
+}
+
+// Qué hace: enseña en pantalla los botones de lo ya
+//   desbloqueado y esconde los de lo que Leo aún no te ha
+//   enseñado. Cada botón lleva data-desbloqueo con su nombre.
+// Recibe: nada. Devuelve: nada.
+export function aplicarDesbloqueos() {
+  const lista = leer();
+  document.querySelectorAll("[data-desbloqueo]").forEach((boton) => {
+    boton.hidden = !lista.includes(boton.dataset.desbloqueo);
+  });
+}
+
+// Qué hace: Leo te ha enseñado una cosa nueva: queda guardada
+//   y su botón aparece en pantalla desde ese momento.
+// Recibe: su nombre. Devuelve: nada.
+export function desbloquear(nombre) {
+  const lista = leer();
+  if (!lista.includes(nombre)) {
+    lista.push(nombre);
+    localStorage.setItem(CLAVE, JSON.stringify(lista));
+  }
+  aplicarDesbloqueos();
+}
+
+// Qué hace: marca o desmarca a mano una cosa como aprendida,
+//   desde el panel Aprendido de configuración. Sirve para
+//   probar cualquier punto sin empezar desde el principio.
+// Recibe: su nombre y si queda aprendida o no.
+// Devuelve: nada.
+export function fijarDesbloqueo(nombre, aprendido) {
+  let lista = leer();
+  if (aprendido && !lista.includes(nombre)) lista.push(nombre);
+  if (!aprendido) lista = lista.filter((n) => n !== nombre);
+  localStorage.setItem(CLAVE, JSON.stringify(lista));
+  aplicarDesbloqueos();
+}

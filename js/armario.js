@@ -106,7 +106,7 @@ function dibujoPuesta(prenda) {
   const c = prenda.color;
   const dibujos = {
     hat: `<path d="M45 44 a40 34 0 0 1 80 0 z" fill="${c}"/><rect x="38" y="42" width="94" height="13" rx="6" fill="${c}"/><circle cx="85" cy="10" r="10" fill="#ffffff"/>`,
-    gloves: `<circle cx="30" cy="148" r="14" fill="${c}"/><circle cx="145" cy="52" r="14" fill="${c}"/>`,
+    gloves: `<circle cx="30" cy="148" r="14" fill="${c}"/><circle cx="140" cy="148" r="14" fill="${c}"/>`,
     "t-shirt": `<rect x="52" y="98" width="66" height="62" rx="18" fill="${c}"/>`,
     jumper: `<rect x="50" y="96" width="70" height="66" rx="18" fill="${c}"/><rect x="50" y="150" width="70" height="12" fill="#ca6f1e"/>`,
     coat: `<rect x="48" y="94" width="74" height="70" rx="18" fill="${c}"/><rect x="82" y="100" width="6" height="64" fill="#922b21"/><circle cx="85" cy="116" r="4" fill="#f1c40f"/><circle cx="85" cy="134" r="4" fill="#f1c40f"/>`,

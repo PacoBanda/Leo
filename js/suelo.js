@@ -38,6 +38,15 @@ export function ponerJuguetes(juguetes, alTocar) {
   }
 }
 
+// Qué hace: mueve el suelo de juguetes a otro hueco de la
+//   página: dentro del cajón abierto cuando juegas a las
+//   formas, y abajo en la habitación cuando recoges.
+// Recibe: el hueco donde va ahora. Devuelve: nada.
+export function moverSuelo(destino) {
+  destino.appendChild(suelo);
+  suelo.hidden = false;
+}
+
 // Qué hace: quita un juguete del suelo, porque ya está
 //   guardado en el baúl.
 // Recibe: el juguete que se guarda. Devuelve: nada.

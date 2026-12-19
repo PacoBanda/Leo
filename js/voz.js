@@ -49,7 +49,7 @@ function trozosGrabados(frase) {
     /^(OK!) (The .+ is in the toy box\.) (What else\?)$/,
     /^(Yes! Well done!|Great job!|Perfect!|That's right!) (This is the .+\.)$/,
     /^(Today is .+\.) (No school today!|I have school today!)$/,
-    /^(I'm so happy you came!) (Today is .+\.) (No school today!|I have school today!) (Let's play!)$/,
+    /^(I'm so happy you came!) (Today is .+\.) (No school today!|I have school today!)$/,
     /^(Tomorrow is .+\.) (Let's play again tomorrow!)$/,
     /^(No, this is my .+\.) (Touch my .+!)$/,
     /^(No, these are my .+\.) (Touch my .+!)$/,

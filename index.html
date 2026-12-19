@@ -29,25 +29,6 @@
       <!-- La ayuda en español: se podrá ocultar cuando ya no haga falta. -->
       <p id="ayuda" class="ayuda">Hola, soy Leo. ¡Vamos a jugar!</p>
 
-      <!-- La bienvenida: Leo se presenta la primera vez y saluda
-           según la hora cada vez que entras. La lleva js/bienvenida.js -->
-      <section id="bienvenida" class="bienvenida">
-        <label id="etiqueta-nombre" for="nombre-amigo" hidden>My name is</label>
-        <input id="nombre-amigo" type="text" autocomplete="name"
-               placeholder="My name is..." hidden>
-        <label id="etiqueta-pais" for="pais-amigo" hidden>I'm from</label>
-        <input id="pais-amigo" type="text" autocomplete="country-name"
-               placeholder="I'm from..." hidden>
-        <button id="boton-pais" type="button" hidden>I'm from...</button>
-      </section>
-
-      <!-- La despedida: al irte, Leo te dice adiós y puedes
-           volver a entrar sin recargar a mano.
-           Lo lleva js/despedida.js -->
-      <section id="despedida" class="bienvenida" hidden>
-        <button id="boton-volver" type="button">Hello again!</button>
-      </section>
-
       <!-- Leo: su dibujo lo crea el archivo js/leo.js -->
       <div id="leo" class="leo" aria-hidden="true"></div>
 
@@ -57,10 +38,12 @@
       <div class="grupo-botones">
         <p class="titulo-grupo">Play with Leo · Jugar con Leo</p>
         <nav class="botones">
-          <button id="boton-jugar" type="button">Let's play!</button>
-          <button id="boton-buscar" type="button">Find it!</button>
-          <button id="boton-recoger" type="button">Tidy up!</button>
-          <button id="boton-armario" type="button">Open the wardrobe!</button>
+          <!-- Cada botón aparece solo cuando Leo te enseña
+               esa cosa. Lo lleva js/progreso.js -->
+          <button id="boton-cajon" type="button" data-desbloqueo="cajon" hidden>Open the toy box!</button>
+          <button id="boton-buscar" type="button" data-desbloqueo="habitacion" hidden>Find it!</button>
+          <button id="boton-recoger" type="button" data-desbloqueo="recoger" hidden>Tidy up!</button>
+          <button id="boton-armario" type="button" data-desbloqueo="armario" hidden>Open the wardrobe!</button>
         </nav>
       </div>
 
@@ -68,7 +51,7 @@
         <p class="titulo-grupo">I say · Yo digo</p>
         <nav class="botones">
           <button id="boton-saludar" type="button">Hello, Leo!</button>
-          <button id="boton-preguntar" type="button">Ask Leo</button>
+          <button id="boton-preguntar" type="button" hidden>Ask Leo</button>
           <button id="boton-despedirse" type="button">Say goodbye!</button>
         </nav>
         <!-- Tus frases cuando te toca decir: aparecen aquí,
@@ -79,6 +62,23 @@
           <button type="button" data-animo="tired">I'm tired.</button>
         </div>
         <section id="preguntas" class="preguntas" hidden></section>
+        <!-- Lo que tú escribes va en tu grupo, porque lo dices
+             tú: tu nombre y tu país en la bienvenida.
+             Lo lleva js/bienvenida.js -->
+        <section id="bienvenida" class="bienvenida">
+          <label id="etiqueta-nombre" for="nombre-amigo" hidden>My name is</label>
+          <input id="nombre-amigo" type="text" autocomplete="name"
+                 placeholder="My name is..." hidden>
+          <label id="etiqueta-pais" for="pais-amigo" hidden>I'm from</label>
+          <input id="pais-amigo" type="text" autocomplete="country-name"
+                 placeholder="I'm from..." hidden>
+          <button id="boton-pais" type="button" hidden>I'm from...</button>
+        </section>
+        <!-- Y volver a entrar tras despedirte también lo dices tú.
+             Lo lleva js/despedida.js -->
+        <section id="despedida" class="bienvenida" hidden>
+          <button id="boton-volver" type="button">Hello again!</button>
+        </section>
       </div>
 
       <!-- La configuración: abajo en el lateral, un engranaje
@@ -92,6 +92,18 @@
           <input id="velocidad-voz" type="range"
                  min="0.5" max="1.25" step="0.05" value="0.75">
           <span id="valor-velocidad">0,75×</span>
+          <!-- Aprendido: lo que Leo ya te ha enseñado, por
+               categorías. Marcar o desmarcar a mano sirve para
+               probar cualquier punto sin empezar de cero. -->
+          <h3>Aprendido</h3>
+          <p class="categoria-aprendido">La habitación</p>
+          <label><input type="checkbox" data-aprendido="habitacion"> Find it!</label>
+          <label><input type="checkbox" data-aprendido="recoger"> Tidy up!</label>
+          <p class="categoria-aprendido">Cajón de juguetes</p>
+          <label><input type="checkbox" data-aprendido="cajon"> Open the toy box!</label>
+          <label><input type="checkbox" data-aprendido="formas"> Shapes and colours</label>
+          <p class="categoria-aprendido">El armario</p>
+          <label><input type="checkbox" data-aprendido="armario"> Open the wardrobe!</label>
         </section>
       </div>
 
@@ -105,14 +117,24 @@
         <div id="escena-interior" class="escena-interior"></div>
         <!-- El armario abierto, con la ropa de Leo dentro.
              Lo lleva js/armario.js -->
+        <!-- El cajón de juguetes abierto: de aquí salen los
+             juegos que Leo te va enseñando. -->
+        <section id="cajon" class="cajon" hidden>
+          <div class="cajon-interior">
+            <button id="boton-formas" type="button" class="juego-cajon" data-desbloqueo="formas">
+              Shapes and colours
+            </button>
+            <!-- El juego pasa dentro del cajón abierto, como
+                 la ropa dentro del armario. -->
+            <section id="juguetes" class="juguetes" aria-label="Toys" hidden></section>
+          </div>
+          <button id="boton-cerrar-cajon" type="button">Close the toy box</button>
+        </section>
         <section id="armario" class="armario" hidden>
           <div id="armario-interior" class="armario-interior"></div>
           <button id="boton-cerrar-armario" type="button">Close the wardrobe</button>
         </section>
       </div>
-
-      <!-- El suelo con los juguetes de la ronda. -->
-      <section id="juguetes" class="juguetes" aria-label="Toys"></section>
     </section>
 
   </main>

@@ -6,7 +6,9 @@
 
 import { crearRonda, nombreEnIngles, nombreEnEspanol, traducir } from "./juguetes.js";
 import { decir } from "./frases.js";
-import { ponerJuguetes } from "./suelo.js";
+import { ponerJuguetes, moverSuelo } from "./suelo.js";
+import { desbloquear, desbloqueado } from "./progreso.js";
+import { ensenarMueble } from "./habitacion.js";
 
 // Cuántos juguetes hay en el suelo en cada ronda.
 const JUGUETES_POR_RONDA = 4;
@@ -81,6 +83,12 @@ function tocarJuguete(juguete, boton) {
   if (juguete === estado.pedido) {
     boton.classList.add("acertado");
     contarAcierto();
+    estado.aciertosSesion = (estado.aciertosSesion || 0) + 1;
+    // Tras jugar un rato a las formas, Leo se cansa y nace
+    // la historia de recoger: aparece su botón.
+    if (estado.aciertosSesion >= 4 && !desbloqueado("recoger")) {
+      desbloquear("recoger");
+    }
     const elogio = ELOGIOS[Math.floor(Math.random() * ELOGIOS.length)];
     estado.pedido = null;
     // La ronda nueva espera a que Leo termine de hablar,
@@ -146,8 +154,33 @@ export function iniciarJuego() {
   estado.juguetes = crearRonda(JUGUETES_POR_RONDA);
   pintarJuguetes();
 
-  document.getElementById("boton-jugar")
-    .addEventListener("click", nuevaRonda);
+  const cajon = document.getElementById("cajon");
+  // El cajón de juguetes: de aquí salen los juegos que Leo
+  // te va enseñando. De momento, las formas y los colores.
+  document.getElementById("boton-cajon").addEventListener("click", () => {
+    // El cajón se abre donde está el cajón de verdad: el panel
+    // vive dentro de la escena, junto a su mueble, y la
+    // habitación se desplaza hasta él.
+    document.getElementById("escena-interior").appendChild(cajon);
+    cajon.hidden = false;
+    ensenarMueble("toy-box");
+    document.getElementById("boton-formas").hidden = false;
+    document.getElementById("juguetes").hidden = true;
+    decir("This is my toy box! Let's play shapes and colours!",
+      "¡Este es mi cajón de juguetes! ¡Vamos a jugar con las formas y los colores!");
+  });
+  document.getElementById("boton-cerrar-cajon").addEventListener("click", () => {
+    cajon.hidden = true;
+  });
+  document.getElementById("boton-formas").addEventListener("click", () => {
+    // El juego pasa dentro del cajón abierto, como la ropa
+    // dentro del armario: la tarjeta se esconde y salen los
+    // juguetes dentro del cajón.
+    document.getElementById("boton-formas").hidden = true;
+    moverSuelo(document.querySelector(".cajon-interior"));
+    document.getElementById("boton-preguntar").hidden = false;
+    nuevaRonda();
+  });
   document.getElementById("boton-preguntar")
     .addEventListener("click", enseñarPreguntas);
 }

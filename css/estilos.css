@@ -224,7 +224,7 @@ body {
 
 /* El botón principal, Let's play!, se distingue en verde,
    y Find it! en naranja, como buscar en la habitación. */
-#boton-jugar {
+#boton-cajon {
   background: #2ecc71;
 }
 
@@ -290,8 +290,11 @@ body {
 
 .panel-configuracion {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-height: 70vh;
+  overflow-y: auto;
   background: #ffffff;
   border: 3px solid #33302a;
   border-radius: 18px;
@@ -307,6 +310,32 @@ body {
 .panel-configuracion input[type="range"] {
   width: 130px;
   accent-color: #e67e22;
+}
+
+/* El panel Aprendido, por categorías, con sus casillas. */
+.panel-configuracion h3 {
+  margin: 8px 0 0;
+  font-size: 18px;
+}
+
+.categoria-aprendido {
+  margin: 6px 0 0;
+  color: #8a7a5c;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.panel-configuracion label {
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.panel-configuracion input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #2ecc71;
+  vertical-align: -3px;
 }
 
 /* La zona de la escena: la habitación arriba y el suelo
@@ -375,6 +404,12 @@ body {
   transform: scale(0.96);
 }
 
+/* El mueble que Leo te está enseñando se ilumina señalándolo. */
+.mueble.senalado {
+  filter: drop-shadow(0 0 14px #f39c12);
+  transform: scale(1.06);
+}
+
 /* Cuando aciertas el mueble que Leo pidió, se marca en verde. */
 .mueble.acertado {
   outline: 5px solid #2ecc71;
@@ -394,7 +429,13 @@ body {
 .mueble-chair     { left: 1745px; bottom: 12%; width: 135px; height: 195px; }
 .mueble-toy-box   { left: 1885px; bottom: 10%; width: 150px; height: 125px; }
 
-/* El suelo con los juguetes de la ronda, en fila. */
+/* Los juguetes de la ronda, en fila. Viven dentro del cajón
+   abierto cuando juegas a las formas, y abajo en la
+   habitación cuando recoges. Sin juego, no hay zona. */
+.juguetes[hidden] {
+  display: none;
+}
+
 .juguetes {
   display: flex;
   flex-wrap: nowrap;
@@ -519,6 +560,14 @@ body {
   fill: rgba(255, 255, 255, 0.25);
 }
 
+/* La parte del cuerpo señalada cuando Leo te pide tocarla
+   después de la prenda: se ilumina suave, como señalando. */
+.zona-cuerpo.senalada {
+  fill: rgba(255, 214, 110, 0.55);
+  stroke: #e67e22;
+  stroke-width: 3;
+}
+
 /* El armario abierto sobre la escena, con la ropa dentro
    en dos filas, como colgada y en baldas. */
 .armario {
@@ -584,4 +633,86 @@ body {
   font-weight: bold;
   padding: 10px 16px;
   cursor: pointer;
+}
+
+/* Los botones que Leo aún no te ha enseñado no se ven. */
+.botones button[hidden] {
+  display: none;
+}
+
+/* El cajón de juguetes abierto sobre la escena, como el
+   armario pero en verde: de aquí salen los juegos. */
+.cajon {
+  position: absolute;
+  top: 12px;
+  /* Junto al cajón de juguetes de la escena, que está al
+     final de la habitación: se abre donde está el cajón. */
+  left: 1430px;
+  bottom: 12px;
+  width: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #1e8449;
+  border: 4px solid #145a32;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(51, 48, 42, 0.35);
+  z-index: 5;
+}
+
+.cajon[hidden] {
+  display: none;
+}
+
+.cajon-interior {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  background: #fdf3e3;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Cada juego dentro del cajón, como una tarjeta grande. */
+.juego-cajon {
+  border: 3px solid #e67e22;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #33302a;
+  font-size: 21px;
+  font-weight: bold;
+  padding: 28px 14px;
+  cursor: pointer;
+}
+
+.juego-cajon:hover {
+  background: #fdebd0;
+}
+
+.juego-cajon:active {
+  transform: scale(0.97);
+}
+
+#boton-cerrar-cajon {
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #33302a;
+  font-size: 17px;
+  font-weight: bold;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+/* Dentro del cajón, los juguetes se reparten en su interior
+   sin fondo propio: el fondo es el cajón. */
+.cajon-interior .juguetes {
+  background: transparent;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 0;
+  flex: 1;
 }
