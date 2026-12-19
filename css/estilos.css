@@ -236,6 +236,11 @@ body {
   background: #9b59b6;
 }
 
+/* Open the wardrobe!, en verde azulado, como abrir una puerta. */
+#boton-armario {
+  background: #16a085;
+}
+
 /* Say goodbye!, en azul tranquilo, como irse a casa. */
 #boton-despedirse {
   background: #3498db;
@@ -317,6 +322,7 @@ body {
 /* La escena: se recorre de lado a lado. La pared es crema
    y el suelo, de madera clara. */
 .escena {
+  position: relative;
   flex: 1;
   min-height: 0;
   overflow-x: auto;
@@ -500,4 +506,82 @@ body {
   .escena-interior {
     min-height: 300px;
   }
+}
+
+/* Las partes del cuerpo de Leo, tocables e invisibles
+   encima de su dibujo. */
+.zona-cuerpo {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.zona-cuerpo:hover {
+  fill: rgba(255, 255, 255, 0.25);
+}
+
+/* El armario abierto sobre la escena, con la ropa dentro
+   en dos filas, como colgada y en baldas. */
+.armario {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(430px, 72%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #8a5a2b;
+  border: 4px solid #6e451e;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(51, 48, 42, 0.35);
+  z-index: 5;
+}
+
+.armario[hidden] {
+  display: none;
+}
+
+.armario-interior {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: center;
+  gap: 8px;
+  background: #fdf3e3;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.prenda {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.prenda:hover {
+  background: rgba(230, 126, 34, 0.16);
+}
+
+.prenda:active {
+  transform: scale(0.94);
+}
+
+.prenda svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#boton-cerrar-armario {
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #33302a;
+  font-size: 17px;
+  font-weight: bold;
+  padding: 10px 16px;
+  cursor: pointer;
 }

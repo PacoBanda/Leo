@@ -3,6 +3,9 @@
 // Leo se dibuja con formas (un SVG), sin imágenes de fuera:
 // así la app no depende de ningún archivo de foto y el día
 // que Leo crezca solo habrá que cambiar este dibujo.
+// Leo es tocable por partes —cabeza, manos, barriga, piernas
+// y pies— para aprender el cuerpo sobre él mismo, y lleva un
+// hueco para la ropa que se pone cuando se lo pides.
 // ============================================================
 
 // Qué hace: dibuja a Leo saludando con una mano.
@@ -47,6 +50,20 @@ export function dibujarLeo(hueco) {
       <!-- La sonrisa -->
       <path d="M70 76 q15 13 30 0" fill="none" stroke="#33302a"
             stroke-width="4" stroke-linecap="round"/>
+
+      <!-- La ropa que Leo se pone cuando se lo pides.
+           La dibuja js/armario.js en este hueco. -->
+      <g id="ropa-puesta"></g>
+
+      <!-- Las partes del cuerpo, tocables en el propio Leo.
+           Van invisibles encima del dibujo y las escucha
+           js/armario.js -->
+      <rect class="zona-cuerpo" data-parte="legs" x="56" y="148" width="58" height="40" rx="10"/>
+      <rect class="zona-cuerpo" data-parte="feet" x="42" y="184" width="92" height="22" rx="10"/>
+      <rect class="zona-cuerpo" data-parte="tummy" x="50" y="96" width="70" height="64" rx="18"/>
+      <circle class="zona-cuerpo" data-parte="hands" cx="30" cy="148" r="17"/>
+      <circle class="zona-cuerpo" data-parte="hands" cx="145" cy="52" r="17"/>
+      <circle class="zona-cuerpo" data-parte="head" cx="85" cy="58" r="43"/>
     </svg>
   `;
 }

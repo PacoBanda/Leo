@@ -12,6 +12,7 @@ import { iniciarJuego } from "./juego.js";
 import { iniciarRecoger } from "./recoger.js";
 import { iniciarConfiguracion } from "./configuracion.js";
 import { iniciarDespedida } from "./despedida.js";
+import { iniciarArmario } from "./armario.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"));
@@ -38,3 +39,6 @@ iniciarConfiguracion();
 // Y la despedida, para irte de casa de Leo como en una
 // conversación de verdad, con un adiós distinto cada vez.
 iniciarDespedida();
+
+// Y el armario, para que Leo te enseñe su ropa y su cuerpo.
+iniciarArmario();

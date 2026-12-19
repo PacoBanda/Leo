@@ -60,6 +60,7 @@
           <button id="boton-jugar" type="button">Let's play!</button>
           <button id="boton-buscar" type="button">Find it!</button>
           <button id="boton-recoger" type="button">Tidy up!</button>
+          <button id="boton-armario" type="button">Open the wardrobe!</button>
         </nav>
       </div>
 
@@ -102,6 +103,12 @@
     <section class="escena-zona">
       <div id="escena" class="escena" aria-label="Leo's room">
         <div id="escena-interior" class="escena-interior"></div>
+        <!-- El armario abierto, con la ropa de Leo dentro.
+             Lo lleva js/armario.js -->
+        <section id="armario" class="armario" hidden>
+          <div id="armario-interior" class="armario-interior"></div>
+          <button id="boton-cerrar-armario" type="button">Close the wardrobe</button>
+        </section>
       </div>
 
       <!-- El suelo con los juguetes de la ronda. -->
