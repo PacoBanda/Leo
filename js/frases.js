@@ -8,6 +8,7 @@
 
 import { hablar } from "./voz.js";
 import { nombre } from "./personaje.js";
+import { andamios, palabraVivida } from "./andamios.js";
 
 // Los huecos de la página donde se lee lo que Leo dice.
 const bocadillo = document.getElementById("bocadillo");
@@ -26,7 +27,23 @@ export function mostrar(fraseEnIngles, ayudaEnEspanol) {
   // Lo que se lee lleva su nombre, se llame Leo, Lea o como
   // le hayas puesto. La voz grabada se queda como está hasta
   // grabar variantes con cada nombre.
-  bocadillo.textContent = fraseEnIngles.replaceAll("Leo", nombre());
+  const frase = fraseEnIngles.replaceAll("Leo", nombre());
+  const activos = andamios();
+  // Andamio de texto: apagado, el bocadillo se queda en blanco
+  // y solo se oye a Leo. Tocarlo sigue repitiendo la frase.
+  bocadillo.classList.toggle("solo-audio", !activos.texto);
+  if (activos.resaltar) {
+    // La palabra nueva, resaltada: la que aún no está en tu
+    // diccionario porque no la has vivido jugando.
+    bocadillo.innerHTML = frase.split(" ").map((palabra) =>
+      palabraVivida(palabra)
+        ? palabra
+        : `<mark class="palabra-nueva">${palabra}</mark>`).join(" ");
+  } else {
+    bocadillo.textContent = frase;
+  }
+  // Andamio de traducción: apagado, la ayuda desaparece.
+  ayuda.hidden = !activos.traduccion;
   ayuda.textContent = ayudaEnEspanol.replaceAll("Leo", nombre());
 }
 

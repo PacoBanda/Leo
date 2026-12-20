@@ -448,4 +448,5 @@ export const AUDIOS = {
   "My dictionary is on the bookshelf. Open it!": "audio/diccionario/my-dictionary-is-on-the-bookshelf-open-it.mp3",
   "OK! Let's do something else.": "audio/habitacion/ok-lets-do-something-else.mp3",
   "Let's open my toy box!": "audio/cajon/lets-open-my-toy-box.mp3",
+  "Let's open my wardrobe!": "audio/armario/lets-open-my-wardrobe.mp3",
 };

@@ -86,9 +86,8 @@ body {
   font-weight: bold;
   text-align: center;
   min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  align-content: center;
 }
 
 /* La ayuda en español: pequeña y discreta, debajo del bocadillo. */
@@ -866,4 +865,22 @@ body {
   left: 530px;
   bottom: calc(12% + 315px);
   background: #7d3c98;
+}
+
+/* Los andamios: solo audio deja el bocadillo en blanco, y la
+   palabra nueva sale resaltada para que el ojo vaya a ella. */
+.bocadillo.solo-audio {
+  color: transparent;
+}
+
+.bocadillo.solo-audio .palabra-nueva {
+  background: transparent;
+  color: transparent;
+}
+
+.palabra-nueva {
+  background: #f9e79f;
+  border-radius: 6px;
+  padding: 0 4px;
+  color: inherit;
 }

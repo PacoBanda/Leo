@@ -9,6 +9,7 @@
 import { hablar, obtenerVelocidad, ponerVelocidad } from "./voz.js";
 import { desbloqueado, fijarDesbloqueo } from "./progreso.js";
 import { genero, nombre, ponerGenero, ponerNombre } from "./personaje.js";
+import { andamios, fijarAndamio } from "./andamios.js";
 
 // Qué hace: enseña la velocidad como se lee en el panel,
 //   por ejemplo 0,75×.
@@ -42,6 +43,15 @@ export function iniciarConfiguracion() {
   casillas.forEach((casilla) => {
     casilla.addEventListener("change", () => {
       fijarDesbloqueo(casilla.dataset.aprendido, casilla.checked);
+    });
+  });
+
+  // Los andamios: ver el texto, ver la traducción y resaltar
+  // la palabra nueva. Se guardan al momento.
+  panel.querySelectorAll("[data-andamio]").forEach((casilla) => {
+    casilla.checked = andamios()[casilla.dataset.andamio];
+    casilla.addEventListener("change", () => {
+      fijarAndamio(casilla.dataset.andamio, casilla.checked);
     });
   });
 
