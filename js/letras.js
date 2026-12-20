@@ -7,7 +7,8 @@
 // de deletrear nombres.
 // ============================================================
 
-import { decir } from "./frases.js";
+import { decir, mostrar } from "./frases.js";
+import { hablar } from "./voz.js";
 import { ensenarMueble } from "./habitacion.js";
 import { nombre } from "./personaje.js";
 
@@ -57,6 +58,104 @@ function deletrearNombres() {
     });
 }
 
+// Las palabras que ya sabes, para deletrearlas tocando las
+// letras del póster una a una.
+const PALABRAS_DELETREAR = ["ball", "cube", "hat", "sun", "moon",
+  "cat", "dog", "egg", "fish", "star"];
+let deletreando = null;
+let ultimaPalabra = "";
+
+// Qué hace: Leo dice una palabra que ya sabes, tapada con
+//   asteriscos en el texto para que no la leas, y tú tocas
+//   las letras del póster una a una en orden.
+// Recibe: nada. Devuelve: nada.
+function deletrearPalabra() {
+  let palabra = PALABRAS_DELETREAR[
+    Math.floor(Math.random() * PALABRAS_DELETREAR.length)];
+  while (palabra === ultimaPalabra) {
+    palabra = PALABRAS_DELETREAR[
+      Math.floor(Math.random() * PALABRAS_DELETREAR.length)];
+  }
+  ultimaPalabra = palabra;
+  deletreando = { palabra, acertadas: 0, fallos: 0 };
+  document.getElementById("boton-pista").hidden = false;
+  pintarTapada();
+  // Sin pistas: en el bocadillo la palabra va tapada con
+  // asteriscos; solo se oye en la voz de Leo.
+  mostrar(`Spell ${"*".repeat(palabra.length)}!`,
+    "¡Deletrea la palabra tocando las letras una a una!");
+  hablar(`Spell ${palabra}!`);
+}
+
+// Qué hace: pinta la palabra tapada, destapando las letras
+//   ya acertadas en su sitio.
+// Recibe: nada. Devuelve: nada.
+function pintarTapada() {
+  const hueco = document.getElementById("palabra-tapada");
+  hueco.hidden = false;
+  hueco.textContent = deletreando.palabra.split("").map((letra, i) =>
+    i < deletreando.acertadas ? letra.toUpperCase() : "*").join(" ");
+}
+
+// Qué hace: Leo da una pista de la siguiente letra y se
+//   ilumina en el póster. La pides tú en Yo digo con
+//   Give me a clue!, o llega sola a los 3 fallos.
+// Recibe: nada. Devuelve: nada.
+function darPista() {
+  if (!deletreando) return;
+  const esperada = deletreando.palabra[deletreando.acertadas].toUpperCase();
+  deletreando.fallos = 0;
+  document.querySelectorAll(".letra-poster").forEach((tarjeta) => {
+    if (tarjeta.querySelector("strong").textContent === esperada) {
+      tarjeta.classList.add("letra-pista");
+      tarjeta.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+  decir(`Ha ha! A clue! The next letter is ${esperada}.`,
+    `¡Ja, ja! ¡Una pista! La siguiente letra es la ${esperada}.`);
+}
+
+// Qué hace: responde al tocar una letra deletreando. Si es la
+//   que toca, se destapa; si no, Leo dice qué letra es y
+//   sigues, sin castigo.
+// Recibe: la letra tocada. Devuelve: si estaba deletreando.
+function tocarDeletreando(letra) {
+  if (!deletreando) return false;
+  const esperada = deletreando.palabra[deletreando.acertadas].toUpperCase();
+  if (letra === esperada) {
+    deletreando.acertadas++;
+    deletreando.fallos = 0;
+    document.querySelectorAll(".letra-pista")
+      .forEach((t) => t.classList.remove("letra-pista"));
+    pintarTapada();
+    if (deletreando.acertadas === deletreando.palabra.length) {
+      const palabra = deletreando.palabra;
+      deletreando = null;
+      document.getElementById("boton-pista").hidden = true;
+      decir(`${palabra}! Great job!`,
+        `¡${palabra}! ¡Muy bien!`);
+    }
+  } else {
+    deletreando.fallos++;
+    const palabra = deletreando.palabra;
+    // A los 3 fallos en la misma letra, Leo da una pista y la
+    // letra se ilumina en el póster: los niños se corrigen
+    // riéndose, sin quedarse bloqueados.
+    if (deletreando.fallos >= 3) {
+      darPista();
+      return true;
+    }
+    decir("Ha ha! No! Try again!",
+      `¡Ja, ja! ¡No! Esa es la ${letra}. Prueba otra vez la palabra.`,
+      () => {
+        mostrar(`Spell ${"*".repeat(palabra.length)}!`,
+          "¡Deletrea la palabra tocando las letras una a una!");
+        hablar(`Spell ${palabra}!`);
+      });
+  }
+  return true;
+}
+
 // Qué hace: pone el póster de letras en marcha.
 // Recibe: nada. Devuelve: nada.
 export function iniciarLetras() {
@@ -69,6 +168,7 @@ export function iniciarLetras() {
     tarjeta.className = "letra-poster";
     tarjeta.innerHTML = `<strong>${letra}</strong><span>${palabra}</span>`;
     tarjeta.addEventListener("click", () => {
+      if (tocarDeletreando(letra)) return;
       localStorage.setItem("ingles-leo-vivido-letras", "si");
       decir(`${letra} is for ${palabra}.`,
         `${letra} de ${enEspanol}.`);
@@ -78,6 +178,10 @@ export function iniciarLetras() {
 
   document.getElementById("boton-deletrear").addEventListener("click",
     deletrearNombres);
+  document.getElementById("boton-deletrear-palabra")
+    .addEventListener("click", deletrearPalabra);
+  document.getElementById("boton-pista")
+    .addEventListener("click", darPista);
 
   document.getElementById("boton-letras").addEventListener("click", () => {
     document.getElementById("escena-interior").appendChild(panel);

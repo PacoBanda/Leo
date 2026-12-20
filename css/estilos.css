@@ -1134,3 +1134,34 @@ body {
   padding: 10px 16px;
   cursor: pointer;
 }
+
+.palabra-tapada {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 6px;
+  color: #5b2c6f;
+}
+
+.palabra-tapada[hidden] {
+  display: none;
+}
+
+#boton-deletrear-palabra {
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #33302a;
+  font-size: 17px;
+  font-weight: bold;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.letra-pista {
+  background: #f9e79f;
+  border-color: #f4c542;
+}
