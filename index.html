@@ -32,26 +32,15 @@
       <!-- Leo: su dibujo lo crea el archivo js/leo.js -->
       <div id="leo" class="leo" aria-hidden="true"></div>
 
-      <!-- Los botones, separados por lo que haces tú en cada uno:
-           jugar con Leo (Leo pide y tú tocas) y yo digo (hablas tú).
-           Para oír otra vez a Leo, se toca su bocadillo. -->
-      <div class="grupo-botones">
-        <p class="titulo-grupo">Play with <span data-nombre>Leo</span> · Jugar con <span data-nombre>Leo</span></p>
-        <nav class="botones">
-          <!-- Cada botón aparece solo cuando Leo te enseña
-               esa cosa. Lo lleva js/progreso.js -->
-          <button id="boton-cajon" type="button" data-desbloqueo="cajon" hidden>Open the toy box!</button>
-          <button id="boton-buscar" type="button" data-desbloqueo="habitacion" hidden>Find it!</button>
-          <button id="boton-recoger" type="button" data-desbloqueo="recoger" hidden>Tidy up!</button>
-          <button id="boton-armario" type="button" data-desbloqueo="armario" hidden>Open the wardrobe!</button>
-        </nav>
-      </div>
-
+      <!-- Jugar se accede desde la escena misma: tocas un
+           mueble y junto a él sale su texto para abrirlo.
+           Aquí solo queda lo que dices tú. -->
       <div class="grupo-botones">
         <p class="titulo-grupo">I say · Yo digo</p>
         <nav class="botones">
           <button id="boton-saludar" type="button">Hello, <span data-nombre>Leo</span>!</button>
           <button id="boton-preguntar" type="button" hidden>Ask <span data-nombre>Leo</span></button>
+          <button id="boton-aburrido" type="button" hidden>I'm bored!</button>
           <button id="boton-despedirse" type="button">Say goodbye!</button>
         </nav>
         <!-- Tus frases cuando te toca decir: aparecen aquí,
@@ -108,6 +97,8 @@
           <label><input type="checkbox" data-aprendido="formas"> Shapes and colours</label>
           <p class="categoria-aprendido">El armario</p>
           <label><input type="checkbox" data-aprendido="armario"> Open the wardrobe!</label>
+          <p class="categoria-aprendido">El diccionario</p>
+          <label><input type="checkbox" data-aprendido="diccionario"> Dictionary</label>
         </section>
       </div>
 
@@ -118,7 +109,13 @@
          dibuja js/habitacion.js y los juguetes, js/juego.js -->
     <section class="escena-zona">
       <div id="escena" class="escena" aria-label="Leo's room">
-        <div id="escena-interior" class="escena-interior"></div>
+        <div id="escena-interior" class="escena-interior">
+          <!-- Los textos de acción junto a cada mueble: salen
+               al tocarlo, solo si Leo ya te lo ha enseñado. -->
+          <button id="boton-cajon" type="button" class="accion-mueble accion-toy-box" hidden>Open the toy box!</button>
+          <button id="boton-armario" type="button" class="accion-mueble accion-wardrobe" hidden>Open the wardrobe!</button>
+          <button id="boton-diccionario" type="button" class="accion-mueble accion-bookshelf" hidden>Open the bookshelf!</button>
+        </div>
         <!-- El armario abierto, con la ropa de Leo dentro.
              Lo lleva js/armario.js -->
         <!-- El cajón de juguetes abierto: de aquí salen los
@@ -128,11 +125,26 @@
             <button id="boton-formas" type="button" class="juego-cajon" data-desbloqueo="formas">
               Shapes and colours
             </button>
+            <button id="boton-buscar" type="button" class="juego-cajon" data-desbloqueo="habitacion">
+              Find it!
+            </button>
             <!-- El juego pasa dentro del cajón abierto, como
                  la ropa dentro del armario. -->
             <section id="juguetes" class="juguetes" aria-label="Toys" hidden></section>
           </div>
           <button id="boton-cerrar-cajon" type="button">Close the toy box</button>
+        </section>
+        <!-- El diccionario abierto junto a la estantería.
+             Lo lleva js/diccionario.js -->
+        <section id="diccionario" class="diccionario" hidden>
+          <!-- La estantería abierta, como el cajón: dentro,
+               el diccionario y, más adelante, los cuentos. -->
+          <div class="juegos-cajon">
+            <button id="boton-abrir-diccionario" type="button" class="juego-cajon">Dictionary</button>
+            <button type="button" class="juego-cajon" disabled>Stories · Cuentos</button>
+          </div>
+          <div id="diccionario-interior" class="diccionario-interior" hidden></div>
+          <button id="boton-cerrar-diccionario" type="button">Close the bookshelf</button>
         </section>
         <section id="armario" class="armario" hidden>
           <div id="armario-interior" class="armario-interior"></div>

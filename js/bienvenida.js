@@ -12,7 +12,7 @@
 
 import { decir, mostrar } from "./frases.js";
 import { desbloquear } from "./progreso.js";
-import { ensenarMueble } from "./habitacion.js";
+import { ensenarMueble, mostrarAccion } from "./habitacion.js";
 
 // Dónde se guarda tu nombre en el aparato, para saludarte
 // por tu nombre cada vez que vuelvas.
@@ -223,6 +223,7 @@ function preguntarDeDondeVienes() {
                     desbloquear("habitacion");
                     desbloquear("cajon");
                     desbloquear("formas");
+                    mostrarAccion("toy-box");
                   }
                 );
               }
@@ -250,10 +251,8 @@ export function iniciarBienvenida() {
     return;
   }
 
-  // Si ya te conoce, ya te enseñó su habitación y su cajón.
-  desbloquear("habitacion");
-  desbloquear("cajon");
-  desbloquear("formas");
+  // Si ya te conoce, lo que te enseñó ya quedó guardado en
+  // su momento. Aquí no se desbloquea nada: Aprendido manda.
 
   mostrar(`${saludo.enIngles}, ${nombre}!`,
     `¡${saludo.enEspanol}, ${nombre}! Toca el botón para saludarle.`);
@@ -296,7 +295,18 @@ export function iniciarBienvenida() {
       animos.hidden = true;
       const reaccion = reacciones[boton.dataset.animo];
       decir(reaccion.enIngles, reaccion.enEspanol,
-        () => { panel.hidden = true; });
+        () => {
+          panel.hidden = true;
+          // La bienvenida lleva al cajón de juguetes, no a la
+          // estantería: eso se descubre después de jugar.
+          desbloquear("habitacion");
+          desbloquear("cajon");
+          desbloquear("formas");
+          ensenarMueble("toy-box");
+          mostrarAccion("toy-box");
+          decir("Let's open my toy box!",
+            "¡Vamos a abrir mi cajón de juguetes!");
+        });
     });
   });
 }

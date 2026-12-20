@@ -57,7 +57,7 @@ body {
    la escena ancha a la derecha. */
 .habitacion {
   display: grid;
-  grid-template-columns: minmax(250px, 340px) 1fr;
+  grid-template-columns: minmax(300px, 440px) 1fr;
   gap: 14px;
   height: 100dvh;
   padding: 14px;
@@ -81,8 +81,8 @@ body {
   background: #ffffff;
   border: 3px solid #33302a;
   border-radius: 24px;
-  padding: 14px 18px;
-  font-size: 24px;
+  padding: 16px 20px;
+  font-size: 28px;
   font-weight: bold;
   text-align: center;
   min-height: 72px;
@@ -94,7 +94,7 @@ body {
 /* La ayuda en español: pequeña y discreta, debajo del bocadillo. */
 .ayuda {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   color: #7a7264;
   text-align: center;
   line-height: 1.35;
@@ -740,4 +740,130 @@ body {
   border: 2px solid #33302a;
   border-radius: 999px;
   max-width: 130px;
+}
+
+/* El diccionario abierto junto a la estantería, como un
+   libro grande con las palabras ya vividas. */
+.diccionario {
+  position: absolute;
+  top: 12px;
+  left: 340px;
+  bottom: 12px;
+  width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #7d3c98;
+  border: 4px solid #5b2c6f;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(51, 48, 42, 0.35);
+  z-index: 5;
+}
+
+.diccionario[hidden] {
+  display: none;
+}
+
+.diccionario-interior {
+  flex: 1;
+  overflow-y: auto;
+  background: #fdf3e3;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.categoria-diccionario {
+  margin: 12px 0 8px;
+  color: #7d3c98;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.categoria-diccionario:first-child {
+  margin-top: 0;
+}
+
+.palabras-diccionario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.palabra-diccionario {
+  border: 2px solid #d2b4de;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.palabra-diccionario strong {
+  font-size: 18px;
+  color: #33302a;
+}
+
+.palabra-diccionario span {
+  font-size: 14px;
+  color: #8a7a5c;
+}
+
+.palabra-diccionario:active {
+  transform: scale(0.96);
+}
+
+#boton-cerrar-diccionario {
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #33302a;
+  font-size: 17px;
+  font-weight: bold;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+/* Dictionary, en morado como su libro. */
+#boton-diccionario {
+  background: #7d3c98;
+}
+
+/* Los textos de acción junto a cada mueble: la habitación
+   es el menú, sin botones acumulándose en el lateral. */
+.accion-mueble {
+  position: absolute;
+  z-index: 6;
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: bold;
+  padding: 11px 18px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(51, 48, 42, 0.35);
+}
+
+.accion-mueble[hidden] {
+  display: none;
+}
+
+.accion-toy-box {
+  left: 1745px;
+  bottom: calc(10% + 140px);
+  background: #1e8449;
+}
+
+.accion-wardrobe {
+  left: 780px;
+  bottom: calc(12% + 340px);
+  background: #16a085;
+}
+
+.accion-bookshelf {
+  left: 530px;
+  bottom: calc(12% + 315px);
+  background: #7d3c98;
 }

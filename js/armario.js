@@ -236,6 +236,8 @@ export function iniciarArmario() {
     // panel vive dentro de la escena, junto a su mueble, y la
     // habitación se desplaza hasta él.
     document.getElementById("escena-interior").appendChild(panel);
+    document.getElementById("boton-armario").hidden = true;
+    localStorage.setItem("ingles-leo-vivido-armario", "si");
     panel.hidden = false;
     ensenarMueble("wardrobe");
     decir("I want to show you my clothes!",

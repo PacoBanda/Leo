@@ -15,6 +15,7 @@ import { iniciarDespedida } from "./despedida.js";
 import { iniciarArmario } from "./armario.js";
 import { aplicarDesbloqueos } from "./progreso.js";
 import { genero, aplicarNombre } from "./personaje.js";
+import { iniciarDiccionario } from "./diccionario.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"), genero());
@@ -48,3 +49,6 @@ iniciarDespedida();
 
 // Y el armario, para que Leo te enseñe su ropa y su cuerpo.
 iniciarArmario();
+
+// Y el diccionario, con las palabras ya vividas.
+iniciarDiccionario();

@@ -10,6 +10,7 @@
 // ============================================================
 
 import { decir } from "./frases.js";
+import { desbloqueado } from "./progreso.js";
 
 // Los muebles que hay de momento, con su nombre en inglés
 // y en español. El artículo va aparte porque en español
@@ -244,6 +245,25 @@ function tocarMueble(mueble, boton) {
     `This is the ${mueble.enIngles}.`,
     `${mueble.articulo === "la" ? "Esta es la" : "Este es el"} ${mueble.enEspanol}.`
   );
+  mostrarAccion(mueble.id);
+}
+
+// Qué hace: enseña el texto de acción encima de un mueble,
+//   solo si Leo ya te lo ha enseñado. La habitación es el
+//   menú: se accede desde cada objeto, sin botones fuera.
+// Recibe: el identificador del mueble. Devuelve: nada.
+export function mostrarAccion(id) {
+  const acciones = {
+    "toy-box": ["boton-cajon", "cajon"],
+    wardrobe: ["boton-armario", "armario"],
+    bookshelf: ["boton-diccionario", "diccionario"],
+  };
+  document.querySelectorAll(".accion-mueble")
+    .forEach((accion) => { accion.hidden = true; });
+  const accion = acciones[id];
+  if (accion && desbloqueado(accion[1])) {
+    document.getElementById(accion[0]).hidden = false;
+  }
 }
 
 // Qué hace: Leo te pide que busques un mueble recorriendo
@@ -256,6 +276,7 @@ function pedirUnMueble() {
     elegido = MUEBLES[Math.floor(Math.random() * MUEBLES.length)];
   }
   pedido = elegido;
+  document.getElementById("boton-aburrido").hidden = false;
   for (const boton of document.querySelectorAll(".mueble.acertado")) {
     boton.classList.remove("acertado");
   }
@@ -287,7 +308,7 @@ export function ensenarMueble(id) {
 // Recibe: nada. Devuelve: nada.
 export function iniciarHabitacion() {
   const interior = document.getElementById("escena-interior");
-  interior.innerHTML = dibujoDeFondo();
+  interior.insertAdjacentHTML("afterbegin", dibujoDeFondo());
 
   for (const mueble of MUEBLES) {
     const boton = document.createElement("button");
@@ -299,6 +320,21 @@ export function iniciarHabitacion() {
     interior.appendChild(boton);
   }
 
-  document.getElementById("boton-buscar")
-    .addEventListener("click", pedirUnMueble);
+  // Find it! es un juego más del cajón: al elegirlo, el cajón
+  // se cierra y Leo te pide buscar un mueble por la habitación.
+  document.getElementById("boton-buscar").addEventListener("click", () => {
+    document.getElementById("cajon").hidden = true;
+    pedirUnMueble();
+  });
+
+  // Tu salida del juego, en tu grupo porque la dices tú:
+  // I'm bored! y Leo lo cierra sin castigo.
+  document.getElementById("boton-aburrido").addEventListener("click", () => {
+    pedido = null;
+    document.getElementById("boton-aburrido").hidden = true;
+    document.querySelectorAll(".mueble.acertado")
+      .forEach((mueble) => mueble.classList.remove("acertado"));
+    decir("OK! Let's do something else.",
+      "¡Vale! Vamos a hacer otra cosa.");
+  });
 }

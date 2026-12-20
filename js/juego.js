@@ -9,6 +9,7 @@ import { decir } from "./frases.js";
 import { ponerJuguetes, moverSuelo } from "./suelo.js";
 import { desbloquear, desbloqueado } from "./progreso.js";
 import { ensenarMueble } from "./habitacion.js";
+import { empezarARecoger } from "./recoger.js";
 
 // Cuántos juguetes hay en el suelo en cada ronda.
 const JUGUETES_POR_RONDA = 4;
@@ -106,6 +107,12 @@ function tocarJuguete(juguete, boton) {
     if (estado.aciertosSesion >= 4 && !desbloqueado("recoger")) {
       desbloquear("recoger");
     }
+    // Leo se cansa de las formas y propone recoger con sus
+    // palabras, sin botón: la historia sigue desde su frase.
+    const proponeRecoger = estado.aciertosSesion >= 4 &&
+      desbloqueado("recoger") && !desbloqueado("armario") &&
+      !estado.propusoRecoger;
+    if (proponeRecoger) estado.propusoRecoger = true;
     const elogio = ELOGIOS[Math.floor(Math.random() * ELOGIOS.length)];
     estado.pedido = null;
     // La ronda nueva espera a que Leo termine de hablar,
@@ -115,7 +122,10 @@ function tocarJuguete(juguete, boton) {
       `¡Muy bien! Es ${articulo(juguete, false)} ${nombreEnEspanol(juguete)}.`,
       () => {
         // Una forma nueva entra enseñándola, con su nombre.
-        if (formaNueva) {
+        if (proponeRecoger) {
+          document.getElementById("cajon").hidden = true;
+          empezarARecoger();
+        } else if (formaNueva) {
           decir(`Look! A ${formaNueva.en}!`,
             `¡Mira! ¡${formaNueva.genero === "femenino" ? "Una" : "Un"} ${formaNueva.es}!`,
             () => setTimeout(nuevaRonda, 500));
@@ -198,6 +208,7 @@ export function iniciarJuego() {
     // vive dentro de la escena, junto a su mueble, y la
     // habitación se desplaza hasta él.
     document.getElementById("escena-interior").appendChild(cajon);
+    document.getElementById("boton-cajon").hidden = true;
     cajon.hidden = false;
     ensenarMueble("toy-box");
     document.getElementById("boton-formas").hidden = false;
@@ -213,6 +224,10 @@ export function iniciarJuego() {
     // dentro del armario: la tarjeta se esconde y salen los
     // juguetes dentro del cajón.
     document.getElementById("boton-formas").hidden = true;
+    // Jugar a las formas es vivirlas: entran en el diccionario
+    // y la estantería ya se puede abrir para descubrirlo.
+    localStorage.setItem("ingles-leo-vivido-formas", "si");
+    desbloquear("diccionario");
     moverSuelo(document.querySelector(".cajon-interior"));
     document.getElementById("boton-preguntar").hidden = false;
     nuevaRonda();

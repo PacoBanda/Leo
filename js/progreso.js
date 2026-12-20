@@ -57,7 +57,20 @@ export function desbloquear(nombre) {
 export function fijarDesbloqueo(nombre, aprendido) {
   let lista = leer();
   if (aprendido && !lista.includes(nombre)) lista.push(nombre);
-  if (!aprendido) lista = lista.filter((n) => n !== nombre);
+  if (!aprendido) {
+    lista = lista.filter((n) => n !== nombre);
+    // Desmarcar en Aprendido también olvida lo vivido, para
+    // que el diccionario deje de enseñar esas palabras.
+    if (nombre === "formas") {
+      localStorage.removeItem("ingles-leo-vivido-formas");
+      // La cuenta de aciertos manda qué formas han entrado:
+      // al desmarcar, vuelve a cero y solo hay pelotas y cubos.
+      localStorage.removeItem("ingles-leo-aciertos");
+      localStorage.removeItem("ingles-leo-estrellas");
+      localStorage.removeItem("ingles-leo-retiradas");
+    }
+    if (nombre === "armario") localStorage.removeItem("ingles-leo-vivido-armario");
+  }
   localStorage.setItem(CLAVE, JSON.stringify(lista));
   aplicarDesbloqueos();
 }

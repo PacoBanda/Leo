@@ -204,7 +204,7 @@ function terminarDeRecoger() {
 //   figuras, quiere enseñarte su ropa, pero mamá siempre
 //   dice que hay que recoger los juguetes después de jugar.
 // Recibe: nada. Devuelve: nada.
-function empezarARecoger() {
+export function empezarARecoger() {
   tusFrases.hidden = true;
   // Al recoger, los juguetes están en el suelo de la
   // habitación, abajo, para guardarlos en el baúl.
@@ -237,6 +237,7 @@ function empezarARecoger() {
 // Qué hace: pone la recogida en marcha conectando su botón.
 // Recibe: nada. Devuelve: nada.
 export function iniciarRecoger() {
-  document.getElementById("boton-recoger")
-    .addEventListener("click", empezarARecoger);
+  // Sin botón: Tidy up! son palabras que dice Leo cuando se
+  // cansa de jugar a las formas, y la historia arranca desde
+  // su frase. Lo llama js/juego.js en ese momento.
 }
