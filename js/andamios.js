@@ -39,6 +39,8 @@ const PALABRAS_POR_CATEGORIA = {
   "vivido-ventana": ["sunny", "rainy", "cloudy", "snowy",
     "windy", "weather", "raining", "snowing", "hot", "cold",
     "warm", "spring", "summer", "autumn", "winter"],
+  "vivido-numeros": ["one", "two", "three", "four", "five",
+    "six", "seven", "eight", "nine", "ten", "numbers", "count"],
   "vivido-armario": ["hat", "gloves", "t-shirt", "jumper", "coat",
     "wellington", "boots", "socks", "trousers", "skirt", "head",
     "hands", "tummy", "legs", "feet"],

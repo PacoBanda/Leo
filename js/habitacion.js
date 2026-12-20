@@ -24,6 +24,11 @@ const MUEBLES = [
   { id: "table",     enIngles: "table",     enEspanol: "mesa",       articulo: "la" },
   { id: "chair",     enIngles: "chair",     enEspanol: "silla",      articulo: "la" },
   { id: "toy-box",   enIngles: "toy box",   enEspanol: "baúl de los juguetes", articulo: "el" },
+  // Los pósters están en la pared desde el principio, como en
+  // la habitación de un niño de verdad. Se tocan y Leo dice
+  // qué son, pero solo se abren cuando te los enseña.
+  { id: "numbers-poster", enIngles: "numbers poster", enEspanol: "póster de números", articulo: "el" },
+  { id: "letters-poster", enIngles: "letters poster", enEspanol: "póster de letras", articulo: "el" },
 ];
 
 // Lo que Leo dice cuando encuentras el mueble que te pidió.
@@ -143,7 +148,22 @@ function dibujoDe(id) {
         <rect x="62" y="78" width="26" height="18" rx="5" fill="#f1c40f"/>
       </svg>`,
   };
-  return dibujos[id];
+  dibujos["numbers-poster"] = `
+      <svg viewBox="0 0 180 220" role="img" aria-label="numbers poster">
+        <rect x="6" y="6" width="168" height="208" rx="8" fill="#ffffff" stroke="#e67e22" stroke-width="6"/>
+        <text x="90" y="48" text-anchor="middle" font-size="34" font-weight="bold" fill="#e67e22">123</text>
+        <text x="90" y="102" text-anchor="middle" font-size="34" font-weight="bold" fill="#3498db">456</text>
+        <text x="90" y="156" text-anchor="middle" font-size="34" font-weight="bold" fill="#27ae60">789</text>
+        <text x="90" y="202" text-anchor="middle" font-size="30" font-weight="bold" fill="#9b59b6">10</text>
+      </svg>`;
+  dibujos["letters-poster"] = `
+      <svg viewBox="0 0 180 220" role="img" aria-label="letters poster">
+        <rect x="6" y="6" width="168" height="208" rx="8" fill="#ffffff" stroke="#7d3c98" stroke-width="6"/>
+        <text x="90" y="58" text-anchor="middle" font-size="40" font-weight="bold" fill="#7d3c98">ABC</text>
+        <text x="90" y="118" text-anchor="middle" font-size="40" font-weight="bold" fill="#e74c3c">DEF</text>
+        <text x="90" y="178" text-anchor="middle" font-size="40" font-weight="bold" fill="#2e86c1">GHI</text>
+      </svg>`;
+  return dibujos[id] || "";
 }
 
 
@@ -258,6 +278,7 @@ export function mostrarAccion(id) {
     wardrobe: ["boton-armario", "armario"],
     bookshelf: ["boton-diccionario", "diccionario"],
     window: ["boton-ventana", "ventana"],
+    "numbers-poster": ["boton-numeros", "numeros"],
   };
   document.querySelectorAll(".accion-mueble")
     .forEach((accion) => { accion.hidden = true; });
@@ -271,10 +292,11 @@ export function mostrarAccion(id) {
 //   la habitación de lado a lado.
 // Recibe: nada. Devuelve: nada.
 function pedirUnMueble() {
-  let elegido = MUEBLES[Math.floor(Math.random() * MUEBLES.length)];
+  const buscables = MUEBLES.filter((m) => !m.id.endsWith("-poster"));
+  let elegido = buscables[Math.floor(Math.random() * buscables.length)];
   // Que no te pida dos veces seguidas el mismo mueble.
   while (pedido && elegido.id === pedido.id) {
-    elegido = MUEBLES[Math.floor(Math.random() * MUEBLES.length)];
+    elegido = buscables[Math.floor(Math.random() * buscables.length)];
   }
   pedido = elegido;
   document.getElementById("boton-aburrido").hidden = false;

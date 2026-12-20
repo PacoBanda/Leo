@@ -41,6 +41,14 @@ function siguienteLeccion() {
       frase: "Let's open the window!",
       ayuda: "¡Vamos a abrir la ventana y asomarnos!" };
   }
+  const vividoNumeros =
+    localStorage.getItem("ingles-leo-vivido-numeros") === "si";
+  if (!vividoNumeros) {
+    desbloquear("numeros");
+    return { mueble: "numbers-poster",
+      frase: "Look at my numbers poster! Let's count!",
+      ayuda: "¡Mira mi póster de números! ¡Vamos a contar!" };
+  }
   return { mueble: "bookshelf",
     frase: "My dictionary is on the bookshelf. Open it!",
     ayuda: "Mi diccionario está en la estantería. ¡Ábrela!" };

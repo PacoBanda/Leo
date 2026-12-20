@@ -18,6 +18,7 @@ import { genero, aplicarNombre } from "./personaje.js";
 import { iniciarDiccionario } from "./diccionario.js";
 import { iniciarPlan } from "./plan.js";
 import { iniciarVentana } from "./ventana.js";
+import { iniciarNumeros } from "./numeros.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"), genero());
@@ -60,3 +61,6 @@ iniciarPlan();
 
 // Y la ventana, para asomarse al tiempo que hace.
 iniciarVentana();
+
+// Y el póster de números de la pared.
+iniciarNumeros();

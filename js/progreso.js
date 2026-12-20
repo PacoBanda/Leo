@@ -71,6 +71,7 @@ export function fijarDesbloqueo(nombre, aprendido) {
     }
     if (nombre === "armario") localStorage.removeItem("ingles-leo-vivido-armario");
     if (nombre === "ventana") localStorage.removeItem("ingles-leo-vivido-ventana");
+    if (nombre === "numeros") localStorage.removeItem("ingles-leo-vivido-numeros");
   }
   localStorage.setItem(CLAVE, JSON.stringify(lista));
   aplicarDesbloqueos();

@@ -47,6 +47,11 @@ const CATEGORIAS = [
     ["spring", "primavera"], ["summer", "verano"],
     ["autumn", "otoño"], ["winter", "invierno"],
   ]},
+  { titulo: "Numbers · Números", desde: "vivido-numeros", palabras: [
+    ["one", "uno"], ["two", "dos"], ["three", "tres"], ["four", "cuatro"],
+    ["five", "cinco"], ["six", "seis"], ["seven", "siete"],
+    ["eight", "ocho"], ["nine", "nueve"], ["ten", "diez"],
+  ]},
   { titulo: "My body · Mi cuerpo", desde: "vivido-armario", palabras: [
     ["head", "cabeza"], ["hands", "manos"], ["tummy", "barriga"],
     ["legs", "piernas"], ["feet", "pies"],
