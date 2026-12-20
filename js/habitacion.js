@@ -257,6 +257,7 @@ export function mostrarAccion(id) {
     "toy-box": ["boton-cajon", "cajon"],
     wardrobe: ["boton-armario", "armario"],
     bookshelf: ["boton-diccionario", "diccionario"],
+    window: ["boton-ventana", "ventana"],
   };
   document.querySelectorAll(".accion-mueble")
     .forEach((accion) => { accion.hidden = true; });

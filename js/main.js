@@ -17,6 +17,7 @@ import { aplicarDesbloqueos } from "./progreso.js";
 import { genero, aplicarNombre } from "./personaje.js";
 import { iniciarDiccionario } from "./diccionario.js";
 import { iniciarPlan } from "./plan.js";
+import { iniciarVentana } from "./ventana.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"), genero());
@@ -56,3 +57,6 @@ iniciarDiccionario();
 
 // Y el plan de estudio, para no perder el hilo.
 iniciarPlan();
+
+// Y la ventana, para asomarse al tiempo que hace.
+iniciarVentana();

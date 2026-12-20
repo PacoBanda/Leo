@@ -40,6 +40,13 @@ const CATEGORIAS = [
     ["wellington boots", "botas de agua"], ["socks", "calcetines"],
     ["trousers", "pantalones"],
   ]},
+  { titulo: "Weather · El tiempo", desde: "vivido-ventana", palabras: [
+    ["sunny", "soleado"], ["rainy", "lluvioso"], ["cloudy", "nublado"],
+    ["snowy", "nevado"], ["windy", "ventoso"], ["weather", "tiempo"],
+    ["hot", "calor"], ["cold", "frío"], ["warm", "templado"],
+    ["spring", "primavera"], ["summer", "verano"],
+    ["autumn", "otoño"], ["winter", "invierno"],
+  ]},
   { titulo: "My body · Mi cuerpo", desde: "vivido-armario", palabras: [
     ["head", "cabeza"], ["hands", "manos"], ["tummy", "barriga"],
     ["legs", "piernas"], ["feet", "pies"],

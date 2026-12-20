@@ -884,3 +884,86 @@ body {
   padding: 0 4px;
   color: inherit;
 }
+
+/* La ventana abierta junto a la ventana, por secciones de
+   tiempo con su símbolo y su nombre. */
+.ventana {
+  position: absolute;
+  top: 12px;
+  left: 150px;
+  bottom: 12px;
+  width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #2e86c1;
+  border: 4px solid #1b4f72;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(51, 48, 42, 0.35);
+  z-index: 5;
+}
+
+.ventana[hidden] {
+  display: none;
+}
+
+.ventana-interior {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-content: start;
+  background: #eaf4fb;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.seccion-tiempo {
+  border: 3px solid #aed6f1;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1b4f72;
+}
+
+.seccion-tiempo svg {
+  width: 84px;
+  height: 84px;
+}
+
+.seccion-tiempo:active {
+  transform: scale(0.97);
+}
+
+#boton-cerrar-ventana {
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #33302a;
+  font-size: 17px;
+  font-weight: bold;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.accion-window {
+  left: 230px;
+  top: calc(7% + 245px);
+  background: #2e86c1;
+}
+
+.grupo-ventana {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  color: #1b4f72;
+  font-weight: bold;
+  font-size: 17px;
+}

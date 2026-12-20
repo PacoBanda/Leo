@@ -7,7 +7,7 @@
 // ============================================================
 
 import { decir } from "./frases.js";
-import { desbloqueado } from "./progreso.js";
+import { desbloqueado, desbloquear } from "./progreso.js";
 import { ensenarMueble, mostrarAccion } from "./habitacion.js";
 import { empezarARecoger } from "./recoger.js";
 
@@ -32,6 +32,14 @@ function siguienteLeccion() {
     return { mueble: "wardrobe",
       frase: "Let's open my wardrobe!",
       ayuda: "¡Vamos a abrir mi armario!" };
+  }
+  const vividoVentana =
+    localStorage.getItem("ingles-leo-vivido-ventana") === "si";
+  if (!vividoVentana) {
+    desbloquear("ventana");
+    return { mueble: "window",
+      frase: "Let's open the window!",
+      ayuda: "¡Vamos a abrir la ventana y asomarnos!" };
   }
   return { mueble: "bookshelf",
     frase: "My dictionary is on the bookshelf. Open it!",
