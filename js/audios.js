@@ -758,4 +758,7 @@ export const AUDIOS = {
   "Ha ha! I didn't understand. Say it again!": "audio/escucha/ha-ha-i-didnt-understand-say-it-again.mp3",
   "I can't hear you on this phone. Touch your answer!": "audio/escucha/i-cant-hear-you-on-this-phone-touch-your-answer.mp3",
   "I can't hear you. Touch your answer!": "audio/escucha/i-cant-hear-you-touch-your-answer.mp3",
+  "Great! I'm happy too!": "audio/escucha/great-im-happy-too.mp3",
+  "Good! Let's play!": "audio/escucha/good-lets-play.mp3",
+  "Oh no. Let's play slowly today.": "audio/escucha/oh-no-lets-play-slowly-today.mp3",
 };

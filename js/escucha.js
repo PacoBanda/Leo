@@ -37,6 +37,23 @@ function escucharRespuesta() {
       "En este aparato no puedo oírte. Toca tu respuesta.");
     return;
   }
+  // Las sugerencias a la vista en Yo digo, por si te quedas
+  // en blanco: puedes decirlas hablando o tocarlas.
+  const preguntas = document.getElementById("preguntas");
+  preguntas.innerHTML = "";
+  for (const frase of ["I'm happy!", "I'm fine.", "I'm tired."]) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.textContent = frase;
+    boton.addEventListener("click", () => {
+      preguntas.hidden = true;
+      const respuesta = RESPUESTAS.find((r) =>
+        r.claves.some((clave) => limpiar(frase).includes(clave)));
+      if (respuesta) decir(respuesta.reaccion, respuesta.ayuda);
+    });
+    preguntas.appendChild(boton);
+  }
+  preguntas.hidden = false;
   decir("How are you today? Tell me!",
     "¿Cómo estás hoy? ¡Dímelo hablando!",
     () => {
@@ -50,12 +67,16 @@ function escucharRespuesta() {
         const respuesta = RESPUESTAS.find((r) =>
           textos.some((texto) =>
             r.claves.some((clave) => texto.includes(clave))));
+        document.getElementById("preguntas").hidden = true;
+        // Tu bocadillo en Yo digo con lo que has dicho.
+        const tuBocadillo = document.getElementById("tu-bocadillo");
+        tuBocadillo.textContent = textos[0];
+        tuBocadillo.hidden = false;
         if (respuesta) {
-          decir(respuesta.reaccion,
-            `${respuesta.ayuda} Te oí: «${textos[0]}».`);
+          decir(respuesta.reaccion, respuesta.ayuda);
         } else {
           decir("Ha ha! I didn't understand. Say it again!",
-            `¡Ja, ja! No lo he entendido. Oí: «${textos[0]}». Dilo otra vez.`);
+            "¡Ja, ja! No lo he entendido. Dilo otra vez.");
         }
       };
       oido.onerror = () => {
