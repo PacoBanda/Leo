@@ -20,6 +20,7 @@ import { iniciarPlan } from "./plan.js";
 import { iniciarVentana } from "./ventana.js";
 import { iniciarNumeros } from "./numeros.js";
 import { iniciarLetras } from "./letras.js";
+import { iniciarEscucha } from "./escucha.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"), genero());
@@ -68,3 +69,6 @@ iniciarNumeros();
 
 // Y el póster de letras, después de los números.
 iniciarLetras();
+
+// Y Leo escucha de verdad, de prueba.
+iniciarEscucha();
