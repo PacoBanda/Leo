@@ -52,6 +52,11 @@ const CATEGORIAS = [
     ["five", "cinco"], ["six", "seis"], ["seven", "siete"],
     ["eight", "ocho"], ["nine", "nueve"], ["ten", "diez"],
   ]},
+  { titulo: "Letters · Letras", desde: "vivido-letras", palabras: [
+    ["apple", "manzana"], ["cat", "gato"], ["dog", "perro"],
+    ["egg", "huevo"], ["fish", "pez"], ["lion", "león"],
+    ["moon", "luna"], ["sun", "sol"], ["umbrella", "paraguas"],
+  ]},
   { titulo: "My body · Mi cuerpo", desde: "vivido-armario", palabras: [
     ["head", "cabeza"], ["hands", "manos"], ["tummy", "barriga"],
     ["legs", "piernas"], ["feet", "pies"],

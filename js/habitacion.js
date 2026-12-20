@@ -279,6 +279,7 @@ export function mostrarAccion(id) {
     bookshelf: ["boton-diccionario", "diccionario"],
     window: ["boton-ventana", "ventana"],
     "numbers-poster": ["boton-numeros", "numeros"],
+    "letters-poster": ["boton-letras", "letras"],
   };
   document.querySelectorAll(".accion-mueble")
     .forEach((accion) => { accion.hidden = true; });

@@ -19,6 +19,7 @@ import { iniciarDiccionario } from "./diccionario.js";
 import { iniciarPlan } from "./plan.js";
 import { iniciarVentana } from "./ventana.js";
 import { iniciarNumeros } from "./numeros.js";
+import { iniciarLetras } from "./letras.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"), genero());
@@ -64,3 +65,6 @@ iniciarVentana();
 
 // Y el póster de números de la pared.
 iniciarNumeros();
+
+// Y el póster de letras, después de los números.
+iniciarLetras();

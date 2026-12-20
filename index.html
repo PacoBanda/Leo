@@ -108,6 +108,7 @@
           <label><input type="checkbox" data-aprendido="ventana"> Open the window!</label>
           <p class="categoria-aprendido">Los pósters</p>
           <label><input type="checkbox" data-aprendido="numeros"> Numbers poster</label>
+          <label><input type="checkbox" data-aprendido="letras"> Letters poster</label>
         </section>
       </div>
 
@@ -126,6 +127,7 @@
           <button id="boton-diccionario" type="button" class="accion-mueble accion-bookshelf" hidden>Open the bookshelf!</button>
           <button id="boton-ventana" type="button" class="accion-mueble accion-window" hidden>Open the window!</button>
           <button id="boton-numeros" type="button" class="accion-mueble accion-numbers-poster" hidden>Look at my numbers poster!</button>
+          <button id="boton-letras" type="button" class="accion-mueble accion-letters-poster" hidden>Look at my letters poster!</button>
         </div>
         <!-- El armario abierto, con la ropa de Leo dentro.
              Lo lleva js/armario.js -->
@@ -169,6 +171,12 @@
           <div id="pelotas-contar" class="pelotas-contar"></div>
           <button id="boton-contar" type="button">How many balls?</button>
           <button id="boton-cerrar-numeros" type="button">Close the poster</button>
+        </section>
+        <!-- El póster de letras abierto. Lo lleva js/letras.js -->
+        <section id="letras" class="letras" hidden>
+          <div id="letras-interior" class="letras-interior"></div>
+          <button id="boton-deletrear" type="button">How do you spell your name?</button>
+          <button id="boton-cerrar-letras" type="button">Close the poster</button>
         </section>
         <section id="armario" class="armario" hidden>
           <div id="armario-interior" class="armario-interior"></div>

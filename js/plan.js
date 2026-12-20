@@ -49,6 +49,14 @@ function siguienteLeccion() {
       frase: "Look at my numbers poster! Let's count!",
       ayuda: "¡Mira mi póster de números! ¡Vamos a contar!" };
   }
+  const vividoLetras =
+    localStorage.getItem("ingles-leo-vivido-letras") === "si";
+  if (!vividoLetras) {
+    desbloquear("letras");
+    return { mueble: "letters-poster",
+      frase: "Look at my letters poster!",
+      ayuda: "¡Mira mi póster de letras!" };
+  }
   return { mueble: "bookshelf",
     frase: "My dictionary is on the bookshelf. Open it!",
     ayuda: "Mi diccionario está en la estantería. ¡Ábrela!" };
