@@ -1365,3 +1365,27 @@ body.noche .boton-luna { display: none; }
 /* De noche, en la ventana solo la luna y las estrellas:
    fuera el sol del dibujo y el adorno duplicado. */
 body.noche .mueble-window svg circle { opacity: 0; }
+
+/* La mesa abierta, junto a su sitio, y su cartel centrado. */
+.accion-table {
+  left: 1597px;
+  bottom: calc(12% + 188px);
+  transform: translateX(-50%);
+  background: #16a085;
+}
+.mesa {
+  position: absolute;
+  left: 1400px;
+  top: 8%;
+  width: 400px;
+  background: #fdf6e3;
+  border: 6px solid #16a085;
+  border-radius: 18px;
+  padding: 14px;
+  z-index: 6;
+}
+.mesa-interior {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}

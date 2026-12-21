@@ -65,10 +65,19 @@ function siguienteLeccion() {
       frase: "It's very late. This is my bed!",
       ayuda: "Es muy tarde. ¡Esta es mi cama!" };
   }
+  const vividoMesa =
+    localStorage.getItem("ingles-leo-vivido-mesa") === "si";
+  if (!vividoMesa) {
+    desbloquear("mesa");
+    return { mueble: "table",
+      frase: "Look at my table!",
+      ayuda: "¡Mira mi mesa!" };
+  }
   // Dormir enlazado como una noche de verdad: cama, pijama
   // en el armario y despedida hasta mañana.
   const pijamaPuesto =
-    localStorage.getItem("ingles-leo-pijama-puesto") === "si";
+    localStorage.getItem("ingles-leo-pijama-puesto") === "si" ||
+    localStorage.getItem("ingles-leo-despedida-dormir") === "si";
   if (!pijamaPuesto) {
     return { mueble: "wardrobe",
       frase: "In my wardrobe I have my pyjamas!",
@@ -182,7 +191,7 @@ export function iniciarPlan() {
       localStorage.removeItem("ingles-leo-pijama-puesto");
       localStorage.removeItem("ingles-leo-despedida-dormir");
     }
-    if (leccion.mueble) {
+    if (leccion.mueble && !leccion.frase.includes("pyjamas")) {
       localStorage.setItem("ingles-leo-ultima-leccion",
         JSON.stringify({ mueble: leccion.mueble,
           frase: leccion.frase, ayuda: leccion.ayuda }));

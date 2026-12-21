@@ -117,6 +117,8 @@
           <label><input type="checkbox" data-aprendido="manana"> Morning · Buenos días</label>
           <p class="categoria-aprendido">La pared</p>
           <label><input type="checkbox" data-aprendido="reloj"> Open the clock!</label>
+          <p class="categoria-aprendido">La mesa</p>
+          <label><input type="checkbox" data-aprendido="mesa"> Open the table!</label>
         </section>
       </div>
 
@@ -140,6 +142,7 @@
           <button id="boton-sol" type="button" class="sol-luna boton-sol" hidden aria-label="Good morning!">☀</button>
           <button id="boton-luna" type="button" class="sol-luna boton-luna" hidden aria-label="Good night!">☾</button>
           <button id="boton-reloj" type="button" class="accion-mueble accion-clock" hidden>Open the clock!</button>
+          <button id="boton-mesa" type="button" class="accion-mueble accion-table" hidden>Open the table!</button>
         </div>
         <!-- El armario abierto, con la ropa de Leo dentro.
              Lo lleva js/armario.js -->
@@ -184,6 +187,11 @@
             <div class="reloj-grande"></div>
           </div>
           <button id="boton-cerrar-reloj" type="button">Close the clock</button>
+        </section>
+        <!-- La mesa abierta, con sus cosas. Lo lleva js/mesa.js -->
+        <section id="mesa" class="mesa" hidden>
+          <div id="mesa-interior" class="mesa-interior"></div>
+          <button id="boton-cerrar-mesa" type="button">Close the table</button>
         </section>
         <!-- El póster de números abierto. Lo lleva js/numeros.js -->
         <section id="numeros" class="numeros" hidden>

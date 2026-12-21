@@ -73,6 +73,9 @@ export function fijarDesbloqueo(nombre, aprendido) {
     if (nombre === "armario") localStorage.removeItem("ingles-leo-vivido-armario");
     if (nombre === "ventana") localStorage.removeItem("ingles-leo-vivido-ventana");
     if (nombre === "numeros") localStorage.removeItem("ingles-leo-vivido-numeros");
+    if (nombre === "mesa") {
+      localStorage.removeItem("ingles-leo-vivido-mesa");
+    }
     if (nombre === "reloj") {
       localStorage.removeItem("ingles-leo-vivido-pared");
     }

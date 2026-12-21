@@ -293,6 +293,7 @@ const ACCIONES = {
   "numbers-poster": ["boton-numeros", "numeros"],
   "letters-poster": ["boton-letras", "letras"],
   clock: ["boton-reloj", "reloj"],
+  table: ["boton-mesa", "mesa"],
 };
 
 // Qué hace: deja fijos los carteles de abrir de todo lo que
@@ -301,7 +302,7 @@ const ACCIONES = {
 // Recibe: nada. Devuelve: nada.
 export function accionesFijas() {
   const panelAbierto = ["cajon", "armario", "diccionario", "ventana",
-    "numeros", "letras", "dormir", "reloj"].some((id) => {
+    "numeros", "letras", "dormir", "reloj", "mesa"].some((id) => {
       const panel = document.getElementById(id);
       return panel && !panel.hidden;
     });
