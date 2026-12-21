@@ -264,6 +264,22 @@ export function iniciarBienvenida() {
       () => {
         const dia = fraseDelDia();
         decir(dia.enIngles, dia.enEspanol, () => {
+          // Si anoche se despidió para dormir, Leo lo recuerda
+          // al saludar: la historia continúa al día siguiente.
+          const durmioBien =
+            localStorage.getItem("ingles-leo-despedida-dormir") === "si" &&
+            localStorage.getItem("ingles-leo-durmio-bien") !== "si";
+          if (durmioBien) {
+            localStorage.setItem("ingles-leo-durmio-bien", "si");
+            decir("I slept very well!", "¡Dormí muy bien!", () => {
+              decir("How are you today?", "¿Cómo estás hoy?", () => {
+                animos.hidden = false;
+                ayuda.textContent =
+                  "Elige cómo estás, dilo en voz alta y toca tu frase.";
+              });
+            });
+            return;
+          }
           decir("How are you today?", "¿Cómo estás hoy?", () => {
             animos.hidden = false;
             ayuda.textContent =

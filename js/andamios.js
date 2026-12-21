@@ -44,6 +44,9 @@ const PALABRAS_POR_CATEGORIA = {
   "vivido-armario": ["hat", "gloves", "t-shirt", "jumper", "coat",
     "wellington", "boots", "socks", "trousers", "skirt", "head",
     "hands", "tummy", "legs", "feet"],
+  "vivido-letras": ["letters", "letter", "spell", "clue", "next"],
+  "vivido-dormir": ["pyjamas", "pillow", "blanket", "teddy", "bear",
+    "lamp", "clock", "light", "night", "bedtime", "soft"],
 };
 
 // Las palabras de andar por casa que Leo dice desde el primer
@@ -51,9 +54,15 @@ const PALABRAS_POR_CATEGORIA = {
 const PALABRAS_DE_SIEMPRE = ["hello", "goodbye", "bye", "please",
   "thank", "you", "yes", "no", "ok", "leo", "lea", "my", "me",
   "i", "the", "a", "an", "is", "are", "this", "that", "it",
-  "let's", "lets", "play", "good", "morning", "afternoon",
-  "evening", "name", "what", "what's", "and", "with", "to",
-  "in", "on", "open", "close", "touch", "give", "put"];
+  "let's", "lets", "play", "playing", "good", "great", "job",
+  "well", "done", "morning", "afternoon", "evening", "name",
+  "what", "what's", "and", "with", "to", "in", "on", "open",
+  "close", "touch", "give", "put", "ha", "again", "try",
+  "look", "see", "now", "today", "tomorrow", "how", "your",
+  "from", "where", "happy", "fine", "tired", "love", "like",
+  "want", "show", "clean", "room", "find", "bored", "something",
+  "else", "other", "very", "so", "too", "can", "do", "don't",
+  "not", "if", "when", "for", "of", "at", "here", "there"];
 
 // Qué hace: dice si una palabra ya la has vivido con Leo.
 // Recibe: la palabra en inglés. Devuelve: sí o no.

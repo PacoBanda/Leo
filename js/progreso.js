@@ -35,6 +35,7 @@ export function aplicarDesbloqueos() {
   document.querySelectorAll("[data-desbloqueo]").forEach((boton) => {
     boton.hidden = !lista.includes(boton.dataset.desbloqueo);
   });
+  document.dispatchEvent(new Event("ingles-leo-desbloqueos"));
 }
 
 // Qué hace: Leo te ha enseñado una cosa nueva: queda guardada
@@ -72,7 +73,15 @@ export function fijarDesbloqueo(nombre, aprendido) {
     if (nombre === "armario") localStorage.removeItem("ingles-leo-vivido-armario");
     if (nombre === "ventana") localStorage.removeItem("ingles-leo-vivido-ventana");
     if (nombre === "numeros") localStorage.removeItem("ingles-leo-vivido-numeros");
-    if (nombre === "letras") localStorage.removeItem("ingles-leo-vivido-letras");
+    if (nombre === "dormir") {
+      localStorage.removeItem("ingles-leo-vivido-dormir");
+      localStorage.removeItem("ingles-leo-pijama-puesto");
+      localStorage.removeItem("ingles-leo-despedida-dormir");
+    }
+    if (nombre === "letras") {
+      localStorage.removeItem("ingles-leo-vivido-letras");
+      localStorage.removeItem("ingles-leo-nombre-deletreado");
+    }
   }
   localStorage.setItem(CLAVE, JSON.stringify(lista));
   aplicarDesbloqueos();

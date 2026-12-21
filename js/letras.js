@@ -11,6 +11,7 @@ import { decir, mostrar } from "./frases.js";
 import { hablar } from "./voz.js";
 import { ensenarMueble } from "./habitacion.js";
 import { nombre } from "./personaje.js";
+import { palabrasDelDiccionario } from "./diccionario.js";
 
 const LETRAS = [
   ["A", "apple", "manzana"], ["B", "ball", "pelota"],
@@ -50,6 +51,10 @@ function deletrearNombres() {
         boton.addEventListener("click", () => {
           preguntas.hidden = true;
           localStorage.setItem("ingles-leo-vivido-letras", "si");
+          // Deletrear tu nombre es una presentación: se hace
+          // una vez y el botón ya no sale más.
+          localStorage.setItem("ingles-leo-nombre-deletreado", "si");
+          document.getElementById("boton-deletrear").hidden = true;
           decir("Great job!", "¡Muy bien!");
         });
         preguntas.appendChild(boton);
@@ -60,8 +65,11 @@ function deletrearNombres() {
 
 // Las palabras que ya sabes, para deletrearlas tocando las
 // letras del póster una a una.
-const PALABRAS_DELETREAR = ["ball", "cube", "hat", "sun", "moon",
-  "cat", "dog", "egg", "fish", "star"];
+// Solo palabras que ya están en tu diccionario.
+function palabrasParaDeletrear() {
+  const palabras = palabrasDelDiccionario();
+  return palabras.length ? palabras : ["ball", "cube"];
+}
 let deletreando = null;
 let ultimaPalabra = "";
 
@@ -70,11 +78,10 @@ let ultimaPalabra = "";
 //   las letras del póster una a una en orden.
 // Recibe: nada. Devuelve: nada.
 function deletrearPalabra() {
-  let palabra = PALABRAS_DELETREAR[
-    Math.floor(Math.random() * PALABRAS_DELETREAR.length)];
-  while (palabra === ultimaPalabra) {
-    palabra = PALABRAS_DELETREAR[
-      Math.floor(Math.random() * PALABRAS_DELETREAR.length)];
+  const palabras = palabrasParaDeletrear();
+  let palabra = palabras[Math.floor(Math.random() * palabras.length)];
+  while (palabra === ultimaPalabra && palabras.length > 1) {
+    palabra = palabras[Math.floor(Math.random() * palabras.length)];
   }
   ultimaPalabra = palabra;
   deletreando = { palabra, acertadas: 0, fallos: 0 };
@@ -176,8 +183,11 @@ export function iniciarLetras() {
     interior.appendChild(tarjeta);
   }
 
-  document.getElementById("boton-deletrear").addEventListener("click",
-    deletrearNombres);
+  const botonNombre = document.getElementById("boton-deletrear");
+  if (localStorage.getItem("ingles-leo-nombre-deletreado") === "si") {
+    botonNombre.hidden = true;
+  }
+  botonNombre.addEventListener("click", deletrearNombres);
   document.getElementById("boton-deletrear-palabra")
     .addEventListener("click", deletrearPalabra);
   document.getElementById("boton-pista")

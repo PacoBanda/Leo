@@ -57,6 +57,37 @@ function siguienteLeccion() {
       frase: "Look at my letters poster!",
       ayuda: "¡Mira mi póster de letras!" };
   }
+  const vividoDormir =
+    localStorage.getItem("ingles-leo-vivido-dormir") === "si";
+  if (!vividoDormir) {
+    desbloquear("dormir");
+    return { mueble: "bed",
+      frase: "It's very late. This is my bed!",
+      ayuda: "Es muy tarde. ¡Esta es mi cama!" };
+  }
+  // Dormir enlazado como una noche de verdad: cama, pijama
+  // en el armario y despedida hasta mañana.
+  const pijamaPuesto =
+    localStorage.getItem("ingles-leo-pijama-puesto") === "si";
+  if (!pijamaPuesto) {
+    return { mueble: "wardrobe",
+      frase: "In my wardrobe I have my pyjamas!",
+      ayuda: "¡En mi armario tengo mi pijama! Ponme el pijama." };
+  }
+  const despedidaDormir =
+    localStorage.getItem("ingles-leo-despedida-dormir") === "si";
+  if (!despedidaDormir) {
+    return { mueble: "bed", despedida: true,
+      frase: "Sleep well! See you tomorrow!",
+      ayuda: "¡Que duermas bien! ¡Hasta mañana!" };
+  }
+  // Completadas todas las misiones, What's next? apunta a
+  // lo último hecho, para repasarlo, no siempre al diccionario.
+  try {
+    const ultima = JSON.parse(
+      localStorage.getItem("ingles-leo-ultima-leccion") || "null");
+    if (ultima) return ultima;
+  } catch { /* sin última guardada, al diccionario */ }
   return { mueble: "bookshelf",
     frase: "My dictionary is on the bookshelf. Open it!",
     ayuda: "Mi diccionario está en la estantería. ¡Ábrela!" };
@@ -68,12 +99,55 @@ function siguienteLeccion() {
 export function iniciarPlan() {
   document.getElementById("boton-plan").addEventListener("click", () => {
     const leccion = siguienteLeccion();
+    // La noche dura hasta What's next?: al ir a la siguiente
+    // lección vuelve la luz del día.
+    if (localStorage.getItem("ingles-leo-despedida-dormir") === "si") {
+      document.body.classList.remove("noche");
+    }
     if (leccion.recoger) {
       empezarARecoger();
       return;
     }
+    if (leccion.mueble === "bed" &&
+        leccion.frase.startsWith("It's very late")) {
+      // La noche empieza mirando por la ventana, negra con
+      // estrellas y la luna, y después Lea enseña su cama.
+      document.body.classList.add("noche");
+      ensenarMueble("window");
+      decir("Look out of the window! It's night. I can see the moon and the stars!",
+        "¡Mira por la ventana! Es de noche. ¡Veo la luna y las estrellas!",
+        () => {
+          ensenarMueble("bed");
+          mostrarAccion("bed");
+          decir(leccion.frase, leccion.ayuda);
+        });
+      return;
+    }
+    if (leccion.frase && leccion.frase.includes("pyjamas")) {
+      document.body.classList.add("noche");
+    }
+    if (leccion.mueble) {
+      localStorage.setItem("ingles-leo-ultima-leccion",
+        JSON.stringify({ mueble: leccion.mueble,
+          frase: leccion.frase, ayuda: leccion.ayuda }));
+    }
     ensenarMueble(leccion.mueble);
     mostrarAccion(leccion.mueble);
-    decir(leccion.frase, leccion.ayuda);
+    decir(leccion.frase, leccion.ayuda, () => {
+      if (!leccion.despedida) return;
+      const preguntas = document.getElementById("preguntas");
+      preguntas.innerHTML = "";
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.textContent = "Good night! Sleep well!";
+      boton.addEventListener("click", () => {
+        preguntas.hidden = true;
+        localStorage.setItem("ingles-leo-despedida-dormir", "si");
+        document.getElementById("armario").hidden = true;
+        decir("Good night!", "¡Buenas noches!");
+      });
+      preguntas.appendChild(boton);
+      preguntas.hidden = false;
+    });
   });
 }

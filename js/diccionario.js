@@ -38,7 +38,7 @@ const CATEGORIAS = [
     ["hat", "gorro"], ["gloves", "guantes"], ["T-shirt", "camiseta"],
     ["jumper", "jersey"], ["coat", "chaqueta"],
     ["wellington boots", "botas de agua"], ["socks", "calcetines"],
-    ["trousers", "pantalones"],
+    ["trousers", "pantalones"], ["pyjamas", "pijama"],
   ]},
   { titulo: "Weather · El tiempo", desde: "vivido-ventana", palabras: [
     ["sunny", "soleado"], ["rainy", "lluvioso"], ["cloudy", "nublado"],
@@ -56,6 +56,13 @@ const CATEGORIAS = [
     ["apple", "manzana"], ["cat", "gato"], ["dog", "perro"],
     ["egg", "huevo"], ["fish", "pez"], ["lion", "león"],
     ["moon", "luna"], ["sun", "sol"], ["umbrella", "paraguas"],
+  ]},
+  { titulo: "Bedtime · Dormir", desde: "vivido-dormir", palabras: [
+    ["pyjamas", "pijama"], ["pillow", "almohada"],
+    ["blanket", "manta"], ["teddy bear", "osito"],
+    ["lamp", "lámpara"], ["clock", "reloj"],
+    ["light", "luz"], ["night", "noche"],
+    ["moon", "luna"], ["stars", "estrellas"],
   ]},
   { titulo: "My body · Mi cuerpo", desde: "vivido-armario", palabras: [
     ["head", "cabeza"], ["hands", "manos"], ["tummy", "barriga"],
@@ -126,4 +133,23 @@ export function iniciarDiccionario() {
   });
   document.getElementById("boton-cerrar-diccionario")
     .addEventListener("click", () => { panel.hidden = true; });
+}
+
+// Qué hace: devuelve las palabras de una sola palabra que ya
+//   están en tu diccionario, para deletrearlas en el póster
+//   de letras. Ni una que aún no hayas vivido.
+// Recibe: nada. Devuelve: lista de palabras en inglés.
+export function palabrasDelDiccionario() {
+  const palabras = [];
+  for (const categoria of CATEGORIAS) {
+    if (categoria.titulo.startsWith("Letters")) continue;
+    const vivido = categoria.desde.startsWith("vivido-")
+      ? localStorage.getItem(`ingles-leo-${categoria.desde}`) === "si"
+      : desbloqueado(categoria.desde);
+    if (!vivido) continue;
+    for (const [enIngles] of categoria.palabras) {
+      if (/^[a-z]+$/.test(enIngles)) palabras.push(enIngles);
+    }
+  }
+  return palabras;
 }

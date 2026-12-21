@@ -112,6 +112,7 @@
           <p class="categoria-aprendido">Los pósters</p>
           <label><input type="checkbox" data-aprendido="numeros"> Numbers poster</label>
           <label><input type="checkbox" data-aprendido="letras"> Letters poster</label>
+          <label><input type="checkbox" data-aprendido="dormir"> Bedtime</label>
         </section>
       </div>
 
@@ -131,6 +132,7 @@
           <button id="boton-ventana" type="button" class="accion-mueble accion-window" hidden>Open the window!</button>
           <button id="boton-numeros" type="button" class="accion-mueble accion-numbers-poster" hidden>Look at my numbers poster!</button>
           <button id="boton-letras" type="button" class="accion-mueble accion-letters-poster" hidden>Look at my letters poster!</button>
+          <button id="boton-cama" type="button" class="accion-mueble accion-bed" hidden>Go to bed!</button>
         </div>
         <!-- El armario abierto, con la ropa de Leo dentro.
              Lo lleva js/armario.js -->
@@ -182,6 +184,10 @@
           <button id="boton-deletrear-palabra" type="button">Spell a word!</button>
           <button id="boton-deletrear" type="button">How do you spell your name?</button>
           <button id="boton-cerrar-letras" type="button">Close the poster</button>
+        </section>
+        <section id="dormir" class="dormir" hidden>
+          <div id="dormir-interior" class="dormir-interior"></div>
+          <button id="boton-cerrar-dormir" type="button">Close</button>
         </section>
         <section id="armario" class="armario" hidden>
           <div id="armario-interior" class="armario-interior"></div>

@@ -29,6 +29,7 @@ const MUEBLES = [
   // qué son, pero solo se abren cuando te los enseña.
   { id: "numbers-poster", enIngles: "numbers poster", enEspanol: "póster de números", articulo: "el" },
   { id: "letters-poster", enIngles: "letters poster", enEspanol: "póster de letras", articulo: "el" },
+  { id: "clock", enIngles: "clock", enEspanol: "reloj", articulo: "el" },
 ];
 
 // Lo que Leo dice cuando encuentras el mueble que te pidió.
@@ -163,6 +164,17 @@ function dibujoDe(id) {
         <text x="90" y="118" text-anchor="middle" font-size="40" font-weight="bold" fill="#e74c3c">DEF</text>
         <text x="90" y="178" text-anchor="middle" font-size="40" font-weight="bold" fill="#2e86c1">GHI</text>
       </svg>`;
+  dibujos["clock"] = `
+      <svg viewBox="0 0 140 140" role="img" aria-label="clock">
+        <circle cx="70" cy="70" r="62" fill="#ffffff" stroke="#e74c3c" stroke-width="10"/>
+        <circle cx="70" cy="70" r="7" fill="#33302a"/>
+        <line x1="70" y1="70" x2="70" y2="30" stroke="#33302a" stroke-width="7" stroke-linecap="round"/>
+        <line x1="70" y1="70" x2="98" y2="84" stroke="#33302a" stroke-width="7" stroke-linecap="round"/>
+        <text x="70" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#e74c3c">12</text>
+        <text x="116" y="78" text-anchor="middle" font-size="20" font-weight="bold" fill="#e74c3c">3</text>
+        <text x="70" y="126" text-anchor="middle" font-size="20" font-weight="bold" fill="#e74c3c">6</text>
+        <text x="24" y="78" text-anchor="middle" font-size="20" font-weight="bold" fill="#e74c3c">9</text>
+      </svg>`;
   return dibujos[id] || "";
 }
 
@@ -272,28 +284,42 @@ function tocarMueble(mueble, boton) {
 //   solo si Leo ya te lo ha enseñado. La habitación es el
 //   menú: se accede desde cada objeto, sin botones fuera.
 // Recibe: el identificador del mueble. Devuelve: nada.
-export function mostrarAccion(id) {
-  const acciones = {
-    "toy-box": ["boton-cajon", "cajon"],
-    wardrobe: ["boton-armario", "armario"],
-    bookshelf: ["boton-diccionario", "diccionario"],
-    window: ["boton-ventana", "ventana"],
-    "numbers-poster": ["boton-numeros", "numeros"],
-    "letters-poster": ["boton-letras", "letras"],
-  };
-  document.querySelectorAll(".accion-mueble")
-    .forEach((accion) => { accion.hidden = true; });
-  const accion = acciones[id];
-  if (accion && desbloqueado(accion[1])) {
-    document.getElementById(accion[0]).hidden = false;
+const ACCIONES = {
+  "toy-box": ["boton-cajon", "cajon"],
+  wardrobe: ["boton-armario", "armario"],
+  bed: ["boton-cama", "dormir"],
+  bookshelf: ["boton-diccionario", "diccionario"],
+  window: ["boton-ventana", "ventana"],
+  "numbers-poster": ["boton-numeros", "numeros"],
+  "letters-poster": ["boton-letras", "letras"],
+};
+
+// Qué hace: deja fijos los carteles de abrir de todo lo que
+//   Leo ya te ha presentado. Tocar el mueble sigue haciendo
+//   que Leo lo nombre; abrir es un solo toque en su cartel.
+// Recibe: nada. Devuelve: nada.
+export function accionesFijas() {
+  const panelAbierto = ["cajon", "armario", "diccionario", "ventana",
+    "numeros", "letras", "dormir"].some((id) => {
+      const panel = document.getElementById(id);
+      return panel && !panel.hidden;
+    });
+  for (const [boton, nombre] of Object.values(ACCIONES)) {
+    document.getElementById(boton).hidden =
+      panelAbierto || !desbloqueado(nombre);
   }
+}
+
+export function mostrarAccion(id) {
+  accionesFijas();
 }
 
 // Qué hace: Leo te pide que busques un mueble recorriendo
 //   la habitación de lado a lado.
 // Recibe: nada. Devuelve: nada.
 function pedirUnMueble() {
-  const buscables = MUEBLES.filter((m) => !m.id.endsWith("-poster"));
+  const buscables = MUEBLES.filter((m) =>
+    !m.id.endsWith("-poster") && m.id !== "clock");
   let elegido = buscables[Math.floor(Math.random() * buscables.length)];
   // Que no te pida dos veces seguidas el mismo mueble.
   while (pedido && elegido.id === pedido.id) {
@@ -361,4 +387,10 @@ export function iniciarHabitacion() {
     decir("OK! Let's do something else.",
       "¡Vale! Vamos a hacer otra cosa.");
   });
+
+  // Los carteles fijos de lo ya presentado, desde el principio
+  // y cada vez que Leo enseña algo nuevo.
+  accionesFijas();
+  document.addEventListener("ingles-leo-desbloqueos", accionesFijas);
+  document.addEventListener("click", () => setTimeout(accionesFijas, 50));
 }

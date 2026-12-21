@@ -62,6 +62,12 @@ const PRENDAS = [
     presentacionEs: "Estos son mis pantalones naranjas. ¡Me cubren las piernas!",
     orden: "Put the trousers on your legs!", ordenEs: "¡Ponte los pantalones en las piernas!",
     gracias: "Thank you! My legs are warm!", graciasEs: "¡Gracias! ¡Tengo las piernas calientes!" },
+  { id: "pyjamas", nombre: "blue pyjamas", nombreEs: "pijama azul", color: "#5dade2",
+    parte: "tummy", parteEs: "barriga", plural: true,
+    presentacion: "These are my blue pyjamas. I wear them to bed!",
+    presentacionEs: "Este es mi pijama azul. ¡Me lo pongo para dormir!",
+    orden: "Put the pyjamas on!", ordenEs: "¡Ponte el pijama!",
+    gracias: "Thank you! Now I can go to bed!", graciasEs: "¡Gracias! ¡Ya puedo ir a la cama!" },
   { id: "skirt", nombre: "pink skirt", nombreEs: "falda rosa", color: "#e84393",
     parte: "legs", parteEs: "piernas", plural: false, soloNina: true,
     presentacion: "This is my pink skirt. I love it!",
@@ -108,6 +114,7 @@ function dibujoPrenda(prenda) {
     socks: `<path d="M30 12 h22 v34 l18 14 q8 7 2 16 q-6 8-18 4 l-24-12 z" fill="${c}"/><rect x="30" y="12" width="22" height="10" fill="#ffffff"/>`,
     trousers: `<path d="M28 14 h44 l6 74 h-24 l-4-48 -4 48 H22 z" fill="${c}"/><rect x="28" y="14" width="44" height="10" fill="#ca6f1e"/>`,
     skirt: `<path d="M34 16 h32 l16 58 q1 8 -8 8 H26 q-9 0 -8 -8 z" fill="${c}"/><rect x="34" y="16" width="32" height="10" fill="#fd79a8"/>`,
+    pyjamas: `<path d="M32 14 L14 42 L28 54 L32 46 V72 H68 V46 L72 54 L86 42 L68 14 Q50 26 32 14 Z" fill="${c}"/><path d="M34 74 h32 l4 22 h-16 l-4-14 -4 14 H30 z" fill="${c}" opacity="0.8"/><circle cx="50" cy="38" r="5" fill="#f9e79f"/>`,
   };
   return `<svg viewBox="0 0 100 100" role="img" aria-label="${prenda.nombre}">${dibujos[prenda.id]}</svg>`;
 }
@@ -128,6 +135,7 @@ function dibujoPuesta(prenda) {
     socks: `<ellipse cx="66" cy="222" rx="17" ry="10" fill="${c}"/><ellipse cx="104" cy="222" rx="17" ry="10" fill="${c}"/>`,
     trousers: `<rect x="53" y="134" width="64" height="40" rx="8" fill="${c}"/><rect x="60" y="166" width="23" height="52" rx="8" fill="${c}"/><rect x="87" y="166" width="23" height="52" rx="8" fill="${c}"/>`,
     skirt: `<path d="M54 134 h62 l14 42 q1 8 -8 8 H48 q-9 0 -8 -8 z" fill="${c}"/>`,
+    pyjamas: `<rect x="53" y="78" width="64" height="64" rx="16" fill="${c}"/><rect x="58" y="140" width="24" height="76" rx="8" fill="${c}" opacity="0.85"/><rect x="88" y="140" width="24" height="76" rx="8" fill="${c}" opacity="0.85"/><circle cx="85" cy="104" r="7" fill="#f9e79f"/>`,
   };
   return dibujos[prenda.id];
 }
@@ -137,7 +145,14 @@ function dibujoPuesta(prenda) {
 //   repetir dos veces seguidas la misma.
 // Recibe: nada. Devuelve: nada.
 function pedirTocar() {
-  let prenda = PRENDAS_VISIBLES[Math.floor(Math.random() * PRENDAS_VISIBLES.length)];
+  // Si la noche te ha llevado al armario a por el pijama,
+  // Leo pide el pijama, no ropa al azar.
+  const tocaPijama =
+    localStorage.getItem("ingles-leo-vivido-dormir") === "si" &&
+    localStorage.getItem("ingles-leo-pijama-puesto") !== "si";
+  let prenda = tocaPijama
+    ? PRENDAS_VISIBLES.find((p) => p.id === "pyjamas")
+    : PRENDAS_VISIBLES[Math.floor(Math.random() * PRENDAS_VISIBLES.length)];
   while (pedido && prenda.id === pedido.id) {
     prenda = PRENDAS_VISIBLES[Math.floor(Math.random() * PRENDAS_VISIBLES.length)];
   }
@@ -176,9 +191,39 @@ function alTocar(tipo, id, nombre, nombreEs, plural, presentacion, presentacionE
       .forEach((zona) => zona.classList.remove("senalada"));
     // La prenda se le pone encima a Leo, donde has tocado.
     document.getElementById("ropa-puesta").innerHTML = dibujoPuesta(pedido);
+    if (pedido.id === "pyjamas") {
+      localStorage.setItem("ingles-leo-pijama-puesto", "si");
+    }
     const gracias = pedido.gracias;
     const graciasEs = pedido.graciasEs;
+    const esPijama = pedido.id === "pyjamas";
     pedido = null;
+    // Puesto el pijama en la historia de la noche, Leo sigue
+    // solo: tengo sueño, voy a dormir, descansa tú también.
+    if (esPijama &&
+        localStorage.getItem("ingles-leo-despedida-dormir") !== "si") {
+      decir(gracias, graciasEs, () => {
+        decir("I'm sleepy. I'm going to bed. Sleep well! See you tomorrow!",
+          "Tengo sueño. Voy a dormir. ¡Que duermas bien! ¡Hasta mañana!",
+          () => {
+            const preguntas = document.getElementById("preguntas");
+            preguntas.innerHTML = "";
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.textContent = "Good night! Sleep well!";
+            boton.addEventListener("click", () => {
+              preguntas.hidden = true;
+              localStorage.setItem("ingles-leo-despedida-dormir", "si");
+        document.getElementById("armario").hidden = true;
+              document.getElementById("armario").hidden = true;
+              decir("Good night!", "¡Buenas noches!");
+            });
+            preguntas.appendChild(boton);
+            preguntas.hidden = false;
+          });
+      });
+      return;
+    }
     decir(gracias, graciasEs, pedirTocar);
     return;
   }

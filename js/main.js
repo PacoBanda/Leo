@@ -21,6 +21,7 @@ import { iniciarVentana } from "./ventana.js";
 import { iniciarNumeros } from "./numeros.js";
 import { iniciarLetras } from "./letras.js";
 import { iniciarEscucha } from "./escucha.js";
+import { iniciarDormir } from "./dormir.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"), genero());
@@ -72,3 +73,6 @@ iniciarLetras();
 
 // Y Leo escucha de verdad, de prueba.
 iniciarEscucha();
+
+// Y la hora de dormir.
+iniciarDormir();
