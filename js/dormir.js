@@ -77,7 +77,55 @@ export function iniciarDormir() {
   });
   interior.appendChild(lampara);
 
+  document.getElementById("boton-sol").addEventListener("click", () => {
+    // Buenos días directo desde la cama, para repetir la mañana.
+    document.body.classList.remove("noche");
+    document.getElementById("ropa-puesta").innerHTML = "";
+    decir("Good morning! Did you sleep well?",
+      "¡Buenos días! ¿Has dormido bien?", () => {
+        const preguntas = document.getElementById("preguntas");
+        preguntas.innerHTML = "";
+        for (const frase of ["Yes, I slept very well!",
+                             "No, I didn't sleep well."]) {
+          const boton = document.createElement("button");
+          boton.type = "button";
+          boton.textContent = frase;
+          boton.addEventListener("click", () => {
+            preguntas.hidden = true;
+            decir("I had a lovely dream!",
+              "¡He tenido un bonito sueño!", () => {
+                preguntas.innerHTML = "";
+                const cuentame = document.createElement("button");
+                cuentame.type = "button";
+                cuentame.textContent = "Really? Tell me!";
+                cuentame.addEventListener("click", () => {
+                  preguntas.hidden = true;
+                  decir("I was flying with the stars!",
+                    "¡Estaba volando con las estrellas!", () => {
+                      decir("I'm so happy to see you!",
+                        "¡Me alegro mucho de verte!");
+                    });
+                });
+                preguntas.appendChild(cuentame);
+                preguntas.hidden = false;
+              });
+          });
+          preguntas.appendChild(boton);
+        }
+        preguntas.hidden = false;
+      });
+  });
+
+  document.getElementById("boton-luna").addEventListener("click", () => {
+    document.getElementById("boton-cama").click();
+  });
+
   document.getElementById("boton-cama").addEventListener("click", () => {
+    // Buenas noches directo desde la cama: la noche empieza
+    // de nuevo, pijama y despedida incluidos.
+    localStorage.removeItem("ingles-leo-pijama-puesto");
+    localStorage.removeItem("ingles-leo-despedida-dormir");
+    localStorage.removeItem("ingles-leo-durmio-bien");
     document.getElementById("escena-interior").appendChild(panel);
     panel.hidden = false;
     ensenarMueble("bed");

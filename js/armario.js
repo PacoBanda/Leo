@@ -214,6 +214,7 @@ function alTocar(tipo, id, nombre, nombreEs, plural, presentacion, presentacionE
             boton.addEventListener("click", () => {
               preguntas.hidden = true;
               localStorage.setItem("ingles-leo-despedida-dormir", "si");
+              localStorage.removeItem("ingles-leo-durmio-bien");
         document.getElementById("armario").hidden = true;
               document.getElementById("armario").hidden = true;
               decir("Good night!", "¡Buenas noches!");
@@ -285,8 +286,17 @@ export function iniciarArmario() {
     localStorage.setItem("ingles-leo-vivido-armario", "si");
     panel.hidden = false;
     ensenarMueble("wardrobe");
-    decir("I want to show you my clothes!",
-      "¡Quiero enseñarte mi ropa!", pedirTocar);
+    const tocaPijama =
+      localStorage.getItem("ingles-leo-vivido-dormir") === "si" &&
+      localStorage.getItem("ingles-leo-pijama-puesto") !== "si";
+    if (tocaPijama) {
+      // La frase del pijama ya la dijo el plan al llevarte
+      // al armario: al abrirlo pide directamente ponérselo.
+      pedirTocar();
+    } else {
+      decir("I want to show you my clothes!",
+        "¡Quiero enseñarte mi ropa!", pedirTocar);
+    }
 
   });
 

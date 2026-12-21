@@ -63,6 +63,7 @@ const CATEGORIAS = [
     ["lamp", "lámpara"], ["clock", "reloj"],
     ["light", "luz"], ["night", "noche"],
     ["moon", "luna"], ["stars", "estrellas"],
+    ["dream", "sueño"], ["lovely", "bonito"], ["flying", "volando"],
   ]},
   { titulo: "My body · Mi cuerpo", desde: "vivido-armario", palabras: [
     ["head", "cabeza"], ["hands", "manos"], ["tummy", "barriga"],

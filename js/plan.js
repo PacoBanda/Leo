@@ -81,12 +81,20 @@ function siguienteLeccion() {
       frase: "Sleep well! See you tomorrow!",
       ayuda: "¡Que duermas bien! ¡Hasta mañana!" };
   }
+  const vividoPared =
+    localStorage.getItem("ingles-leo-vivido-pared") === "si";
+  if (!vividoPared) {
+    desbloquear("reloj");
+    return { mueble: "clock",
+      frase: "Look at my clock! It's on the wall.",
+      ayuda: "¡Mira mi reloj! Está en la pared." };
+  }
   // Completadas todas las misiones, What's next? apunta a
   // lo último hecho, para repasarlo, no siempre al diccionario.
   try {
     const ultima = JSON.parse(
       localStorage.getItem("ingles-leo-ultima-leccion") || "null");
-    if (ultima) return ultima;
+    if (ultima && !ultima.frase.includes("pyjamas")) return ultima;
   } catch { /* sin última guardada, al diccionario */ }
   return { mueble: "bookshelf",
     frase: "My dictionary is on the bookshelf. Open it!",
@@ -98,9 +106,53 @@ function siguienteLeccion() {
 // Recibe: nada. Devuelve: nada.
 export function iniciarPlan() {
   document.getElementById("boton-plan").addEventListener("click", () => {
+    // Tras las buenas noches, What's next? amanece: diálogo
+    // de la mañana y después la lección siguiente.
+    if (localStorage.getItem("ingles-leo-despedida-dormir") === "si" &&
+        localStorage.getItem("ingles-leo-durmio-bien") !== "si") {
+      localStorage.setItem("ingles-leo-durmio-bien", "si");
+      desbloquear("manana");
+      document.body.classList.remove("noche");
+      // Al amanecer ya no lleva el pijama puesto.
+      document.getElementById("ropa-puesta").innerHTML = "";
+      decir("Good morning! Did you sleep well?",
+        "¡Buenos días! ¿Has dormido bien?", () => {
+          const preguntas = document.getElementById("preguntas");
+          preguntas.innerHTML = "";
+          for (const frase of ["Yes, I slept very well!",
+                               "No, I didn't sleep well."]) {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.textContent = frase;
+            boton.addEventListener("click", () => {
+              preguntas.hidden = true;
+              decir("I had a lovely dream!",
+                "¡He tenido un bonito sueño!", () => {
+                  preguntas.innerHTML = "";
+                  const cuentame = document.createElement("button");
+                  cuentame.type = "button";
+                  cuentame.textContent = "Really? Tell me!";
+                  cuentame.addEventListener("click", () => {
+                    preguntas.hidden = true;
+                    decir("I was flying with the stars!",
+                      "¡Estaba volando con las estrellas!", () => {
+                        decir("I'm so happy to see you!",
+                          "¡Me alegro mucho de verte!", () => {
+                            document.getElementById("boton-plan").click();
+                          });
+                      });
+                  });
+                  preguntas.appendChild(cuentame);
+                  preguntas.hidden = false;
+                });
+            });
+            preguntas.appendChild(boton);
+          }
+          preguntas.hidden = false;
+        });
+      return;
+    }
     const leccion = siguienteLeccion();
-    // La noche dura hasta What's next?: al ir a la siguiente
-    // lección vuelve la luz del día.
     if (localStorage.getItem("ingles-leo-despedida-dormir") === "si") {
       document.body.classList.remove("noche");
     }
@@ -125,6 +177,10 @@ export function iniciarPlan() {
     }
     if (leccion.frase && leccion.frase.includes("pyjamas")) {
       document.body.classList.add("noche");
+      // Cada noche empieza de nuevo: el pijama aún no está
+      // puesto, así el armario lo pide a él y no ropa al azar.
+      localStorage.removeItem("ingles-leo-pijama-puesto");
+      localStorage.removeItem("ingles-leo-despedida-dormir");
     }
     if (leccion.mueble) {
       localStorage.setItem("ingles-leo-ultima-leccion",
@@ -143,6 +199,7 @@ export function iniciarPlan() {
       boton.addEventListener("click", () => {
         preguntas.hidden = true;
         localStorage.setItem("ingles-leo-despedida-dormir", "si");
+              localStorage.removeItem("ingles-leo-durmio-bien");
         document.getElementById("armario").hidden = true;
         decir("Good night!", "¡Buenas noches!");
       });

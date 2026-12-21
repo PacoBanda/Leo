@@ -271,12 +271,48 @@ export function iniciarBienvenida() {
             localStorage.getItem("ingles-leo-durmio-bien") !== "si";
           if (durmioBien) {
             localStorage.setItem("ingles-leo-durmio-bien", "si");
-            decir("I slept very well!", "¡Dormí muy bien!", () => {
-              decir("How are you today?", "¿Cómo estás hoy?", () => {
-                animos.hidden = false;
-                ayuda.textContent =
-                  "Elige cómo estás, dilo en voz alta y toca tu frase.";
-              });
+            desbloquear("manana");
+      desbloquear("manana");
+            // La mañana siguiente: diálogo normal, vocabulario
+            // nuevo poco a poco y de forma natural.
+            decir("Did you sleep well?", "¿Has dormido bien?", () => {
+              const preguntas = document.getElementById("preguntas");
+              preguntas.innerHTML = "";
+              for (const frase of ["Yes, I slept very well!",
+                                   "No, I didn't sleep well."]) {
+                const boton = document.createElement("button");
+                boton.type = "button";
+                boton.textContent = frase;
+                boton.addEventListener("click", () => {
+                  preguntas.hidden = true;
+                  decir("I had a lovely dream!",
+                    "¡He tenido un bonito sueño!", () => {
+                      preguntas.innerHTML = "";
+                      const cuentame = document.createElement("button");
+                      cuentame.type = "button";
+                      cuentame.textContent = "Really? Tell me!";
+                      cuentame.addEventListener("click", () => {
+                        preguntas.hidden = true;
+                        decir("I was flying with the stars!",
+                          "¡Estaba volando con las estrellas!", () => {
+                            decir("I'm so happy to see you!",
+                              "¡Me alegro mucho de verte!", () => {
+                                decir("How are you today?",
+                                  "¿Cómo estás hoy?", () => {
+                                    animos.hidden = false;
+                                    ayuda.textContent =
+                                      "Elige cómo estás, dilo en voz alta y toca tu frase.";
+                                  });
+                              });
+                          });
+                      });
+                      preguntas.appendChild(cuentame);
+                      preguntas.hidden = false;
+                    });
+                });
+                preguntas.appendChild(boton);
+              }
+              preguntas.hidden = false;
             });
             return;
           }

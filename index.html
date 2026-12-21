@@ -112,7 +112,11 @@
           <p class="categoria-aprendido">Los pósters</p>
           <label><input type="checkbox" data-aprendido="numeros"> Numbers poster</label>
           <label><input type="checkbox" data-aprendido="letras"> Letters poster</label>
+          <p class="categoria-aprendido">La noche y la mañana</p>
           <label><input type="checkbox" data-aprendido="dormir"> Bedtime</label>
+          <label><input type="checkbox" data-aprendido="manana"> Morning · Buenos días</label>
+          <p class="categoria-aprendido">La pared</p>
+          <label><input type="checkbox" data-aprendido="reloj"> Open the clock!</label>
         </section>
       </div>
 
@@ -133,6 +137,9 @@
           <button id="boton-numeros" type="button" class="accion-mueble accion-numbers-poster" hidden>Look at my numbers poster!</button>
           <button id="boton-letras" type="button" class="accion-mueble accion-letters-poster" hidden>Look at my letters poster!</button>
           <button id="boton-cama" type="button" class="accion-mueble accion-bed" hidden>Go to bed!</button>
+          <button id="boton-sol" type="button" class="sol-luna boton-sol" hidden aria-label="Good morning!">☀</button>
+          <button id="boton-luna" type="button" class="sol-luna boton-luna" hidden aria-label="Good night!">☾</button>
+          <button id="boton-reloj" type="button" class="accion-mueble accion-clock" hidden>Open the clock!</button>
         </div>
         <!-- El armario abierto, con la ropa de Leo dentro.
              Lo lleva js/armario.js -->
@@ -169,6 +176,14 @@
         <section id="ventana" class="ventana" hidden>
           <div id="ventana-interior" class="ventana-interior"></div>
           <button id="boton-cerrar-ventana" type="button">Close the window</button>
+        </section>
+        <!-- El reloj abierto, para estudiar las horas.
+             Lo lleva js/reloj.js -->
+        <section id="reloj" class="reloj" hidden>
+          <div id="reloj-interior" class="reloj-interior">
+            <div class="reloj-grande"></div>
+          </div>
+          <button id="boton-cerrar-reloj" type="button">Close the clock</button>
         </section>
         <!-- El póster de números abierto. Lo lleva js/numeros.js -->
         <section id="numeros" class="numeros" hidden>
