@@ -65,6 +65,13 @@ const CATEGORIAS = [
     ["moon", "luna"], ["stars", "estrellas"],
     ["dream", "sueño"], ["lovely", "bonito"], ["flying", "volando"],
   ]},
+  { titulo: "Family · Familia", desde: "familia", palabras: [
+    ["mum", "madre"], ["dad", "padre"], ["baby", "bebé"],
+    ["family", "familia"], ["beautiful", "guapa"],
+    ["strong", "fuerte"], ["crying", "llorando"],
+    ["he", "él"], ["she", "ella"], ["we", "nosotros"],
+    ["they", "ellos"],
+  ]},
   { titulo: "My body · Mi cuerpo", desde: "vivido-armario", palabras: [
     ["head", "cabeza"], ["hands", "manos"], ["tummy", "barriga"],
     ["legs", "piernas"], ["feet", "pies"],

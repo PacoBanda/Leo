@@ -1535,3 +1535,113 @@ body.noche .mueble-window svg circle { opacity: 0; }
   padding: 10px 22px;
   white-space: nowrap;
 }
+
+/* La foto de familia grande, como la estantería abierta. */
+.familia {
+  left: 1180px;
+  top: 4%;
+  width: 720px;
+  max-height: 92%;
+  overflow-y: auto;
+}
+.persona-familia {
+  width: 150px;
+  vertical-align: top;
+}
+.persona-familia svg { width: 90px; height: 135px; display: block; margin: 0 auto; }
+.persona-familia span { display: block; margin-top: 4px; font-weight: bold; }
+
+/* Una sola foto: los cuatro juntos, tocables, letrero debajo. */
+.foto-familia {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  background: #fff8ec;
+  border: 6px solid #b7791f;
+  border-radius: 8px;
+  padding: 14px 8px 8px;
+}
+.persona-foto {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.persona-foto svg { width: 95px; height: 145px; display: block; }
+.persona-foto span { display: block; font-weight: bold; font-size: 19px; }
+.categorias-familia { margin-top: 14px; display: flex; gap: 12px; }
+
+/* La foto como los demás: panel junto a su sitio, con su
+   color y su interior claro, igual que estantería y cajón. */
+.familia {
+  top: 12px;
+  bottom: 12px;
+  left: 1500px;
+  width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #b7791f;
+  border: 4px solid #8a5a12;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(51, 48, 42, 0.35);
+  z-index: 5;
+}
+.familia[hidden] { display: none; }
+.familia-interior {
+  flex: 1;
+  overflow-y: auto;
+  background: #fdf3e3;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+/* Panel unificado: estantería, cajón, cama, mesa, reloj,
+   ventana, pósters y familia comparten marco, interior
+   claro y botón de cerrar abajo. Cada uno su color. */
+.diccionario, .cajon, .dormir, .mesa, .reloj, .ventana,
+.numeros, .letras, .familia {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(51, 48, 42, 0.35);
+  z-index: 5;
+}
+.diccionario[hidden], .cajon[hidden], .dormir[hidden],
+.mesa[hidden], .reloj[hidden], .ventana[hidden],
+.numeros[hidden], .letras[hidden], .familia[hidden] {
+  display: none;
+}
+.diccionario-interior, .cajon-interior, .dormir-interior,
+.mesa-interior, .reloj-interior, .ventana-interior,
+.numeros-interior, .letras-interior, .familia-interior {
+  flex: 1;
+  overflow-y: auto;
+  background: #fdf3e3;
+  border-radius: 12px;
+  padding: 14px;
+}
+/* La familia, delante de todo. */
+.familia { z-index: 20; }
+.formas-boton { width: 120px; height: 40px; display: block; margin: 0 auto 4px; }
+
+/* Todos los botones de cerrar, iguales. */
+[id^="boton-cerrar-"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 17px;
+  font-weight: bold;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #33302a;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}

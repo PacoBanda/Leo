@@ -1,33 +1,37 @@
 // ============================================================
-// familia.js — La foto de familia en la pared: los
-// pronombres con personas de verdad. Tocas a cada uno y
-// Lea dice quién es y su pronombre: he, she, we, they.
+// familia.js — La foto de familia en la pared, como los
+// demás cuando se abren: una sola foto grande con cada
+// personaje tocable y su letrero debajo, y debajo las
+// categorías Familia y Pronombres para profundizar.
 // ============================================================
 
 import { decir } from "./frases.js";
 import { ponerEstado } from "./estado.js";
 
-// La familia de la foto, con su pronombre.
-const FAMILIA = [
-  { id: "mum", nombre: "Mum",
-    frase: "This is my mum. She is happy!",
-    ayuda: "Esta es mi mamá. ¡Ella está contenta!" },
-  { id: "dad", nombre: "Dad",
-    frase: "This is my dad. He is tall!",
-    ayuda: "Este es mi papá. ¡Él es alto!" },
-  { id: "sister", nombre: "Sister",
-    frase: "This is my sister. She is small!",
-    ayuda: "Esta es mi hermana. ¡Ella es pequeña!" },
-  { id: "brother", nombre: "Brother",
-    frase: "This is my brother. He is funny!",
-    ayuda: "Este es mi hermano. ¡Él es gracioso!" },
-  { id: "baby", nombre: "Baby",
-    frase: "This is the baby. The baby is happy!",
-    ayuda: "Este es el bebé. ¡El bebé está contento!" },
-  { id: "family", nombre: "Family",
-    frase: "We are a family! They are my family!",
-    ayuda: "¡Somos una familia! ¡Ellos son mi familia!" },
+// Los de la foto, en orden: mamá, yo, bebé y papá.
+const FOTO = [
+  { id: "mum", nombre: "Mum", pronombre: "she", color: "#e84393",
+    frase: "This is my mum. She is very beautiful!",
+    ayuda: "Esta es mi madre. ¡Ella es muy guapa!" },
+  { id: "me", nombre: "Me", pronombre: "she", color: "#f39c12",
+    frase: "This is me! I am happy!",
+    ayuda: "¡Esta soy yo! ¡Estoy contenta!" },
+  { id: "baby", nombre: "Baby", pronombre: "he", color: "#f7c59f",
+    frase: "This is the baby. He doesn't stop crying!",
+    ayuda: "Este es el bebé. ¡No para de llorar!" },
+  { id: "dad", nombre: "Dad", pronombre: "he", color: "#3498db",
+    frase: "This is my dad. He is big and strong!",
+    ayuda: "Este es mi padre. ¡Él es grande y fuerte!" },
 ];
+
+// Qué hace: dibuja a cada persona de la foto.
+// Recibe: su color y su altura. Devuelve: el dibujo en SVG.
+function dibujoPersona(color, alto) {
+  return `<svg viewBox="0 0 100 150" aria-hidden="true">
+    <circle cx="50" cy="${150 - alto}" r="18" fill="#f7c59f"/>
+    <path d="M28 148 v-${alto - 34} q0-22 22-22 t22 22 v${alto - 34} z"
+      fill="${color}"/></svg>`;
+}
 
 // Qué hace: pone la foto de familia en marcha.
 // Recibe: nada. Devuelve: nada.
@@ -35,22 +39,64 @@ export function iniciarFamilia() {
   const panel = document.getElementById("familia");
   const interior = document.getElementById("familia-interior");
   const tocados = new Set();
+  let buscando = null;
   interior.innerHTML = "";
-  for (const persona of FAMILIA) {
+
+  // La foto: los cuatro juntos, cada uno tocable.
+  const foto = document.createElement("div");
+  foto.className = "foto-familia";
+  for (const persona of FOTO) {
     const boton = document.createElement("button");
     boton.type = "button";
-    boton.className = "persona-familia";
-    boton.textContent = persona.nombre;
+    boton.className = "persona-foto";
+    const alto = persona.id === "baby" ? 70
+      : persona.id === "me" ? 95 : 125;
+    boton.innerHTML = dibujoPersona(persona.color, alto) +
+      `<span>${persona.nombre}</span>`;
     boton.addEventListener("click", () => {
+      if (buscando) {
+        if (persona.pronombre === buscando) {
+          decir(`Yes! ${persona.frase}`, persona.ayuda);
+          buscando = null;
+        } else {
+          decir(`No, ${persona.frase} Who is ${buscando}?`,
+            `No. ¿Quién es ${buscando === "she" ? "ella" : "él"}?`);
+        }
+        return;
+      }
       decir(persona.frase, persona.ayuda);
-      boton.style.background = "#d5f5e3";
       tocados.add(persona.id);
-      if (tocados.size === FAMILIA.length) {
+      if (tocados.size === FOTO.length) {
         ponerEstado("familia", "hecha");
       }
     });
-    interior.appendChild(boton);
+    foto.appendChild(boton);
   }
+  interior.appendChild(foto);
+
+  // Debajo, las categorías para profundizar.
+  const categorias = document.createElement("div");
+  categorias.className = "categorias-familia";
+  const botonFamilia = document.createElement("button");
+  botonFamilia.type = "button";
+  botonFamilia.className = "juego-cajon";
+  botonFamilia.textContent = "Family";
+  botonFamilia.addEventListener("click", () => {
+    decir("We are a family! They are my family!",
+      "¡Somos una familia! ¡Ellos son mi familia!");
+  });
+  const botonPronombres = document.createElement("button");
+  botonPronombres.type = "button";
+  botonPronombres.className = "juego-cajon";
+  botonPronombres.textContent = "Pronouns";
+  botonPronombres.addEventListener("click", () => {
+    buscando = buscando === "she" ? "he" : "she";
+    decir(`Who is ${buscando}? Touch the photo!`,
+      `¿Quién es ${buscando === "she" ? "ella" : "él"}? ¡Toca la foto!`);
+  });
+  categorias.append(botonFamilia, botonPronombres);
+  interior.appendChild(categorias);
+
   document.getElementById("boton-abrir-familia")
     .addEventListener("click", () => {
       document.getElementById("escena-interior").appendChild(panel);
