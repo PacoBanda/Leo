@@ -24,6 +24,7 @@ import { iniciarEscucha } from "./escucha.js";
 import { iniciarDormir } from "./dormir.js";
 import { iniciarReloj } from "./reloj.js";
 import { iniciarMesa } from "./mesa.js";
+import { iniciarLibroProgreso } from "./progreso-libro.js";
 
 // Leo aparece en su hueco, junto a la conversación.
 dibujarLeo(document.getElementById("leo"), genero());
@@ -84,3 +85,6 @@ iniciarReloj();
 
 // Y la mesa, con la libreta, el lápiz, los colores y la mochila.
 iniciarMesa();
+
+// Y el libro de Progreso en la estantería.
+iniciarLibroProgreso();

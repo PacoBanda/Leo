@@ -8,6 +8,7 @@
 // ============================================================
 
 import { decir } from "./frases.js";
+import { ponerEstado } from "./estado.js";
 import { ensenarMueble } from "./habitacion.js";
 
 // Cada tiempo: su nombre, su símbolo, lo que dice Leo y la
@@ -200,6 +201,7 @@ export function iniciarVentana() {
       seccion.addEventListener("click", () => {
         panel.dataset.tiempo = tiempo.id;
         localStorage.setItem("ingles-leo-vivido-ventana", "si");
+      ponerEstado("ventana", "hecha");
         // Conversación, no frases sueltas: Leo dice el tiempo,
         // te pregunta si te gusta, tú respondes en Yo digo,
         // Leo reacciona y cierra con la ropa que toca.

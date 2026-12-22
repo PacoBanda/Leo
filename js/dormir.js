@@ -6,6 +6,7 @@
 // ============================================================
 
 import { decir } from "./frases.js";
+import { ponerEstado } from "./estado.js";
 import { ensenarMueble } from "./habitacion.js";
 
 // Qué hace: dibuja la cama entera en gris y solo la pieza
@@ -53,6 +54,7 @@ export function iniciarDormir() {
       `<span class="cosa-dibujo">${cosa.dibujo}</span><strong>${cosa.id}</strong>`;
     tarjeta.addEventListener("click", () => {
       localStorage.setItem("ingles-leo-vivido-dormir", "si");
+      ponerEstado("dormir", "hecha");
       decir(cosa.frase, cosa.ayuda);
     });
     interior.appendChild(tarjeta);
@@ -65,6 +67,7 @@ export function iniciarDormir() {
     `<span class="cosa-dibujo"><svg viewBox="0 0 100 100"><path d="M32 14 h36 l12 34 H20 z" fill="#f4c542"/><rect x="46" y="48" width="8" height="30" fill="#7f8c8d"/><rect x="30" y="78" width="40" height="8" rx="4" fill="#7f8c8d"/><circle cx="50" cy="42" r="9" fill="#fef9e7"/></svg></span><strong>lamp</strong>`;
   lampara.addEventListener("click", () => {
     localStorage.setItem("ingles-leo-vivido-dormir", "si");
+      ponerEstado("dormir", "hecha");
     luzEncendida = !luzEncendida;
     lampara.classList.toggle("luz-encendida", luzEncendida);
     if (luzEncendida) {

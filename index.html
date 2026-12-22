@@ -92,33 +92,10 @@
           <label><input type="radio" name="personaje" value="nino"> Niño</label>
           <label><input type="radio" name="personaje" value="nina"> Niña</label>
           <label>Nombre <input id="nombre-personaje" type="text" maxlength="20"></label>
-          <h3>Aprendido</h3>
-          <p class="categoria-aprendido">La habitación</p>
-          <label><input type="checkbox" data-aprendido="habitacion"> Find it!</label>
-          <label><input type="checkbox" data-aprendido="recoger"> Tidy up!</label>
-          <p class="categoria-aprendido">Cajón de juguetes</p>
-          <label><input type="checkbox" data-aprendido="cajon"> Open the toy box!</label>
-          <label><input type="checkbox" data-aprendido="formas"> Shapes and colours</label>
-          <p class="categoria-aprendido">El armario</p>
-          <label><input type="checkbox" data-aprendido="armario"> Open the wardrobe!</label>
           <p class="titulo-configuracion">Andamios</p>
           <label><input type="checkbox" data-andamio="texto"> Ver lo que dice</label>
           <label><input type="checkbox" data-andamio="traduccion"> Ver la traducción</label>
           <label><input type="checkbox" data-andamio="resaltar"> Resaltar la palabra nueva</label>
-          <p class="categoria-aprendido">El diccionario</p>
-          <label><input type="checkbox" data-aprendido="diccionario"> Dictionary</label>
-          <p class="categoria-aprendido">La ventana</p>
-          <label><input type="checkbox" data-aprendido="ventana"> Open the window!</label>
-          <p class="categoria-aprendido">Los pósters</p>
-          <label><input type="checkbox" data-aprendido="numeros"> Numbers poster</label>
-          <label><input type="checkbox" data-aprendido="letras"> Letters poster</label>
-          <p class="categoria-aprendido">La noche y la mañana</p>
-          <label><input type="checkbox" data-aprendido="dormir"> Bedtime</label>
-          <label><input type="checkbox" data-aprendido="manana"> Morning · Buenos días</label>
-          <p class="categoria-aprendido">La pared</p>
-          <label><input type="checkbox" data-aprendido="reloj"> Open the clock!</label>
-          <p class="categoria-aprendido">La mesa</p>
-          <label><input type="checkbox" data-aprendido="mesa"> Open the table!</label>
         </section>
       </div>
 
@@ -169,10 +146,18 @@
                el diccionario y, más adelante, los cuentos. -->
           <div class="juegos-cajon">
             <button id="boton-abrir-diccionario" type="button" class="juego-cajon">Dictionary</button>
+            <button id="boton-abrir-progreso" type="button" class="juego-cajon">Progress · Progreso</button>
             <button type="button" class="juego-cajon" disabled>Stories · Cuentos</button>
           </div>
           <div id="diccionario-interior" class="diccionario-interior" hidden></div>
           <button id="boton-cerrar-diccionario" type="button">Close the bookshelf</button>
+        </section>
+        <!-- El libro de Progreso abierto, al lado de la
+             estantería: la librería solo para los libros. -->
+        <section id="progreso" class="progreso-libro" hidden>
+          <div id="progreso-interior" class="progreso-interior"></div>
+          <button id="boton-cerrar-progreso" type="button">Close the book</button>
+          <button id="boton-traducir-progreso" type="button">Translate · Traducir</button>
         </section>
         <!-- La ventana abierta, por secciones de tiempo.
              Lo lleva js/ventana.js -->

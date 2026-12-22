@@ -829,4 +829,12 @@ export const AUDIOS = {
   "draw": "audio/mesa/draw.mp3",
   "write": "audio/mesa/write.mp3",
   "colour": "audio/mesa/colour.mp3",
+  "Yesterday we had a great time learning shapes and colours!": "audio/bienvenida/yesterday-we-had-a-great-time-learning-shapes-and-colours.mp3",
+  "Yesterday we had a great time learning the clothes!": "audio/bienvenida/yesterday-we-had-a-great-time-learning-the-clothes.mp3",
+  "Yesterday we had a great time learning the weather!": "audio/bienvenida/yesterday-we-had-a-great-time-learning-the-weather.mp3",
+  "Yesterday we had a great time learning the numbers!": "audio/bienvenida/yesterday-we-had-a-great-time-learning-the-numbers.mp3",
+  "Yesterday we had a great time learning the letters!": "audio/bienvenida/yesterday-we-had-a-great-time-learning-the-letters.mp3",
+  "Yesterday we had a great time learning bedtime!": "audio/bienvenida/yesterday-we-had-a-great-time-learning-bedtime.mp3",
+  "Yesterday we had a great time learning the table!": "audio/bienvenida/yesterday-we-had-a-great-time-learning-the-table.mp3",
+  "Yesterday we had a great time learning the clock!": "audio/bienvenida/yesterday-we-had-a-great-time-learning-the-clock.mp3",
 };

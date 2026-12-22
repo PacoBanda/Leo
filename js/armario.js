@@ -8,6 +8,7 @@
 // ============================================================
 
 import { decir } from "./frases.js";
+import { ponerEstado } from "./estado.js";
 import { ensenarMueble } from "./habitacion.js";
 import { genero } from "./personaje.js";
 
@@ -284,6 +285,7 @@ export function iniciarArmario() {
     document.getElementById("escena-interior").appendChild(panel);
     document.getElementById("boton-armario").hidden = true;
     localStorage.setItem("ingles-leo-vivido-armario", "si");
+      ponerEstado("armario", "hecha");
     panel.hidden = false;
     ensenarMueble("wardrobe");
     const tocaPijama =

@@ -7,6 +7,7 @@
 // ============================================================
 
 import { decir } from "./frases.js";
+import { ponerEstado } from "./estado.js";
 import { ensenarMueble } from "./habitacion.js";
 
 const NUMEROS = [
@@ -36,6 +37,7 @@ function contarPelotas(hueco) {
       if (numero === cuantas) {
         preguntas.hidden = true;
         localStorage.setItem("ingles-leo-vivido-numeros", "si");
+      ponerEstado("numeros", "hecha");
         decir(`Yes! ${enIngles} ball${numero > 1 ? "s" : ""}! Well done!`,
           `¡Sí! ¡${numero} pelota${numero > 1 ? "s" : ""}! ¡Muy bien!`);
       } else {
@@ -61,6 +63,7 @@ export function iniciarNumeros() {
     tarjeta.innerHTML = `<strong>${numero}</strong><span>${enIngles}</span>`;
     tarjeta.addEventListener("click", () => {
       localStorage.setItem("ingles-leo-vivido-numeros", "si");
+      ponerEstado("numeros", "hecha");
       decir(enIngles, enEspanol);
     });
     interior.appendChild(tarjeta);

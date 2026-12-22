@@ -1389,3 +1389,51 @@ body.noche .mueble-window svg circle { opacity: 0; }
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+
+/* El libro de Progreso: tu camino en árbol. */
+.progreso-interior { text-align: left; padding: 6px 10px; }
+.progreso-seccion {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 19px;
+  font-weight: bold;
+  color: #2c3e70;
+  padding: 10px 4px 4px;
+  cursor: pointer;
+}
+.progreso-leccion {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-left: 3px solid #b8c6db;
+  margin-left: 14px;
+  padding: 5px 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
+.progreso-hecha { color: #1e8449; font-weight: bold; }
+.progreso-en-curso { color: #b7791f; }
+.progreso-sin-empezar { color: #95a5a6; }
+
+/* El libro de Progreso abierto al lado de la estantería,
+   con su lomo en el centro como un libro de verdad. */
+.progreso-libro {
+  position: absolute;
+  left: 840px;
+  top: 4%;
+  width: 440px;
+  max-height: 92%;
+  overflow-y: auto;
+  background: linear-gradient(to right,
+    #fdf3e3 0%, #fdf3e3 48%, #e8dcc0 50%, #fdf3e3 52%, #fdf3e3 100%);
+  border: 6px solid #7d3c98;
+  border-radius: 10px 18px 18px 10px;
+  padding: 16px 20px;
+  z-index: 6;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}

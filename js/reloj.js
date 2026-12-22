@@ -5,6 +5,7 @@
 // ============================================================
 
 import { decir } from "./frases.js";
+import { ponerEstado } from "./estado.js";
 import { ensenarMueble } from "./habitacion.js";
 
 const HORAS = ["one", "two", "three", "four", "five", "six",
@@ -57,6 +58,7 @@ export function iniciarReloj() {
     boton.textContent = hora;
     boton.addEventListener("click", () => {
       localStorage.setItem("ingles-leo-vivido-pared", "si");
+      ponerEstado("reloj", "hecha");
       mostrarHora(hora);
       decir(`It's ${nombre} o'clock!`,
         `¡Son las ${hora} en punto!`);
@@ -86,6 +88,7 @@ export function iniciarReloj() {
           if (hora === horaDelJuego) {
             preguntas.hidden = true;
             localStorage.setItem("ingles-leo-vivido-pared", "si");
+      ponerEstado("reloj", "hecha");
             decir("Great job!", "¡Muy bien!");
           } else {
             decir("Count again!", "¡Cuenta otra vez!");

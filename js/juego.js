@@ -6,6 +6,7 @@
 
 import { crearRonda, nombreEnIngles, nombreEnEspanol, traducir, TIPOS, tiposDisponibles } from "./juguetes.js";
 import { decir } from "./frases.js";
+import { ponerEstado } from "./estado.js";
 import { ponerJuguetes, moverSuelo } from "./suelo.js";
 import { desbloquear, desbloqueado } from "./progreso.js";
 import { ensenarMueble } from "./habitacion.js";
@@ -227,6 +228,7 @@ export function iniciarJuego() {
     // Jugar a las formas es vivirlas: entran en el diccionario
     // y la estantería ya se puede abrir para descubrirlo.
     localStorage.setItem("ingles-leo-vivido-formas", "si");
+      ponerEstado("formas", "hecha");
     desbloquear("diccionario");
     moverSuelo(document.querySelector(".cajon-interior"));
     document.getElementById("boton-preguntar").hidden = false;

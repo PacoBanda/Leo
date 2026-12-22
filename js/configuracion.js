@@ -31,21 +31,6 @@ export function iniciarConfiguracion() {
   deslizador.value = String(obtenerVelocidad());
   valor.textContent = textoVelocidad(obtenerVelocidad());
 
-  // El panel Aprendido: cada casilla dice si Leo ya te ha
-  // enseñado esa cosa, y marcarla o desmarcarla a mano lo
-  // cambia al momento, para probar sin empezar de cero.
-  const casillas = panel.querySelectorAll("[data-aprendido]");
-  function refrescarAprendido() {
-    casillas.forEach((casilla) => {
-      casilla.checked = desbloqueado(casilla.dataset.aprendido);
-    });
-  }
-  casillas.forEach((casilla) => {
-    casilla.addEventListener("change", () => {
-      fijarDesbloqueo(casilla.dataset.aprendido, casilla.checked);
-    });
-  });
-
   // Los andamios: ver el texto, ver la traducción y resaltar
   // la palabra nueva. Se guardan al momento.
   panel.querySelectorAll("[data-andamio]").forEach((casilla) => {

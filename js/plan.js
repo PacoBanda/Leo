@@ -7,6 +7,7 @@
 // ============================================================
 
 import { decir } from "./frases.js";
+import { estadoDe } from "./estado.js";
 import { desbloqueado, desbloquear } from "./progreso.js";
 import { ensenarMueble, mostrarAccion } from "./habitacion.js";
 import { empezarARecoger } from "./recoger.js";
@@ -15,10 +16,8 @@ import { empezarARecoger } from "./recoger.js";
 // Recibe: nada. Devuelve: el mueble, la frase de Leo y su
 //   ayuda, o la acción de recoger cuando toca recoger.
 function siguienteLeccion() {
-  const vividoFormas =
-    localStorage.getItem("ingles-leo-vivido-formas") === "si";
-  const vividoArmario =
-    localStorage.getItem("ingles-leo-vivido-armario") === "si";
+  const vividoFormas = estadoDe("formas") === "hecha";
+  const vividoArmario = estadoDe("armario") === "hecha";
 
   if (!vividoFormas) {
     return { mueble: "toy-box",
@@ -33,45 +32,47 @@ function siguienteLeccion() {
       frase: "Let's open my wardrobe!",
       ayuda: "¡Vamos a abrir mi armario!" };
   }
-  const vividoVentana =
-    localStorage.getItem("ingles-leo-vivido-ventana") === "si";
+  const vividoVentana = estadoDe("ventana") === "hecha";
   if (!vividoVentana) {
     desbloquear("ventana");
     return { mueble: "window",
       frase: "Let's open the window!",
       ayuda: "¡Vamos a abrir la ventana y asomarnos!" };
   }
-  const vividoNumeros =
-    localStorage.getItem("ingles-leo-vivido-numeros") === "si";
+  const vividoNumeros = estadoDe("numeros") === "hecha";
   if (!vividoNumeros) {
     desbloquear("numeros");
     return { mueble: "numbers-poster",
       frase: "Look at my numbers poster! Let's count!",
       ayuda: "¡Mira mi póster de números! ¡Vamos a contar!" };
   }
-  const vividoLetras =
-    localStorage.getItem("ingles-leo-vivido-letras") === "si";
+  const vividoLetras = estadoDe("letras") === "hecha";
   if (!vividoLetras) {
     desbloquear("letras");
     return { mueble: "letters-poster",
       frase: "Look at my letters poster!",
       ayuda: "¡Mira mi póster de letras!" };
   }
-  const vividoDormir =
-    localStorage.getItem("ingles-leo-vivido-dormir") === "si";
+  const vividoDormir = estadoDe("dormir") === "hecha";
   if (!vividoDormir) {
     desbloquear("dormir");
     return { mueble: "bed",
       frase: "It's very late. This is my bed!",
       ayuda: "Es muy tarde. ¡Esta es mi cama!" };
   }
-  const vividoMesa =
-    localStorage.getItem("ingles-leo-vivido-mesa") === "si";
+  const vividoMesa = estadoDe("mesa") === "hecha";
   if (!vividoMesa) {
     desbloquear("mesa");
     return { mueble: "table",
       frase: "Look at my table!",
       ayuda: "¡Mira mi mesa!" };
+  }
+  const vividoPared = estadoDe("reloj") === "hecha";
+  if (!vividoPared) {
+    desbloquear("reloj");
+    return { mueble: "clock",
+      frase: "Look at my clock! It's on the wall.",
+      ayuda: "¡Mira mi reloj! Está en la pared." };
   }
   // Dormir enlazado como una noche de verdad: cama, pijama
   // en el armario y despedida hasta mañana.
@@ -89,14 +90,6 @@ function siguienteLeccion() {
     return { mueble: "bed", despedida: true,
       frase: "Sleep well! See you tomorrow!",
       ayuda: "¡Que duermas bien! ¡Hasta mañana!" };
-  }
-  const vividoPared =
-    localStorage.getItem("ingles-leo-vivido-pared") === "si";
-  if (!vividoPared) {
-    desbloquear("reloj");
-    return { mueble: "clock",
-      frase: "Look at my clock! It's on the wall.",
-      ayuda: "¡Mira mi reloj! Está en la pared." };
   }
   // Completadas todas las misiones, What's next? apunta a
   // lo último hecho, para repasarlo, no siempre al diccionario.

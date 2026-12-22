@@ -7,6 +7,8 @@
 // aparato para no perderse al salir.
 // ============================================================
 
+import { estadoDe, ponerEstado } from "./estado.js";
+
 const CLAVE = "ingles-leo-desbloqueado";
 
 // Qué hace: lee lo que Leo ya te ha enseñado.
@@ -23,7 +25,7 @@ function leer() {
 // Recibe: su nombre, como "cajon" o "armario".
 // Devuelve: verdadero si ya está desbloqueada.
 export function desbloqueado(nombre) {
-  return leer().includes(nombre);
+  return estadoDe(nombre) !== "sin-empezar";
 }
 
 // Qué hace: enseña en pantalla los botones de lo ya
@@ -47,6 +49,9 @@ export function desbloquear(nombre) {
     lista.push(nombre);
     localStorage.setItem(CLAVE, JSON.stringify(lista));
   }
+  if (estadoDe(nombre) === "sin-empezar") {
+    ponerEstado(nombre, "en-curso");
+  }
   aplicarDesbloqueos();
 }
 
@@ -56,6 +61,7 @@ export function desbloquear(nombre) {
 // Recibe: su nombre y si queda aprendida o no.
 // Devuelve: nada.
 export function fijarDesbloqueo(nombre, aprendido) {
+  ponerEstado(nombre, aprendido ? "en-curso" : "sin-empezar");
   let lista = leer();
   if (aprendido && !lista.includes(nombre)) lista.push(nombre);
   if (!aprendido) {

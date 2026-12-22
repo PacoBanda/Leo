@@ -6,6 +6,7 @@
 // ============================================================
 
 import { decir } from "./frases.js";
+import { ponerEstado } from "./estado.js";
 import { ensenarMueble } from "./habitacion.js";
 
 const COSAS = [
@@ -37,6 +38,7 @@ export function iniciarMesa() {
       `<span class="cosa-dibujo">${cosa.dibujo}</span><strong>${cosa.id}</strong>`;
     tarjeta.addEventListener("click", () => {
       localStorage.setItem("ingles-leo-vivido-mesa", "si");
+      ponerEstado("mesa", "hecha");
       decir(cosa.frase, cosa.ayuda);
     });
     interior.appendChild(tarjeta);

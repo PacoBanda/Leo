@@ -51,6 +51,7 @@ function deletrearNombres() {
         boton.addEventListener("click", () => {
           preguntas.hidden = true;
           localStorage.setItem("ingles-leo-vivido-letras", "si");
+      ponerEstado("letras", "hecha");
           // Deletrear tu nombre es una presentación: se hace
           // una vez y el botón ya no sale más.
           localStorage.setItem("ingles-leo-nombre-deletreado", "si");
@@ -177,6 +178,7 @@ export function iniciarLetras() {
     tarjeta.addEventListener("click", () => {
       if (tocarDeletreando(letra)) return;
       localStorage.setItem("ingles-leo-vivido-letras", "si");
+      ponerEstado("letras", "hecha");
       decir(`${letra} is for ${palabra}.`,
         `${letra} de ${enEspanol}.`);
     });

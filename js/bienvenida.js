@@ -12,6 +12,7 @@
 
 import { decir, mostrar } from "./frases.js";
 import { desbloquear } from "./progreso.js";
+import { hechaAyer } from "./estado.js";
 import { ensenarMueble, mostrarAccion } from "./habitacion.js";
 
 // Dónde se guarda tu nombre en el aparato, para saludarte
@@ -264,6 +265,29 @@ export function iniciarBienvenida() {
       () => {
         const dia = fraseDelDia();
         decir(dia.enIngles, dia.enEspanol, () => {
+          // Cada nuevo día, el saludo recuerda lo de ayer con
+          // una frase corta nueva y su significado.
+          const ayer = hechaAyer();
+          const temas = {
+            formas: ["shapes and colours", "las formas y los colores"],
+            armario: ["the clothes", "la ropa"],
+            ventana: ["the weather", "el tiempo"],
+            numeros: ["the numbers", "los números"],
+            letras: ["the letters", "las letras"],
+            dormir: ["bedtime", "la hora de dormir"],
+            mesa: ["the table", "la mesa"],
+            reloj: ["the clock", "el reloj"],
+          };
+          if (ayer && temas[ayer]) {
+            decir(`Yesterday we had a great time learning ${temas[ayer][0]}!`,
+              `¡Ayer lo pasamos genial aprendiendo ${temas[ayer][1]}!`,
+              () => decir("How are you today?", "¿Cómo estás hoy?", () => {
+                animos.hidden = false;
+                ayuda.textContent =
+                  "Elige cómo estás, dilo en voz alta y toca tu frase.";
+              }));
+            return;
+          }
           // Si anoche se despidió para dormir, Leo lo recuerda
           // al saludar: la historia continúa al día siguiente.
           const durmioBien =
