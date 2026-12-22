@@ -6,11 +6,11 @@
 // ============================================================
 
 import { decir } from "./frases.js";
-import { ponerEstado } from "./estado.js";
+import { ponerEstado, estadoDe } from "./estado.js";
 import { ensenarMueble } from "./habitacion.js";
 
 const COSAS = [
-  { id: "notebook", frase: "This is my notebook. I draw in it!",
+  { id: "homework notebook", frase: "This is my notebook. I draw in it!",
     ayuda: "Esta es mi libreta. ¡Dibujo en ella!",
     dibujo: `<svg viewBox="0 0 100 100"><rect x="24" y="12" width="52" height="76" rx="6" fill="#ffffff" stroke="#3498db" stroke-width="5"/><line x1="38" y1="12" x2="38" y2="88" stroke="#3498db" stroke-width="4"/><circle cx="58" cy="42" r="11" fill="#f4c542"/><path d="M46 74 l12-16 8 10 6-7 8 13 z" fill="#2ecc71"/></svg>` },
   { id: "pencil", frase: "This is my pencil. I write with it!",
@@ -23,6 +23,86 @@ const COSAS = [
     ayuda: "Esta es mi mochila del cole. ¡La llevo al colegio!",
     dibujo: `<svg viewBox="0 0 100 100"><path d="M36 22 a14 12 0 0 1 28 0" fill="none" stroke="#7d3c98" stroke-width="7"/><rect x="20" y="22" width="60" height="66" rx="16" fill="#9b59b6"/><rect x="34" y="52" width="32" height="28" rx="9" fill="#7d3c98"/><circle cx="50" cy="40" r="7" fill="#f4c542"/></svg>` },
 ];
+
+// El primer tema de deberes: el verbo to be, con su mini
+// explicación y el ejercicio hecho juntos.
+const EJERCICIO = [
+  { pregunta: "I ___ happy.", opciones: ["am", "is", "are"], bien: "am",
+    frase: "I am happy!", ayuda: "¡Estoy contenta!" },
+  { pregunta: "She ___ my mum.", opciones: ["am", "is", "are"], bien: "is",
+    frase: "She is my mum.", ayuda: "Ella es mi madre." },
+  { pregunta: "He ___ big and strong.", opciones: ["am", "is", "are"], bien: "is",
+    frase: "He is big and strong!", ayuda: "¡Él es grande y fuerte!" },
+  { pregunta: "We ___ a family!", opciones: ["am", "is", "are"], bien: "are",
+    frase: "We are a family!", ayuda: "¡Somos una familia!" },
+  { pregunta: "They ___ my family.", opciones: ["am", "is", "are"], bien: "are",
+    frase: "They are my family.", ayuda: "Ellos son mi familia." },
+];
+
+// Qué hace: abre la libreta de deberes con el verbo to be.
+// Recibe: el interior de la mesa. Devuelve: nada.
+function abrirDeberes(interior) {
+  const panel = document.getElementById("mesa");
+  let lista = panel.querySelector(".deberes");
+  if (!lista) {
+    lista = document.createElement("div");
+    lista.className = "deberes";
+    panel.appendChild(lista);
+  }
+  // Primero el índice de categorías de los deberes.
+  lista.innerHTML = "<h3>My homework</h3>";
+  const indice = document.createElement("button");
+  indice.type = "button";
+  indice.className = "juego-cajon";
+  indice.textContent = "The verb to be";
+  indice.addEventListener("click", () => abrirTema(lista));
+  lista.appendChild(indice);
+}
+
+// Qué hace: abre la libreta por el tema, con dos hojas.
+// Recibe: la libreta abierta. Devuelve: nada.
+function abrirTema(lista) {
+  lista.innerHTML = `<div class="libreta-abierta">
+    <div class="hoja"><h3>The verb to be</h3>
+    <p><strong>I am</strong> · yo soy / estoy<br>
+    <strong>he / she is</strong> · él / ella es / está<br>
+    <strong>we / they are</strong> · nosotros / ellos somos / están</p></div>
+    <div class="hoja"><h3>Help me!</h3>
+    <p>Choose the right word.</p><div class="hueco-ejercicio"></div></div>
+    </div>`;
+  let paso = 0;
+  const hueco = lista.querySelector(".hueco-ejercicio");
+  const pintar = () => {
+    hueco.innerHTML = "";
+    if (paso >= EJERCICIO.length) {
+      decir("Thank you! My homework is done!",
+        "¡Gracias! ¡Mis deberes están hechos!");
+      return;
+    }
+    const ejercicio = EJERCICIO[paso];
+    const texto = document.createElement("p");
+    texto.className = "ejercicio-deberes";
+    texto.textContent = ejercicio.pregunta;
+    hueco.appendChild(texto);
+    for (const opcion of ejercicio.opciones) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "juego-cajon";
+      boton.textContent = opcion;
+      boton.addEventListener("click", () => {
+        if (opcion === ejercicio.bien) {
+          decir(ejercicio.frase, ejercicio.ayuda);
+          paso += 1;
+          setTimeout(pintar, 1600);
+        } else {
+          decir("Ha ha! No! Try again!", "¡Ja, ja! ¡No! ¡Prueba otra vez!");
+        }
+      });
+      hueco.appendChild(boton);
+    }
+  };
+  pintar();
+}
 
 // Qué hace: pone la mesa en marcha, con su panel y sus cosas.
 // Recibe: nada. Devuelve: nada.
@@ -39,6 +119,12 @@ export function iniciarMesa() {
     tarjeta.addEventListener("click", () => {
       localStorage.setItem("ingles-leo-vivido-mesa", "si");
       ponerEstado("mesa", "hecha");
+      if (cosa.id === "homework notebook") {
+        decir("I have homework! Can you help me?",
+          "¡Tengo deberes! ¿Me ayudas?");
+        abrirDeberes(interior);
+        return;
+      }
       decir(cosa.frase, cosa.ayuda);
     });
     interior.appendChild(tarjeta);
