@@ -25,6 +25,7 @@ const ARBOL = [
     ["manana", "Good morning!"],
   ] },
   { titulo: "Wall", tituloEs: "La pared", lecciones: [
+    ["familia", "Family photo and pronouns", "Foto de familia y pronombres"],
     ["numeros", "Numbers poster", "Póster de números"],
     ["letras", "Letters poster and spelling", "Póster de letras y deletreo"],
     ["reloj", "The clock: o'clock", "El reloj: las horas en punto"],

@@ -74,6 +74,13 @@ function siguienteLeccion() {
       frase: "Look at my clock! It's on the wall.",
       ayuda: "¡Mira mi reloj! Está en la pared." };
   }
+  const vividoFamilia = estadoDe("familia") === "hecha";
+  if (!vividoFamilia) {
+    desbloquear("familia");
+    return { mueble: "clock",
+      frase: "This is my family photo. It's on the wall!",
+      ayuda: "Esta es mi foto de familia. ¡Está en la pared!" };
+  }
   // Dormir enlazado como una noche de verdad: cama, pijama
   // en el armario y despedida hasta mañana.
   const pijamaPuesto =

@@ -1437,3 +1437,101 @@ body.noche .mueble-window svg circle { opacity: 0; }
   z-index: 6;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
+
+/* La pared explicada, como el reloj y la mesa. */
+.pared {
+  position: absolute;
+  left: 1150px;
+  top: 4%;
+  width: 440px;
+  background: #fdf3e3;
+  border: 6px solid #2c3e70;
+  border-radius: 18px;
+  padding: 16px;
+  z-index: 6;
+}
+/* El cartel de la pared, encima del reloj y entre los
+   pósters, sin tapar el Open the clock! de debajo. */
+.accion-wall {
+  left: 1367px;
+  top: 1%;
+  transform: translateX(-50%);
+  background: #2c3e70;
+}
+.cosa-pared {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 14px;
+  font-size: 20px;
+  border-radius: 12px;
+  border: 3px solid #2c3e70;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Lo ya tocado en la pared se tiñe, para ver lo que falta. */
+.cosa-pared.tocada {
+  background: #d5f5e3;
+  border-color: #1e8449;
+}
+
+/* El cartel de la pared, encima del reloj. */
+.accion-pared { left: 300px; top: 8%; transform: translateX(-50%); }
+
+/* Etiquetas fijas de la pared y el suelo, desde el principio:
+   no abren nada, solo identifican cada sitio. */
+.etiqueta-pared, .etiqueta-suelo {
+  position: absolute;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px dashed #2c3e70;
+  border-radius: 999px;
+  padding: 4px 16px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #2c3e70;
+  cursor: pointer;
+  z-index: 3;
+}
+.etiqueta-pared { left: 180px; top: 42%; }
+.etiqueta-suelo { left: 180px; bottom: 4%; }
+
+/* La foto de familia, como un marco en la pared. */
+.accion-familia { left: 1850px; top: 8%; transform: translateX(-50%); }
+.familia {
+  position: absolute;
+  left: 840px;
+  top: 4%;
+  width: 440px;
+  background: #fdf3e3;
+  border: 10px solid #b7791f;
+  border-radius: 8px;
+  padding: 16px;
+  z-index: 6;
+}
+.persona-familia {
+  display: inline-block;
+  margin: 6px;
+  padding: 14px 18px;
+  font-size: 20px;
+  border-radius: 12px;
+  border: 3px solid #b7791f;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* La foto de familia en la pared, a la derecha de las letras,
+   y su contenedor debajo del póster. */
+.mueble-family-photo { left: 1720px; top: 6%; width: 200px; height: 165px; }
+.accion-familia { left: 1820px; top: calc(6% + 175px); }
+.familia { left: 1600px; top: 42%; }
+
+/* El cartel de la foto, igual que los demás: pastilla. */
+.accion-familia {
+  width: auto;
+  height: auto;
+  border-radius: 999px;
+  padding: 10px 22px;
+  white-space: nowrap;
+}

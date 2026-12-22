@@ -15,7 +15,7 @@ const CLAVE = "ingles-leo-estado";
 export const LECCIONES = [
   "habitacion", "cajon", "formas", "recoger", "armario",
   "diccionario", "ventana", "numeros", "letras", "dormir",
-  "mesa", "reloj", "manana",
+  "mesa", "reloj", "manana", "pared", "familia",
 ];
 
 // Qué hace: lee el estado guardado, convirtiendo las claves

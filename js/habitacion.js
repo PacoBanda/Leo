@@ -30,6 +30,7 @@ const MUEBLES = [
   { id: "numbers-poster", enIngles: "numbers poster", enEspanol: "póster de números", articulo: "el" },
   { id: "letters-poster", enIngles: "letters poster", enEspanol: "póster de letras", articulo: "el" },
   { id: "clock", enIngles: "clock", enEspanol: "reloj", articulo: "el" },
+  { id: "family-photo", enIngles: "family photo", enEspanol: "foto de familia", articulo: "la" },
 ];
 
 // Lo que Leo dice cuando encuentras el mueble que te pidió.
@@ -175,6 +176,18 @@ function dibujoDe(id) {
         <text x="70" y="126" text-anchor="middle" font-size="20" font-weight="bold" fill="#e74c3c">6</text>
         <text x="24" y="78" text-anchor="middle" font-size="20" font-weight="bold" fill="#e74c3c">9</text>
       </svg>`;
+  dibujos["family-photo"] = `
+      <svg viewBox="0 0 220 180" role="img" aria-label="family photo">
+        <rect x="6" y="6" width="208" height="168" rx="8" fill="#fdf3e3" stroke="#b7791f" stroke-width="10"/>
+        <circle cx="62" cy="62" r="20" fill="#f7c59f"/>
+        <path d="M38 150 v-38 q0-24 24-24 t24 24 v38 z" fill="#e84393"/>
+        <circle cx="158" cy="58" r="22" fill="#f7c59f"/>
+        <path d="M132 150 v-40 q0-26 26-26 t26 26 v40 z" fill="#3498db"/>
+        <circle cx="96" cy="104" r="14" fill="#f7c59f"/>
+        <path d="M80 150 v-24 q0-16 16-16 t16 16 v24 z" fill="#f39c12"/>
+        <circle cx="128" cy="108" r="12" fill="#f7c59f"/>
+        <path d="M114 150 v-20 q0-14 14-14 t14 14 v20 z" fill="#27ae60"/>
+      </svg>`;
   return dibujos[id] || "";
 }
 
@@ -302,7 +315,8 @@ const ACCIONES = {
 // Recibe: nada. Devuelve: nada.
 export function accionesFijas() {
   const panelAbierto = ["cajon", "armario", "diccionario", "ventana",
-    "numeros", "letras", "dormir", "reloj", "mesa"].some((id) => {
+    "numeros", "letras", "dormir", "reloj", "mesa", "pared",
+    "progreso"].some((id) => {
       const panel = document.getElementById(id);
       return panel && !panel.hidden;
     });

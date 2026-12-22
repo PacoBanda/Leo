@@ -159,6 +159,19 @@
           <button id="boton-cerrar-progreso" type="button">Close the book</button>
           <button id="boton-traducir-progreso" type="button">Translate · Traducir</button>
         </section>
+        <!-- La pared explicada: qué hay y dónde está. -->
+        <section id="pared" class="pared" hidden>
+          <div id="pared-interior" class="pared-interior"></div>
+          <button id="boton-cerrar-pared" type="button">Close the wall</button>
+        </section>
+        <!-- La foto de familia en la pared: los pronombres. -->
+        <section id="familia" class="familia" hidden>
+          <div id="familia-interior" class="familia-interior"></div>
+          <button id="boton-cerrar-familia" type="button">Close the photo</button>
+        </section>
+        <button id="boton-abrir-familia" type="button"
+                class="accion-mueble accion-familia"
+                data-desbloqueo="familia" hidden>Open the photo!</button>
         <!-- La ventana abierta, por secciones de tiempo.
              Lo lleva js/ventana.js -->
         <section id="ventana" class="ventana" hidden>
